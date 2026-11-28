@@ -941,7 +941,7 @@ export function IdeaSection() {
   ];
 
   return (
-    <div className='mt-0 w-full md:px-4'>
+    <div className='mt-28 lg:mt-0 w-full md:px-4'>
       <div className='mx-auto flex w-full flex-col items-center justify-center space-y-2 lg:space-y-6'>
         {/* Header */}
         <div className='mt8 space-y-2 text-center md:mt-10 lg:mt-0'>
