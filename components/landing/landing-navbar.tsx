@@ -215,16 +215,137 @@ export function LandingNavbar() {
       <header className='sticky top-0 z-[60] w-full border-b border-black/[0.06] bg-white/65 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/55 dark:border-white/10 dark:bg-zinc-950/60 dark:shadow-[0_8px_30px_rgba(0,0,0,0.22)] dark:supports-[backdrop-filter]:bg-zinc-950/50'>
         <nav className='z-50 mx-auto flex h-fit items-center justify-between px-2 py-1 md:px-12 lg:px-20 xl:px-24'>
           {/* Replace <img> with new <Image> */}
-          <Link href={hostHref("/")} className='z-40 flex items-center'>
-            <Logo className='h-12 w-12 flex-shrink-0' />
-            <span
-              className={`text-foreground text-xl font-semibold transition-colors duration-300`}
-            >
-              {t("Genit")}
-            </span>
-          </Link>
+          <div className='flex flex-1 basis-0 items-center'>
+            <Link href={hostHref("/")} className='z-40 flex items-center'>
+              <Logo className='h-12 w-12 flex-shrink-0' />
+              <span
+                className={`text-foreground text-xl font-semibold transition-colors duration-300`}
+              >
+                {t("Genit")}
+              </span>
+            </Link>
+          </div>
 
-          <div className='z-50 hidden items-center gap-4 lg:flex'>
+          {/* Page links, centered between the logo and the actions. */}
+          <div className='z-50 hidden shrink-0 items-center gap-2 lg:flex'>
+            <Link
+              className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1220px]:inline-flex'
+              href={hostHref("/visuals")}
+            >
+              {t("Visual Flow")}
+            </Link>
+            <Link
+              className='hover:text-foreground/80 text-foreground/60 mr-3 text-sm font-medium transition-colors'
+              href={hostHref("/chat")}
+            >
+              {t("Chat")}
+            </Link>
+            <DropdownMenu
+              modal={false}
+              open={pluginsOpen}
+              onOpenChange={setPluginsOpen}
+            >
+              <DropdownMenuTrigger asChild>
+                <button
+                  type='button'
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") openPlugins();
+                  }}
+                  onPointerLeave={closePluginsSoon}
+                  onPointerDown={(event) => {
+                    if (event.pointerType === "mouse")
+                      event.preventDefault();
+                  }}
+                  className='group text-foreground/60 hover:text-foreground/80 data-[state=open]:bg-accent data-[state=open]:text-foreground mr-3 hidden h-9 items-center gap-1 rounded-lg px-3 text-sm font-medium transition-[color,background-color,transform] duration-150 outline-none active:scale-[0.97] min-[1100px]:inline-flex'
+                >
+                  {t("Plugins")}
+                  <HugeiconsIcon icon={ArrowDown01Icon} className='size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180' />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align='center'
+                sideOffset={12}
+                onPointerEnter={openPlugins}
+                onPointerLeave={closePluginsSoon}
+                onCloseAutoFocus={(event) => event.preventDefault()}
+                className='border-border/80 bg-popover/95 z-[70] w-[min(1000px,calc(100vw-2rem))] overflow-x-hidden overflow-y-auto rounded-2xl p-2 shadow-[0_24px_80px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:shadow-[0_24px_80px_rgba(0,0,0,0.5)]'
+              >
+                <DropdownMenuGroup className='grid grid-cols-3 gap-1 p-2'>
+                  {featuredPlugins.map((plugin) => {
+                    const Icon = plugin.icon;
+
+                    return (
+                      <DropdownMenuItem key={plugin.name} asChild>
+                        <Link
+                          href='/plugins'
+                          className='focus:bg-accent hover:bg-accent flex min-w-0 cursor-pointer items-center gap-3 rounded-xl px-3 py-3.5 transition-colors outline-none'
+                        >
+                          <span className='border-border/70 bg-background flex size-11 shrink-0 items-center justify-center rounded-xl border shadow-sm'>
+                            <Icon className='size-6' />
+                          </span>
+                          <span className='min-w-0'>
+                            <span className='text-foreground block truncate text-sm font-semibold'>
+                              {plugin.name}
+                            </span>
+                            <span className='text-muted-foreground mt-0.5 block truncate text-xs'>
+                              {plugin.description}
+                            </span>
+                          </span>
+                        </Link>
+                      </DropdownMenuItem>
+                    );
+                  })}
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator className='mx-2' />
+                <DropdownMenuItem asChild>
+                  <Link
+                    href='/plugins'
+                    className='text-foreground focus:bg-accent hover:bg-accent mx-auto my-2 flex h-12 w-fit cursor-pointer items-center justify-center gap-2 rounded-xl border px-6 text-sm font-semibold transition-[background-color,transform] outline-none active:scale-[0.99]'
+                  >
+                    {t("View all")} {totalPlugins.toLocaleString()}+{" "}
+                    {t("plugins")}
+                    <HugeiconsIcon icon={ArrowRight02Icon} className='size-4' />
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* <Link
+              className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1220px]:inline-flex'
+              href={hostHref("/apps")}
+            >
+              {t("Apps")}
+            </Link> */}
+            {/* <Link
+              target='__blank'
+              className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1450px]:inline-flex'
+              href={hostHref("/community")}
+            >
+              {t("Community")}
+            </Link> */}
+            <Link
+              className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1360px]:inline-flex'
+              href={hostHref("/blog")}
+            >
+              {t("Blog")}
+            </Link>
+            <Link
+              className='hover:text-foreground/80 text-foreground/60 mr-3 text-sm font-medium transition-colors'
+              href={currentUser ? "/user/settings?tab=billing" : "/pricing"}
+            >
+              {currentUser ? t("Billing") : t("Pricing")}
+            </Link>
+            {currentUser && (
+              <Link
+                className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1450px]:inline-flex'
+                href={hostHref("/chat/history")}
+              >
+                {t("History")}
+              </Link>
+            )}
+          </div>
+
+          <div className='z-50 hidden flex-1 basis-0 items-center justify-end gap-4 lg:flex'>
             <div className='flex items-center gap-2 sm:gap-2'>
               <div className='flex flex-1 items-center justify-end gap-2 sm:gap-2 md:justify-end'>
                 {/* <Link
@@ -233,121 +354,6 @@ export function LandingNavbar() {
                 >
                   {t("Platform")}
                 </Link> */}
-                <Link
-                  className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1220px]:inline-flex'
-                  href={hostHref("/visuals")}
-                >
-                  {t("Visual Flow")}
-                </Link>
-                <Link
-                  className='hover:text-foreground/80 text-foreground/60 mr-3 text-sm font-medium transition-colors'
-                  href={hostHref("/chat")}
-                >
-                  {t("Chat")}
-                </Link>
-                <DropdownMenu
-                  modal={false}
-                  open={pluginsOpen}
-                  onOpenChange={setPluginsOpen}
-                >
-                  <DropdownMenuTrigger asChild>
-                    <button
-                      type='button'
-                      onPointerEnter={(event) => {
-                        if (event.pointerType === "mouse") openPlugins();
-                      }}
-                      onPointerLeave={closePluginsSoon}
-                      onPointerDown={(event) => {
-                        if (event.pointerType === "mouse")
-                          event.preventDefault();
-                      }}
-                      className='group text-foreground/60 hover:text-foreground/80 data-[state=open]:bg-accent data-[state=open]:text-foreground mr-3 hidden h-9 items-center gap-1 rounded-lg px-3 text-sm font-medium transition-[color,background-color,transform] duration-150 outline-none active:scale-[0.97] min-[1100px]:inline-flex'
-                    >
-                      {t("Plugins")}
-                      <HugeiconsIcon icon={ArrowDown01Icon} className='size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180' />
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align='center'
-                    sideOffset={12}
-                    onPointerEnter={openPlugins}
-                    onPointerLeave={closePluginsSoon}
-                    onCloseAutoFocus={(event) => event.preventDefault()}
-                    className='border-border/80 bg-popover/95 z-[70] w-[min(1000px,calc(100vw-2rem))] overflow-x-hidden overflow-y-auto rounded-2xl p-2 shadow-[0_24px_80px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:shadow-[0_24px_80px_rgba(0,0,0,0.5)]'
-                  >
-                    <DropdownMenuGroup className='grid grid-cols-3 gap-1 p-2'>
-                      {featuredPlugins.map((plugin) => {
-                        const Icon = plugin.icon;
-
-                        return (
-                          <DropdownMenuItem key={plugin.name} asChild>
-                            <Link
-                              href='/plugins'
-                              className='focus:bg-accent hover:bg-accent flex min-w-0 cursor-pointer items-center gap-3 rounded-xl px-3 py-3.5 transition-colors outline-none'
-                            >
-                              <span className='border-border/70 bg-background flex size-11 shrink-0 items-center justify-center rounded-xl border shadow-sm'>
-                                <Icon className='size-6' />
-                              </span>
-                              <span className='min-w-0'>
-                                <span className='text-foreground block truncate text-sm font-semibold'>
-                                  {plugin.name}
-                                </span>
-                                <span className='text-muted-foreground mt-0.5 block truncate text-xs'>
-                                  {plugin.description}
-                                </span>
-                              </span>
-                            </Link>
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuGroup>
-                    <DropdownMenuSeparator className='mx-2' />
-                    <DropdownMenuItem asChild>
-                      <Link
-                        href='/plugins'
-                        className='text-foreground focus:bg-accent hover:bg-accent mx-auto my-2 flex h-12 w-fit cursor-pointer items-center justify-center gap-2 rounded-xl border px-6 text-sm font-semibold transition-[background-color,transform] outline-none active:scale-[0.99]'
-                      >
-                        {t("View all")} {totalPlugins.toLocaleString()}+{" "}
-                        {t("plugins")}
-                        <HugeiconsIcon icon={ArrowRight02Icon} className='size-4' />
-                      </Link>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-
-                {/* <Link
-                  className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1220px]:inline-flex'
-                  href={hostHref("/apps")}
-                >
-                  {t("Apps")}
-                </Link> */}
-                {/* <Link
-                  target='__blank'
-                  className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1450px]:inline-flex'
-                  href={hostHref("/community")}
-                >
-                  {t("Community")}
-                </Link> */}
-                <Link
-                  className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1360px]:inline-flex'
-                  href={hostHref("/blog")}
-                >
-                  {t("Blog")}
-                </Link>
-                <Link
-                  className='hover:text-foreground/80 text-foreground/60 mr-3 text-sm font-medium transition-colors'
-                  href={currentUser ? "/user/settings?tab=billing" : "/pricing"}
-                >
-                  {currentUser ? t("Billing") : t("Pricing")}
-                </Link>
-                {currentUser && (
-                  <Link
-                    className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors min-[1450px]:inline-flex'
-                    href={hostHref("/chat/history")}
-                  >
-                    {t("History")}
-                  </Link>
-                )}
                 <Link
                   target='_blank'
                   className='hover:text-foreground/80 text-foreground/60 mr-3 hidden text-sm font-medium transition-colors 2xl:inline-flex'
