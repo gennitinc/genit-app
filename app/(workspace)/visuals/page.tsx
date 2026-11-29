@@ -32,19 +32,35 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 import { uiLocale } from "@/lib/i18n";
-const ConnectDialog = dynamic(() =>
-  import("@/app/integrations/_components/connect-dialog").then(
-    (module) => module.ConnectDialog
-  )
+// Each lazy piece gets its own `loading` fallback: without one, next/dynamic
+// adds no Suspense boundary, so while its chunk downloads the whole screen
+// falls back to the app-wide loading spinner (the page "loads twice").
+const ConnectDialog = dynamic(
+  () =>
+    import("@/app/integrations/_components/connect-dialog").then(
+      (module) => module.ConnectDialog
+    ),
+  { loading: () => null }
 );
-const ManageDialog = dynamic(() =>
-  import("@/app/integrations/_components/manage-dialog").then(
-    (module) => module.ManageDialog
-  )
+const ManageDialog = dynamic(
+  () =>
+    import("@/app/integrations/_components/manage-dialog").then(
+      (module) => module.ManageDialog
+    ),
+  { loading: () => null }
 );
-const VisualsCharts = dynamic(() => import("./_components/visuals-charts"));
-const CommunityStrip = dynamic(() =>
-  import("@/components/community/community-feed").then((m) => m.CommunityStrip)
+const ChartsPlaceholder = () => (
+  <div className='h-[460px] animate-pulse rounded-2xl border border-zinc-200 bg-white dark:border-white/10 dark:bg-white/[0.035]' />
+);
+const VisualsCharts = dynamic(() => import("./_components/visuals-charts"), {
+  loading: ChartsPlaceholder,
+});
+const CommunityStrip = dynamic(
+  () =>
+    import("@/components/community/community-feed").then(
+      (m) => m.CommunityStrip
+    ),
+  { loading: () => null }
 );
 
 const RANGE_PRESETS = [7, 30, 90] as const;
@@ -282,7 +298,7 @@ export default function VisualsHomePage() {
           channels={integrationsLoading ? undefined : connectedChannels}
         />
       ) : (
-        <div className='h-[460px] animate-pulse rounded-2xl border border-zinc-200 bg-white dark:border-white/10 dark:bg-white/[0.035]' />
+        <ChartsPlaceholder />
       )}
 
       {/* Designs other creators published, as on the app's home. */}

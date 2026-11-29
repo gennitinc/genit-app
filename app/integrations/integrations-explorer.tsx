@@ -50,11 +50,17 @@ import {
 } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const ConnectDialog = dynamic(() =>
-  import("./_components/connect-dialog").then((module) => module.ConnectDialog)
+// `loading` gives each its own Suspense boundary, so loading the chunk doesn't
+// swap the whole screen for the app-wide spinner.
+const ConnectDialog = dynamic(
+  () =>
+    import("./_components/connect-dialog").then((module) => module.ConnectDialog),
+  { loading: () => null }
 );
-const ManageDialog = dynamic(() =>
-  import("./_components/manage-dialog").then((module) => module.ManageDialog)
+const ManageDialog = dynamic(
+  () =>
+    import("./_components/manage-dialog").then((module) => module.ManageDialog),
+  { loading: () => null }
 );
 
 export type BaseStatus = "available" | "soon";
