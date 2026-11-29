@@ -4,6 +4,7 @@ import { hostHref } from "@/lib/domains";
 import { Logo } from "../logo";
 import { SidebarTrigger } from "../ui/sidebar";
 import UserPopOver from "../user/userPopOver";
+import { LanguageSelect } from "@/components/language-select";
 import { LocalizedText } from "@/components/localized-text";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -37,7 +38,11 @@ export default function TopNavWithAurora({
             </span>
           </Link>
         </div>
-        <div className='z-20 flex items-center gap-4'>
+        <div className='z-20 flex items-center gap-2'>
+          <LanguageSelect
+            iconOnly
+            className='hover:bg-accent dark:hover:bg-accent h-8 w-auto gap-1 rounded-lg border-transparent bg-transparent px-2 shadow-none dark:bg-transparent'
+          />
           <UserPopOver />
         </div>
       </div>
