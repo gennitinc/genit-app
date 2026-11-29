@@ -6,6 +6,24 @@ import Loading from "@/utils/Loading";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
+type AuthUser = ReturnType<typeof useUserContext>["user"];
+
+/** Whether a signed-in user may see a protected page. */
+function canEnter(
+  user: AuthUser,
+  skipOnboardingCheck: boolean,
+  pathname: string
+) {
+  return Boolean(
+    user &&
+      user.emailVerified &&
+      (skipOnboardingCheck ||
+        user.onboarding?.onboardingCompleted ||
+        user.onboarding?.onboardingSkipped ||
+        pathname === "/onboarding")
+  );
+}
+
 function withAuth(
   Component: React.ComponentType<any>,
   isAuthPage: boolean = false,
@@ -17,7 +35,16 @@ function withAuth(
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const redirect = getAuthRedirect(searchParams);
-    const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+    // Skip the spinner when the user is already known to be allowed here, so
+    // moving between protected pages (or the layout re-rendering) doesn't
+    // flash a blank loading screen.
+    const [isCheckingAuth, setIsCheckingAuth] = useState(
+      () =>
+        loading ||
+        (isAuthPage
+          ? Boolean(user?.emailVerified)
+          : !canEnter(user, skipOnboardingCheck, pathname))
+    );
 
     useEffect(() => {
       const handleAuthAndOnboarding = async () => {
@@ -94,35 +121,30 @@ function withAuth(
       redirect,
     ]);
 
-    if (loading || isCheckingAuth) {
-      return (
+    const spinner = (
         <div className='flex min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-black'>
           <Loading size={20} />
         </div>
-      );
-    }
+    );
+
+    // Only the very first load (no user yet) shows the spinner; a background
+    // refresh of a signed-in user keeps the page mounted.
+    if ((loading && !user) || isCheckingAuth) return spinner;
 
     if (isAuthPage) {
       // For auth pages: render if no user or user not verified
-      if (!loading && (!user || !user.emailVerified)) {
+      if (!user || !user.emailVerified) {
         return <Component {...props} />;
       }
     } else {
       // For protected pages: render if user exists, is verified, and (onboarded or skipOnboardingCheck)
-      if (
-        !loading &&
-        user &&
-        user.emailVerified &&
-        (skipOnboardingCheck ||
-          user.onboarding?.onboardingCompleted ||
-          user.onboarding?.onboardingSkipped ||
-          pathname === "/onboarding")
-      ) {
+      if (canEnter(user, skipOnboardingCheck, pathname)) {
         return <Component {...props} />;
       }
     }
 
-    return null;
+    // A redirect is on its way: keep the spinner up rather than a blank page.
+    return spinner;
   };
 }
 

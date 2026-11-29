@@ -2,7 +2,7 @@
 
 import { OrgSwitcher } from "@/components/layout/org-switcher";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Home03Icon, Layers01Icon, InboxIcon, Target01Icon, Calendar02Icon, LibraryIcon, WorkflowSquare10Icon, Megaphone01Icon } from "@hugeicons/core-free-icons";
+import { Home03Icon, Layers01Icon, InboxIcon, Target01Icon, Calendar02Icon, LibraryIcon, WorkflowSquare10Icon, Megaphone01Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
@@ -40,6 +40,12 @@ const CATEGORIES = [
     label: "Campaigns",
     icon: Megaphone01Icon,
     href: "/visuals/campaigns",
+  },
+  {
+    id: "community",
+    label: "Community",
+    icon: UserGroupIcon,
+    href: "/visuals/community",
   },
 ];
 

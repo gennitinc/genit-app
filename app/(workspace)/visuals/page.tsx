@@ -21,6 +21,7 @@ import {
 } from "@/lib/integrations-api";
 import { isFreePlan, isProPlugin } from "@/lib/plan";
 import { POST_PLATFORMS, getSocialPostStats } from "@/lib/social-posts-api";
+import { communityItems, useCommunity } from "@/lib/community-api";
 import { useQuery } from "@tanstack/react-query";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkCircle02Icon, CrownIcon, MoreHorizontalIcon, PlusSignIcon } from "@hugeicons/core-free-icons";
@@ -40,6 +41,9 @@ const ManageDialog = dynamic(() =>
   )
 );
 const VisualsCharts = dynamic(() => import("./_components/visuals-charts"));
+const CommunityStrip = dynamic(() =>
+  import("@/components/community/community-feed").then((m) => m.CommunityStrip)
+);
 
 const RANGE_PRESETS = [7, 30, 90] as const;
 
@@ -65,6 +69,13 @@ export default function VisualsHomePage() {
     isLoading: integrationsLoading,
   } = useIntegrations();
   const { user } = useUserContext();
+  // Loads more as you scroll along the row, like the app's home.
+  const communityFeed = useCommunity("", 18);
+  const community = communityItems(communityFeed.data?.pages);
+  const loadMoreCommunity = () => {
+    if (communityFeed.hasNextPage && !communityFeed.isFetchingNextPage)
+      void communityFeed.fetchNextPage();
+  };
 
   useEffect(() => {
     const show = () => setChartsReady(true);
@@ -221,11 +232,11 @@ export default function VisualsHomePage() {
           </div>
         </div>
 
-        <div className='flex items-center gap-2'>
+        <div className='flex w-full items-center gap-2 md:w-auto'>
           <div
             role='group'
             aria-label='Date range'
-            className='flex rounded-lg border border-zinc-200 bg-zinc-100 p-0.5 dark:border-white/10 dark:bg-white/5'
+            className='flex flex-1 rounded-lg border border-zinc-200 bg-zinc-100 p-0.5 md:flex-none dark:border-white/10 dark:bg-white/5'
           >
             {RANGE_PRESETS.map((days) => {
               const active = activePreset === days;
@@ -239,7 +250,7 @@ export default function VisualsHomePage() {
                     setTo(isoDate(new Date()));
                   }}
                   className={[
-                    "h-8 rounded-md px-3 text-[13px] tabular-nums transition-colors",
+                    "h-8 flex-1 rounded-md px-3 text-[13px] tabular-nums transition-colors md:flex-none",
                     active
                       ? "bg-white font-semibold text-zinc-900 shadow-sm ring-1 ring-zinc-200 dark:bg-[#1a1a1a] dark:text-white dark:ring-white/10"
                       : "font-medium text-zinc-500 hover:text-zinc-900 dark:text-white/50 dark:hover:text-white",
@@ -271,7 +282,29 @@ export default function VisualsHomePage() {
         <div className='h-[460px] animate-pulse rounded-2xl border border-zinc-200 bg-white dark:border-white/10 dark:bg-white/[0.035]' />
       )}
 
-      <section className='mt-5'>
+      {/* Designs other creators published, as on the app's home. */}
+      {community.length ? (
+        <section className='mt-8'>
+          <div className='mb-4 flex items-center justify-between gap-3'>
+            <h2 className='text-base font-semibold'>
+              <LocalizedText text={"Community"} />
+            </h2>
+            <Link
+              href='/visuals/community'
+              className='inline-flex h-9 shrink-0 items-center justify-center rounded-xl px-3 text-sm text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 sm:border sm:border-zinc-200 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white sm:dark:border-white/10'
+            >
+              <LocalizedText text={"See more"} />
+            </Link>
+          </div>
+          <CommunityStrip
+            items={community}
+            onEndReached={loadMoreCommunity}
+            loadingMore={communityFeed.isFetchingNextPage}
+          />
+        </section>
+      ) : null}
+
+      <section className='mt-8'>
         <div className='flex items-center justify-between gap-3 sm:items-start'>
           <div>
             <h2 className='text-base font-semibold'>

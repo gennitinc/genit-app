@@ -142,7 +142,7 @@ export function Navbar({ title }: NavbarProps) {
         <div className='relative flex min-w-0 items-center gap-1 sm:gap-3'>
           {/* Logo */}
           <Link
-            href={hostHref("/")}
+            href={hostHref(user ? "/visuals" : "/")}
             className={cn(
               "flex items-center"
               // state === "collapsed" && !isMobile && "justify-start",

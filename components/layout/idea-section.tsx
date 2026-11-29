@@ -452,7 +452,11 @@ export function IdeaSection() {
     brandSaveStatus,
     brandIdentityEnabled,
     setBrandIdentityEnabled,
+    selectedFiles,
+    setSelectedFiles,
   } = useProjectDesign();
+  // A community design opened with "Make my version" rides along as the reference.
+  const referenceDesign = selectedFiles[0];
 
   const { user, updateOrganization } = useUserContext();
 
@@ -740,7 +744,7 @@ export function IdeaSection() {
         const res = await createProject(
           formattedInput,
           attachedFiles as any,
-          undefined,
+          referenceDesign ? [referenceDesign] : undefined,
           selectedDesignTypeId || undefined,
           undefined,
           undefined,
@@ -1027,6 +1031,28 @@ export function IdeaSection() {
             transition={{ duration: 0.5, delay: 0.3 }}
           >
             <div className='relative'>
+              {/* Community design picked with "Make my version" */}
+              {referenceDesign && !isGenerating && (
+                <div className='mb-3 flex items-center gap-2 rounded-lg border border-border bg-muted-foreground/5 p-2'>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={referenceDesign}
+                    alt='Reference design'
+                    className='h-10 w-8 shrink-0 rounded object-cover'
+                  />
+                  <p className='min-w-0 flex-1 text-xs text-muted-foreground'>
+                    <LocalizedText text='Reference design attached. Describe your version.' />
+                  </p>
+                  <button
+                    type='button'
+                    onClick={() => setSelectedFiles([])}
+                    aria-label='Remove reference design'
+                    className='rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
+                  >
+                    <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />
+                  </button>
+                </div>
+              )}
               {/* File Attachments */}
               {attachedFiles.length > 0 && !isGenerating && (
                 <div className='custom-scrollbar-horizontal mb-3 flex flex-wrap gap-2'>

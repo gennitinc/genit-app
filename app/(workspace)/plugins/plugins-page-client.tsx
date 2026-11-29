@@ -6,8 +6,10 @@ import { PluginsCatalog } from "@/components/plugins/plugins-catalog";
 import { useUserContext } from "@/context/AuthenticatedContext";
 
 export function PluginsPageClient() {
-  const { user, loading } = useUserContext();
-  const authenticated = !loading && Boolean(user);
+  // Key off the user, not `loading`: a background refresh must not swap the
+  // workspace view for the public one.
+  const { user } = useUserContext();
+  const authenticated = Boolean(user);
 
   if (!authenticated) {
     return (

@@ -59,7 +59,7 @@ export function AppSidebar({
     >
       <SidebarHeader className='flex-row justify-start'>
         <Link
-          href={hostHref("/")}
+          href={hostHref("/visuals")}
           className={cn(
             "flex items-center pb-2",
             state === "collapsed" && !isMobile && "justify-start"

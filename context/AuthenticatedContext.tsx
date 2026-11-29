@@ -10,9 +10,8 @@ import Loading from "@/utils/Loading";
 import { apiResponse } from "@/utils/apiResponse";
 import axios from "axios";
 import cookie from "js-cookie";
-import React, { ReactNode, useEffect, useState } from "react";
+import React, { ReactNode, useEffect, useRef, useState } from "react";
 
-const uToken = cookie.get("genituToken");
 
 export enum Plan {
   BASIC = "Basic",
@@ -245,7 +244,8 @@ interface AuthenticatedContextInt {
   setuser: React.Dispatch<React.SetStateAction<User | null>>;
   loading: boolean;
   setLoading: React.Dispatch<React.SetStateAction<boolean>>;
-  fetchCurrentUser: () => Promise<void>;
+  /** Refreshes the signed-in user and returns it (null when signed out or on error). */
+  fetchCurrentUser: () => Promise<User | null>;
   switchOrganization: (orgId: string) => Promise<void>;
   createOrganization: (payload: {
     businessName: string;
@@ -323,16 +323,23 @@ export function AuthenticatedContextProvider({
   const [isNetworkErrorWithDelay, setIsNetworkErrorWithDelay] = useState(false);
   const [loading, setLoading] = useState(true);
   const [dataFetched, setDataFetched] = useState(false);
-  const fetchCurrentUser = async () => {
-    setLoading(true);
+  // Only the first load blocks the UI. Later refreshes (after sign-in, saving
+  // settings, onboarding) update the user in place: flipping `loading` again
+  // makes every withAuth page swap to a full-screen spinner and remount, which
+  // looks like the whole app reloading.
+  const initialLoadDone = useRef(false);
+  const fetchCurrentUser = async (): Promise<User | null> => {
+    if (!initialLoadDone.current) setLoading(true);
     setIsNetworkError(false);
     setIsNetworkErrorWithDelay(false);
+    let fetched: User | null = null;
 
     try {
       const response = await apiResponse.get("/user/active-user");
 
       if (response.status === 200) {
         setuser(response.data.user);
+        fetched = response.data.user as User;
         setStatusValue(response.data.user.status);
         setDataFetched(true);
       } else {
@@ -360,8 +367,10 @@ export function AuthenticatedContextProvider({
         }
       }
     } finally {
+      initialLoadDone.current = true;
       setLoading(false);
     }
+    return fetched;
   };
 
   const switchOrganization = async (orgId: string) => {
@@ -622,8 +631,13 @@ export function AuthenticatedContextProvider({
   };
 
   useEffect(() => {
-    if (uToken) fetchCurrentUser();
-    else setLoading(false); // No need to fetch if there's no token
+    // Read the cookie now, not at module load, so a token set after the page
+    // loaded (sign-in, handoff) is seen.
+    if (cookie.get("genituToken")) fetchCurrentUser();
+    else {
+      initialLoadDone.current = true;
+      setLoading(false);
+    } // No need to fetch if there's no token
   }, [isReload]);
 
   useEffect(() => {
@@ -646,7 +660,7 @@ export function AuthenticatedContextProvider({
 
   // Show network status only for actual network errors when user exists
   const shouldShowNetworkStatus =
-    isNetworkErrorWithDelay && uToken && user !== null;
+    isNetworkErrorWithDelay && Boolean(cookie.get("genituToken")) && user !== null;
 
   return (
     <AuthenticatedContext.Provider

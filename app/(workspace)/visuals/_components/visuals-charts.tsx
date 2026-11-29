@@ -85,7 +85,7 @@ function Delta({ values }: { values: number[] }) {
   if (!result) return <p className='h-4' />;
   const percent = Math.round(result.change * 100);
   return (
-    <p className='flex h-4 items-center gap-1 text-xs tabular-nums'>
+    <p className='flex h-4 items-center gap-1 overflow-hidden text-xs whitespace-nowrap tabular-nums'>
       <span className='font-medium text-zinc-900 dark:text-white'>
         {percent > 0 ? "↑" : percent < 0 ? "↓" : ""} {Math.abs(percent)}%
       </span>
@@ -112,11 +112,11 @@ function Kpi({
   const values = dataKey ? data.map((day) => day[dataKey]) : [];
   const sparkData = useMemo(() => bucket(data, 15), [data]);
   return (
-    <div className='flex min-w-0 flex-col gap-1.5 p-5'>
-      <p className='text-[13px] font-medium text-zinc-500 dark:text-white/55'>
+    <div className='flex min-w-0 flex-col gap-1.5 p-4 sm:p-5'>
+      <p className='truncate text-[12.5px] font-medium text-zinc-500 sm:text-[13px] dark:text-white/55'>
         <LocalizedText text={label} />
       </p>
-      <p className='text-3xl leading-tight font-semibold tracking-tight tabular-nums'>
+      <p className='text-[28px] leading-tight font-semibold tracking-tight tabular-nums sm:text-3xl'>
         {value === undefined ? "—" : formatNumber(value)}
       </p>
       {dataKey ? (
@@ -172,13 +172,11 @@ export default function VisualsCharts({
     activityData.length > 1
       ? `${activityData[0].name} – ${activityData[activityData.length - 1].name}`
       : activityData[0]?.name;
-  const panel =
-    "rounded-xl border border-zinc-200 bg-white dark:border-white/10 dark:bg-[#0b0b0b]";
 
   return (
     <>
       {/* A 1px gap over a border-colored backdrop draws the dividers at every breakpoint. */}
-      <div className='grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 xl:grid-cols-4 dark:border-white/10 dark:bg-white/10 [&>*]:bg-white dark:[&>*]:bg-[#0b0b0b]'>
+      <div className='grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 xl:grid-cols-4 dark:border-white/10 dark:bg-white/10 [&>*]:bg-white dark:[&>*]:bg-[#0b0b0b]'>
         <Kpi
           label='Posts drafted'
           value={stats?.drafted}
@@ -205,7 +203,8 @@ export default function VisualsCharts({
         />
       </div>
 
-      <section className={`${panel} mt-4 p-5`}>
+      {/* On phones the chart sits on the page like the app's, without a box. */}
+      <section className='mt-4 py-4 sm:rounded-xl sm:border sm:border-zinc-200 sm:bg-white sm:p-5 sm:dark:border-white/10 sm:dark:bg-[#0b0b0b]'>
         <div className='flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
           <div>
             <p className='text-[13px] font-medium text-zinc-500 dark:text-white/55'>
@@ -223,7 +222,7 @@ export default function VisualsCharts({
           <div
             role='tablist'
             aria-label='Metric'
-            className='flex border-b border-zinc-200 dark:border-white/10'
+            className='flex w-full border-b border-zinc-200 sm:w-auto dark:border-white/10'
           >
             {METRICS.map((key) => {
               const active = key === metric;
@@ -235,7 +234,7 @@ export default function VisualsCharts({
                   aria-selected={active}
                   onClick={() => setMetric(key)}
                   className={[
-                    "-mb-px border-b-2 px-3 pb-2 text-[13px] transition-colors",
+                    "-mb-px flex-1 border-b-2 px-3 pb-2 text-[13px] transition-colors sm:flex-none",
                     active
                       ? "border-zinc-900 font-semibold text-zinc-900 dark:border-white dark:text-white"
                       : "border-transparent font-medium text-zinc-500 hover:text-zinc-900 dark:text-white/50 dark:hover:text-white",
@@ -248,7 +247,7 @@ export default function VisualsCharts({
           </div>
         </div>
 
-        <div className='mt-6 h-[320px]'>
+        <div className='mt-6 h-[190px] sm:h-[320px]'>
           <ResponsiveContainer width='100%' height='100%'>
             <AreaChart
               data={chartData}

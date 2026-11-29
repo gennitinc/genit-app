@@ -1,5 +1,4 @@
 "use client";
-import { hostHref } from "@/lib/domains";
 
 import { AuthMediaCarousel, loginCarouselData } from "./AuthMediaCarousel";
 import { LocalizedText } from "@/components/localized-text";
@@ -97,12 +96,9 @@ export const LoginComp = () => {
           // sameSite: "strict",
         });
 
-        // Fetch current user data
-        await fetchCurrentUser();
-
-        // Check verification and onboarding status, redirect accordingly
-        const userData = await apiResponse.get("/user/active-user");
-        const currentUser = userData.data.user;
+        // Load the user once; withAuth on this page reacts to it and redirects.
+        const currentUser = await fetchCurrentUser();
+        if (!currentUser) throw new Error("Could not load your account");
         identifyAndTrackAuth(
           {
             id: currentUser._id,
@@ -118,20 +114,16 @@ export const LoginComp = () => {
           { auth_method: "password" }
         );
 
+        // Verified users are sent on by withAuth (to onboarding or `redirect`),
+        // so navigating here too would race it. It keeps unverified users on
+        // this page, so send them to verification ourselves.
         if (!currentUser.emailVerified) {
-          // Not verified - redirect to verification
           router.push(
             withAuthRedirect(
               `/account/verify?email=${encodeURIComponent(currentUser.email)}`,
               redirect
             )
           );
-        } else if (!currentUser.onboarding?.onboardingCompleted) {
-          // Verified but not onboarded - redirect to onboarding
-          router.push(withAuthRedirect("/onboarding", redirect));
-        } else {
-          // Verified and onboarded - go to inspire create
-          router.push(hostHref(redirect));
         }
       }
     } catch (error: any) {
@@ -176,12 +168,9 @@ export const LoginComp = () => {
           // sameSite: "strict",
         });
 
-        // Fetch current user data
-        await fetchCurrentUser();
-
-        // Check verification and onboarding status, redirect accordingly
-        const userData = await apiResponse.get("/user/active-user");
-        const currentUser = userData.data.user;
+        // Load the user once; withAuth on this page reacts to it and redirects.
+        const currentUser = await fetchCurrentUser();
+        if (!currentUser) throw new Error("Could not load your account");
         identifyAndTrackAuth(
           {
             id: currentUser._id,
@@ -197,20 +186,16 @@ export const LoginComp = () => {
           { auth_method: "google" }
         );
 
+        // Verified users are sent on by withAuth (to onboarding or `redirect`),
+        // so navigating here too would race it. It keeps unverified users on
+        // this page, so send them to verification ourselves.
         if (!currentUser.emailVerified) {
-          // Not verified - redirect to verification
           router.push(
             withAuthRedirect(
               `/account/verify?email=${encodeURIComponent(currentUser.email)}`,
               redirect
             )
           );
-        } else if (!currentUser.onboarding?.onboardingCompleted) {
-          // Verified but not onboarded - redirect to onboarding
-          router.push(withAuthRedirect("/onboarding", redirect));
-        } else {
-          // Verified and onboarded - go to inspire create
-          router.push(hostHref(redirect));
         }
       }
     } catch (error: any) {
