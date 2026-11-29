@@ -2,6 +2,7 @@ import {
   APP_URL,
   SESSION_COOKIE,
   SIGNED_IN_HINT_COOKIE,
+  SIGNED_IN_PROFILE_COOKIE,
   SITE_HOST,
   hostKind,
   routeRequest,
@@ -81,6 +82,14 @@ export async function proxy(request: NextRequest) {
       });
     } else if (!session && hint) {
       response.cookies.set(SIGNED_IN_HINT_COOKIE, "", {
+        domain: `.${SITE_HOST}`,
+        path: "/",
+        maxAge: 0,
+      });
+    }
+    // No session here means nobody to show on the site's navbar either.
+    if (!session && request.cookies.has(SIGNED_IN_PROFILE_COOKIE)) {
+      response.cookies.set(SIGNED_IN_PROFILE_COOKIE, "", {
         domain: `.${SITE_HOST}`,
         path: "/",
         maxAge: 0,

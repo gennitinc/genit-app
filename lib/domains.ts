@@ -20,6 +20,57 @@ export const SESSION_COOKIE = "genituToken";
  */
 export const SIGNED_IN_HINT_COOKIE = "genit_signed_in";
 
+/**
+ * Who is signed in, for the marketing site's navbar: username and avatar
+ * only, no credentials. The app writes it (Domain=.trygenit.com) once the
+ * user loads, and clears it on sign-out; the site only reads it. Unlike the
+ * hint above it is readable by page code, since the navbar renders from it.
+ */
+export const SIGNED_IN_PROFILE_COOKIE = "genit_profile";
+
+export type SignedInProfile = { username: string; avatar?: string };
+
+/** `Domain=.trygenit.com` on the real hosts; host-only elsewhere (localhost, previews). */
+function profileCookieAttributes() {
+  const host = window.location.hostname;
+  const shared = host === SITE_HOST || host.endsWith(`.${SITE_HOST}`);
+  return `${shared ? `; Domain=.${SITE_HOST}` : ""}; Path=/; SameSite=Lax${
+    window.location.protocol === "https:" ? "; Secure" : ""
+  }`;
+}
+
+export function readSignedInProfile(): SignedInProfile | null {
+  if (typeof document === "undefined") return null;
+  const raw = document.cookie
+    .split("; ")
+    .find((part) => part.startsWith(`${SIGNED_IN_PROFILE_COOKIE}=`))
+    ?.slice(SIGNED_IN_PROFILE_COOKIE.length + 1);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(decodeURIComponent(raw));
+    return typeof parsed?.username === "string" && parsed.username
+      ? { username: parsed.username, avatar: parsed.avatar || undefined }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSignedInProfile(profile: SignedInProfile) {
+  if (typeof document === "undefined") return;
+  const value = encodeURIComponent(
+    JSON.stringify({ username: profile.username, avatar: profile.avatar || "" })
+  );
+  document.cookie = `${SIGNED_IN_PROFILE_COOKIE}=${value}; Max-Age=${
+    30 * 24 * 60 * 60
+  }${profileCookieAttributes()}`;
+}
+
+export function clearSignedInProfile() {
+  if (typeof document === "undefined") return;
+  document.cookie = `${SIGNED_IN_PROFILE_COOKIE}=; Max-Age=0${profileCookieAttributes()}`;
+}
+
 const APP_PATHS = [
   "/signin",
   "/signup",

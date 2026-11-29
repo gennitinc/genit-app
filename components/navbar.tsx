@@ -23,8 +23,7 @@ import { cn } from "@/lib/utils";
 import appLogo from "@/resources/images/genit.svg";
 import cookie from "js-cookie";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { LockIcon, Share08Icon, Copy01Icon, TwitterIcon, Facebook01Icon, Linkedin01Icon, Sun01Icon, MoonIcon, PencilEdit01Icon } from "@hugeicons/core-free-icons";
-import { useTheme } from "next-themes";
+import { LockIcon, Share08Icon, Copy01Icon, TwitterIcon, Facebook01Icon, Linkedin01Icon, PencilEdit01Icon } from "@hugeicons/core-free-icons";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -36,7 +35,6 @@ interface NavbarProps {
 
 export function Navbar({ title }: NavbarProps) {
   const { user } = useUserContext();
-  const { theme, setTheme } = useTheme();
   const router = useRouter();
   const [isMobile, setIsMobile] = useState(false);
   const [isUserPopoverOpen, setIsUserPopoverOpen] = useState(false);
@@ -332,39 +330,12 @@ export function Navbar({ title }: NavbarProps) {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button
-            variant='ghost'
-            size='sm'
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className='hover:bg-accent h-8 w-8 rounded-lg p-0'
-          >
-            {theme === "dark" ? (
-              <HugeiconsIcon icon={Sun01Icon} className='h-4 w-4' />
-            ) : (
-              <HugeiconsIcon icon={MoonIcon} className='h-4 w-4' />
-            )}
-          </Button>
-
           <UserPopOver />
         </div>
       )}
       {/* Mobile Right Section */}
       {isMobile && (
         <div className='flex items-center gap-2'>
-          {/* Theme Toggle - Mobile */}
-          <Button
-            variant='ghost'
-            size='sm'
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className='hover:bg-accent h-8 w-8 rounded-lg p-0'
-          >
-            {theme === "dark" ? (
-              <HugeiconsIcon icon={Sun01Icon} className='h-4 w-4' />
-            ) : (
-              <HugeiconsIcon icon={MoonIcon} className='h-4 w-4' />
-            )}
-          </Button>
-
           {/* User Avatar - Mobile */}
           <UserPopOver />
         </div>

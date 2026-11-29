@@ -8,6 +8,7 @@ import {
 } from "@/lib/mixpanelClient";
 import Loading from "@/utils/Loading";
 import { apiResponse } from "@/utils/apiResponse";
+import { clearSignedInProfile, writeSignedInProfile } from "@/lib/domains";
 import axios from "axios";
 import cookie from "js-cookie";
 import React, { ReactNode, useEffect, useRef, useState } from "react";
@@ -357,6 +358,7 @@ export function AuthenticatedContextProvider({
         // Protected pages own their redirect through withAuth.
         if (error.response.status === 401 || error.response.status === 403) {
           cookie.remove("genituToken");
+          clearSignedInProfile();
           setuser(null);
           setDataFetched(false);
         } else {
@@ -639,6 +641,12 @@ export function AuthenticatedContextProvider({
       setLoading(false);
     } // No need to fetch if there's no token
   }, [isReload]);
+
+  // Let the marketing site show who is signed in (name and avatar only).
+  useEffect(() => {
+    if (!user?.username) return;
+    writeSignedInProfile({ username: user.username, avatar: user.userdp });
+  }, [user?.username, user?.userdp]);
 
   useEffect(() => {
     if (!user?._id) return;

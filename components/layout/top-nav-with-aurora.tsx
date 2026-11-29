@@ -2,17 +2,13 @@
 
 import { hostHref } from "@/lib/domains";
 import { Logo } from "../logo";
-import { Button } from "../ui/button";
 import { SidebarTrigger } from "../ui/sidebar";
 import UserPopOver from "../user/userPopOver";
 import { LocalizedText } from "@/components/localized-text";
 import { cn } from "@/lib/utils";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Sun01Icon, MoonIcon } from "@hugeicons/core-free-icons";
-import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { RefObject, useEffect, useState } from "react";
+import { RefObject } from "react";
 
 interface TopNavWithAuroraProps {
   scrollContainerRef?: RefObject<HTMLDivElement>;
@@ -21,13 +17,7 @@ interface TopNavWithAuroraProps {
 export default function TopNavWithAurora({
   scrollContainerRef: _scrollContainerRef,
 }: TopNavWithAuroraProps) {
-  const { theme, setTheme } = useTheme();
   const pathName = usePathname();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
     <header
@@ -48,19 +38,6 @@ export default function TopNavWithAurora({
           </Link>
         </div>
         <div className='z-20 flex items-center gap-4'>
-          <Button
-            variant='ghost'
-            size='sm'
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className='hover:bg-accent h-8 w-8 rounded-lg p-0'
-          >
-            {mounted && theme === "dark" ? (
-              <HugeiconsIcon icon={Sun01Icon} className='h-4 w-4' />
-            ) : (
-              <HugeiconsIcon icon={MoonIcon} className='h-4 w-4' />
-            )}
-          </Button>
-
           <UserPopOver />
         </div>
       </div>

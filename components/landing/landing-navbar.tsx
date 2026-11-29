@@ -1,6 +1,10 @@
 "use client";
 
-import { hostHref } from "@/lib/domains";
+import {
+  hostHref,
+  readSignedInProfile,
+  type SignedInProfile,
+} from "@/lib/domains";
 import { LanguageSelect } from "@/components/language-select";
 import { Logo } from "../logo";
 import Aurora from "../ui/aurora";
@@ -43,9 +47,8 @@ import { useUserContext } from "@/context/AuthenticatedContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowDown01Icon, ArrowRight02Icon, Sun01Icon, MoonIcon, PanelRightIcon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, ArrowRight02Icon, PanelRightIcon } from "@hugeicons/core-free-icons";
 
-import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -145,7 +148,6 @@ const featuredPlugins = [
 
 export function LandingNavbar() {
   const { t } = useLanguage();
-  const { theme, setTheme } = useTheme();
   const user = useUserContext().user;
   const { total: totalPlugins } = useAvailablePlugins();
   const [mounted, setMounted] = useState(false);
@@ -163,6 +165,12 @@ export function LandingNavbar() {
   };
 
   const currentUser = mounted ? user : null;
+  // On the marketing site the session lives on the app host, so the user
+  // context is empty; the app leaves a name-and-avatar cookie for us instead.
+  const [siteProfile, setSiteProfile] = useState<SignedInProfile | null>(null);
+  const profile: SignedInProfile | null = currentUser
+    ? { username: currentUser.username, avatar: currentUser.userdp }
+    : siteProfile;
 
   const navigation = [
     // { name: t("Platform"), href: "/platform" },
@@ -195,6 +203,7 @@ export function LandingNavbar() {
 
   useEffect(() => {
     setMounted(true);
+    setSiteProfile(readSignedInProfile());
 
     return () => {
       if (pluginsCloseTimer.current) clearTimeout(pluginsCloseTimer.current);
@@ -385,8 +394,34 @@ export function LandingNavbar() {
                 </Link>
               </div>
 
-              {currentUser ? (
-                <UserPopOver />
+              {profile ? (
+                <div className='flex items-center gap-2'>
+                  {/* Desktop only: on phones the avatar already leads to the app. */}
+                  <Link
+                    href={hostHref("/visuals")}
+                    className='hidden h-10 items-center justify-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-cyan-500/30 focus-visible:outline-hidden lg:inline-flex'
+                  >
+                    <span>{t("Switch to app")}</span>
+                    <HugeiconsIcon icon={ArrowRight02Icon} className='ml-1 h-4 w-4' />
+                  </Link>
+                  {currentUser ? (
+                    <UserPopOver />
+                  ) : (
+                    <Link
+                      href={hostHref("/visuals")}
+                      title={profile.username}
+                      aria-label={`${profile.username}, open the app`}
+                      className='rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden'
+                    >
+                      <Avatar className='h-8 w-8'>
+                        <AvatarImage src={profile.avatar} alt={profile.username} />
+                        <AvatarFallback>
+                          {profile.username[0]?.toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                    </Link>
+                  )}
+                </div>
               ) : (
                 <div className='flex items-center gap-2'>
                   <Link
@@ -410,23 +445,6 @@ export function LandingNavbar() {
                 iconOnly
                 className='hover:bg-accent dark:hover:bg-accent h-8 w-auto gap-1 rounded-lg border-transparent bg-transparent px-2 shadow-none dark:bg-transparent'
               />
-
-              <Button
-                variant='ghost'
-                size='sm'
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className='hover:bg-accent h-8 w-8 rounded-lg p-0'
-              >
-                {mounted ? (
-                  theme === "dark" ? (
-                    <HugeiconsIcon icon={Sun01Icon} className='h-4 w-4' />
-                  ) : (
-                    <HugeiconsIcon icon={MoonIcon} className='h-4 w-4' />
-                  )
-                ) : (
-                  <div className='h-4 w-4' />
-                )}
-              </Button>
             </div>
           </div>
 
@@ -478,7 +496,20 @@ export function LandingNavbar() {
                     </Link>
                   ))}
                   <hr className='my-4' />
-                  {currentUser ? (
+                  {profile && !currentUser ? (
+                    <Link
+                      href={hostHref("/visuals")}
+                      className='flex items-center gap-2 rounded-lg p-2 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                    >
+                      <Avatar className='h-10 w-10'>
+                        <AvatarImage src={profile.avatar} alt={profile.username} />
+                        <AvatarFallback>
+                          {profile.username[0]?.toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <span className='font-medium'>{profile.username}</span>
+                    </Link>
+                  ) : currentUser ? (
                     <Link
                       href={`/creator/${currentUser?.username}`}
                       className='flex items-center gap-2 rounded-lg p-2 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800'

@@ -1,6 +1,6 @@
 "use client";
 
-import { hostHref } from "@/lib/domains";
+import { clearSignedInProfile, hostHref } from "@/lib/domains";
 import { useUserContext } from "@/context/AuthenticatedContext";
 import { useToast } from "@/hooks/use-toast";
 import cookie from "js-cookie";
@@ -17,6 +17,7 @@ export const useAccountActions = () => {
 
   const cleanupSession = useCallback(() => {
     cookie.remove("genituToken");
+    clearSignedInProfile();
     setuser(null);
   }, [setuser]);
 
