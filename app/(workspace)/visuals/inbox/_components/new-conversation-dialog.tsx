@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import type { CreateConversationInput } from "@/lib/inbox-api";
 import type { IntegrationConnection } from "@/lib/integrations-api";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const channelPlatform = (account?: IntegrationConnection) =>
   String(
@@ -27,6 +28,7 @@ export function NewConversationDialog({
   pending: boolean;
   onCreate: (input: CreateConversationInput, message: string) => void;
 }) {
+  const { t: tUI } = useLanguage();
   const [integrationId, setIntegrationId] = useState("");
   const [name, setName] = useState("");
   const [recipient, setRecipient] = useState("");
@@ -94,7 +96,7 @@ export function NewConversationDialog({
               className='mt-2'
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder='Jane Doe'
+              placeholder={tUI("Jane Doe")}
             />
           </label>
           <label className='block text-sm font-medium'>
@@ -145,7 +147,7 @@ export function NewConversationDialog({
                 className='bg-background focus-visible:ring-ring mt-2 min-h-32 w-full resize-y rounded-md border px-3 py-2 outline-none focus-visible:ring-2'
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
-                placeholder='Write your message…'
+                placeholder={tUI("Write your message…")}
               />
             </label>
           )}

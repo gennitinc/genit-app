@@ -84,6 +84,8 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const MENU_ICONS: Record<string, IconSource> = {
   Clock: Clock01Icon,
@@ -212,6 +214,7 @@ function RemovableEdge({
   style,
   selected,
 }: EdgeProps) {
+  const { t } = useLanguage();
   const { isEditMode, removeEdge } = React.useContext(AutomationCanvasContext);
   const [path, labelX, labelY] = getSmoothStepPath({
     sourceX,
@@ -232,8 +235,8 @@ function RemovableEdge({
               event.stopPropagation();
               removeEdge(id);
             }}
-            title='Remove connection'
-            aria-label='Remove connection'
+            title={t("Remove connection")}
+            aria-label={t("Remove connection")}
             className={cn(
               "nodrag nopan border-border bg-background text-muted-foreground hover:border-destructive/60 hover:text-destructive absolute flex h-5 w-5 items-center justify-center rounded-full border shadow-sm transition-[opacity,color,border-color] duration-150",
               selected ? "opacity-100" : "opacity-60 hover:opacity-100"
@@ -268,6 +271,7 @@ export default function AutomationWorkflow({
   isFullscreen,
   onToggleFullscreen,
 }: AutomationWorkflowProps) {
+  const { t: tUI } = useLanguage();
   const { focusedGenerationId, messages } = useProjectDesign();
   const projectId = slug || null;
   const [nodes, setNodes] = useNodesState([]);
@@ -586,7 +590,7 @@ export default function AutomationWorkflow({
       setValidation(res.data.validationErrors || [], res.data.ready);
       showGraph(next);
       if (res.data.dropped?.length)
-        toast.warning("Some invalid connections were removed", {
+        toast.warning(translateUI("Some invalid connections were removed"), {
           description: res.data.dropped.join("\n"),
         });
       saveFailuresRef.current = 0;
@@ -615,7 +619,7 @@ export default function AutomationWorkflow({
         setSaveStatus("error");
         console.error("Auto-save error:", err);
         if (saveFailuresRef.current === 1)
-          toast.error("Couldn't save the workflow", {
+          toast.error(translateUI("Couldn't save the workflow"), {
             description:
               err?.response?.data?.message ||
               "Your changes are kept here and will be retried automatically.",
@@ -702,12 +706,12 @@ export default function AutomationWorkflow({
   const onTestRun = useCallback(
     async (nodeId: string) => {
       if (!projectId) {
-        toast.error("Project ID is missing. Cannot run test.");
+        toast.error(translateUI("Project ID is missing. Cannot run test."));
         return;
       }
       try {
         onNodeDataChange(nodeId, { isTesting: true });
-        toast.loading("Running zero-credit dry run...", {
+        toast.loading(translateUI("Running zero-credit dry run..."), {
           id: `test-run-${nodeId}`,
         });
         // The dry run reads the stored workflow, so save pending edits first.
@@ -718,12 +722,12 @@ export default function AutomationWorkflow({
         );
         if (res.data?.success) {
           const trace = automationTraceSummary(res.data?.data?.trace);
-          toast.success(res.data.message || `Zero-credit dry run passed.`, {
+          toast.success(res.data.message || translateUI("Zero-credit dry run passed."), {
             id: `test-run-${nodeId}`,
             description: trace || undefined,
           });
         } else {
-          toast.error("Dry run found issues", { id: `test-run-${nodeId}` });
+          toast.error(translateUI("Dry run found issues"), { id: `test-run-${nodeId}` });
         }
       } catch (err: any) {
         console.error(err);
@@ -1369,7 +1373,7 @@ export default function AutomationWorkflow({
             onClick={undo}
             disabled={!isEditMode || !history.canUndo}
             className='hover:bg-accent h-7 w-7 rounded p-0 disabled:cursor-not-allowed disabled:opacity-40'
-            title='Undo (Ctrl+Z)'
+            title={tUI("Undo (Ctrl+Z)")}
           >
             <HugeiconsIcon icon={Undo02Icon} className='h-3.5 w-3.5' />
           </Button>
@@ -1381,7 +1385,7 @@ export default function AutomationWorkflow({
             onClick={redo}
             disabled={!isEditMode || !history.canRedo}
             className='hover:bg-accent h-7 w-7 rounded p-0 disabled:cursor-not-allowed disabled:opacity-40'
-            title='Redo (Ctrl+Y)'
+            title={tUI("Redo (Ctrl+Y)")}
           >
             <HugeiconsIcon icon={Redo02Icon} className='h-3.5 w-3.5' />
           </Button>
@@ -1394,7 +1398,7 @@ export default function AutomationWorkflow({
             size='sm'
             onClick={() => reactFlowInstance?.zoomIn({ duration: 200 })}
             className='hover:bg-accent h-7 w-7 rounded p-0'
-            title='Zoom In'
+            title={tUI("Zoom In")}
           >
             <HugeiconsIcon icon={PlusSignIcon} className='h-3.5 w-3.5' />
           </Button>
@@ -1405,7 +1409,7 @@ export default function AutomationWorkflow({
             size='sm'
             onClick={() => reactFlowInstance?.zoomOut({ duration: 200 })}
             className='hover:bg-accent h-7 w-7 rounded p-0'
-            title='Zoom Out'
+            title={tUI("Zoom Out")}
           >
             <HugeiconsIcon icon={MinusSignIcon} className='h-3.5 w-3.5' />
           </Button>
@@ -1418,7 +1422,7 @@ export default function AutomationWorkflow({
               reactFlowInstance?.fitView({ padding: 0.2, duration: 200 })
             }
             className='hover:bg-accent h-7 w-7 rounded p-0'
-            title='Fit View'
+            title={tUI("Fit View")}
           >
             <HugeiconsIcon icon={ViewIcon} className='h-3.5 w-3.5' />
           </Button>
@@ -1448,7 +1452,7 @@ export default function AutomationWorkflow({
                           autoFocus
                           value={addSearch}
                           onChange={(event) => setAddSearch(event.target.value)}
-                          placeholder='Search nodes and 1,800+ apps'
+                          placeholder={tUI("Search nodes and 1,800+ apps")}
                           className='border-border bg-muted/40 text-foreground placeholder:text-muted-foreground h-8 w-full rounded-md border pr-2 pl-7 text-xs transition-[border-color] duration-150 outline-none focus:border-violet-500/60'
                         />
                       </div>
@@ -1456,7 +1460,7 @@ export default function AutomationWorkflow({
                     <div className='overflow-y-auto py-1'>
                       {catalogLoading && !composioToolkits.length && (
                         <div className='text-muted-foreground flex items-center gap-2 px-3 py-2 text-[10px]'>
-                          <LoadingFileLoader size={12} /> Loading connected apps
+                          <LoadingFileLoader size={12} />{" "}<LocalizedText text={"Loading connected apps"} />
                         </div>
                       )}
                       {addNodeMenu.map((category, catIdx) => (
@@ -1467,7 +1471,7 @@ export default function AutomationWorkflow({
                               catIdx > 0 ? "border-border/50 border-t" : ""
                             )}
                           >
-                            {category.label}
+                            <LocalizedText text={category.label} />
                           </div>
                           {category.items.map((item) => {
                             const IconComponent =
@@ -1504,7 +1508,7 @@ export default function AutomationWorkflow({
                                   <IconSourceView icon={IconComponent} className='text-muted-foreground h-3.5 w-3.5' />
                                 )}
                                 <span className='min-w-0 flex-1 truncate'>
-                                  {item.label}
+                                  <LocalizedText text={item.label} />
                                 </span>
                                 {item.connected ? (
                                   <span className='bg-neutral inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700 dark:text-emerald-400'>
@@ -1512,7 +1516,7 @@ export default function AutomationWorkflow({
                                   </span>
                                 ) : item.initialData?.composioToolkit ? (
                                   <span className='rounded bg-black px-1.5 py-0.5 text-[9px] font-semibold text-white dark:bg-white dark:text-black'>
-                                    Connect
+                                    <LocalizedText text={"Connect"} />
                                   </span>
                                 ) : null}
                               </button>
@@ -1522,7 +1526,7 @@ export default function AutomationWorkflow({
                       ))}
                       {!catalogLoading && !addNodeMenu.length && (
                         <p className='text-muted-foreground px-3 py-5 text-center text-[10px]'>
-                          No matching node or connected app
+                          <LocalizedText text={"No matching node or connected app"} />
                         </p>
                       )}
                     </div>
@@ -1588,10 +1592,10 @@ export default function AutomationWorkflow({
                 type='button'
                 onClick={() => void saveNow()}
                 className='flex items-center gap-1 text-red-500 hover:text-red-400'
-                title="Couldn't save; retrying automatically. Click to retry now."
+                title={tUI("Couldn't save; retrying automatically. Click to retry now.")}
               >
                 <HugeiconsIcon icon={Alert02Icon} className='h-3 w-3' />
-                <span>Not saved</span>
+                <span><LocalizedText text={"Not saved"} /></span>
               </button>
             )}
           </div>

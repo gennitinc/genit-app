@@ -33,6 +33,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Clock01Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 function safeJsonErrorMessage(value: any): string | undefined {
   let message = value?.error?.message || value?.message;
@@ -140,6 +141,7 @@ export function AIMessage({
   onOptionClick,
   className,
 }: AIMessageProps) {
+  const { t } = useLanguage();
   const { project } = useProjectDesign();
   const [isAnalysisOpen, setIsAnalysisOpen] = useState(false);
   const [displayContent, setDisplayContent] = useState("");
@@ -166,7 +168,7 @@ export function AIMessage({
 
   return (
     <MessageContainer
-      avatar={<AvatarDisplay variant='ai' alt='AI Logo' fallback='AI' />}
+      avatar={<AvatarDisplay variant='ai' alt={t("AI Logo")} fallback='AI' />}
       name={<LocalizedText text={"genit"} />}
       actions={
         <MessageActions

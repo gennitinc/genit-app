@@ -28,6 +28,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 interface NavbarProps {
   title?: string;
@@ -88,14 +89,14 @@ export function Navbar({ title }: NavbarProps) {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);
       toast({
-        title: "Link copied!",
-        description: "Project link has been copied to clipboard.",
+        title: translateUI("Link copied!"),
+        description: translateUI("Project link has been copied to clipboard."),
       });
       setTimeout(() => setCopiedLink(false), 2000);
     } catch (error) {
       toast({
-        title: "Failed to copy",
-        description: "Could not copy link to clipboard.",
+        title: translateUI("Failed to copy"),
+        description: translateUI("Could not copy link to clipboard."),
         variant: "destructive",
       });
     }

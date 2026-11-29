@@ -22,6 +22,7 @@ import { Activity01Icon, Mail01Icon, ImageAdd01Icon, Video01Icon, File02Icon, Mi
 import { IconSourceView, type IconSource } from "@/components/ui/icon-source";
 import { Handle, type NodeProps, Position } from "reactflow";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export const ACTION_ICONS: Record<ActionSubtype, IconSource> = {
   composio_action: Activity01Icon,
@@ -126,6 +127,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
+  const { t } = useLanguage();
   const isEdit = data.isEditMode;
   const subtypeConfig = ACTION_SUBTYPES.find((a) => a.id === data.actionType);
   const videoOnlyPost =
@@ -198,7 +200,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className={inputCls}
-                placeholder='Action Name'
+                placeholder={t("Action Name")}
               />
             </div>
 
@@ -214,7 +216,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                 className={selectCls}
               >
                 <optgroup
-                  label='Messaging'
+                  label={t("Messaging")}
                   className='bg-white text-zinc-800 dark:bg-neutral-900 dark:text-neutral-200'
                 >
                   {ACTION_SUBTYPES.filter(
@@ -226,7 +228,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                   ))}
                 </optgroup>
                 <optgroup
-                  label='Social'
+                  label={t("Social")}
                   className='bg-white text-zinc-800 dark:bg-neutral-900 dark:text-neutral-200'
                 >
                   {ACTION_SUBTYPES.filter((a) => a.category === "social").map(
@@ -238,7 +240,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                   )}
                 </optgroup>
                 <optgroup
-                  label='AI Generation'
+                  label={t("AI Generation")}
                   className='bg-white text-zinc-800 dark:bg-neutral-900 dark:text-neutral-200'
                 >
                   {ACTION_SUBTYPES.filter((a) => a.category === "ai").map(
@@ -250,7 +252,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                   )}
                 </optgroup>
                 <optgroup
-                  label='Productivity'
+                  label={t("Productivity")}
                   className='bg-white text-zinc-800 dark:bg-neutral-900 dark:text-neutral-200'
                 >
                   {ACTION_SUBTYPES.filter(
@@ -296,7 +298,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       })
                     }
                     className={inputCls}
-                    placeholder='recipient@email.com or {{ trigger.email }}'
+                    placeholder={t("recipient@email.com or {{ trigger.email }}")}
                   />
                 </div>
                 <div>
@@ -310,7 +312,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       data.onNodeDataChange(id, { subject: e.target.value })
                     }
                     className={inputCls}
-                    placeholder='Email subject'
+                    placeholder={t("Email subject")}
                   />
                 </div>
                 <div>
@@ -323,7 +325,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       data.onNodeDataChange(id, { messageBody: e.target.value })
                     }
                     className={cn(inputCls, "min-h-[40px] resize-none")}
-                    placeholder='Email body content'
+                    placeholder={t("Email body content")}
                   />
                 </div>
               </>
@@ -347,7 +349,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       })
                     }
                     className={inputCls}
-                    placeholder='Recipient phone or ID'
+                    placeholder={t("Recipient phone or ID")}
                   />
                 </div>
                 <div>
@@ -360,7 +362,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       data.onNodeDataChange(id, { messageBody: e.target.value })
                     }
                     className={cn(inputCls, "min-h-[40px] resize-none")}
-                    placeholder='Reply text or {{ ai_generate.output }}'
+                    placeholder={t("Reply text or {{ ai_generate.output }}")}
                   />
                 </div>
               </>
@@ -380,7 +382,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       data.onNodeDataChange(id, { to: e.target.value })
                     }
                     className={inputCls}
-                    placeholder='Recipient phone number'
+                    placeholder={t("Recipient phone number")}
                   />
                 </div>
                 <div>
@@ -397,7 +399,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       })
                     }
                     className={inputCls}
-                    placeholder='Template name or ID'
+                    placeholder={t("Template name or ID")}
                   />
                 </div>
               </>
@@ -424,7 +426,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         data.onNodeDataChange(id, { postTitle: e.target.value })
                       }
                       className={inputCls}
-                      placeholder='Video Title'
+                      placeholder={t("Video Title")}
                     />
                   </div>
                 )}
@@ -438,7 +440,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       data.onNodeDataChange(id, { contentText: e.target.value })
                     }
                     className={cn(inputCls, "min-h-[40px] resize-none")}
-                    placeholder='Post content or {{ previous_step.output }}'
+                    placeholder={t("Post content or {{ previous_step.output }}")}
                   />
                 </div>
                 <div>
@@ -530,7 +532,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       </select>
                     </div>
                     <div>
-                      <label className={labelCls}>Category ID</label>
+                      <label className={labelCls}><LocalizedText text={"Category ID"} /></label>
                       <input
                         type='text'
                         value={data.categoryId || "22"}
@@ -544,7 +546,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>Tags</label>
+                      <label className={labelCls}><LocalizedText text={"Tags"} /></label>
                       <input
                         type='text'
                         value={data.tags || ""}
@@ -552,11 +554,11 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                           data.onNodeDataChange(id, { tags: e.target.value })
                         }
                         className={inputCls}
-                        placeholder='business, tips, daily'
+                        placeholder={t("business, tips, daily")}
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>Playlist ID (optional)</label>
+                      <label className={labelCls}><LocalizedText text={"Playlist ID (optional)"} /></label>
                       <input
                         type='text'
                         value={data.playlistId || ""}
@@ -578,7 +580,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                           })
                         }
                       />
-                      Made for kids
+                      <LocalizedText text={"Made for kids"} />
                     </label>
                   </>
                 )}
@@ -613,7 +615,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         data.onNodeDataChange(id, { postId: e.target.value })
                       }
                       className={inputCls}
-                      placeholder='Post ID'
+                      placeholder={t("Post ID")}
                     />
                   </div>
                 )}
@@ -631,7 +633,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         data.onNodeDataChange(id, { commentId: e.target.value })
                       }
                       className={inputCls}
-                      placeholder='Comment ID'
+                      placeholder={t("Comment ID")}
                     />
                   </div>
                 )}
@@ -647,7 +649,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         data.onNodeDataChange(id, { shareId: e.target.value })
                       }
                       className={inputCls}
-                      placeholder='Share ID'
+                      placeholder={t("Share ID")}
                     />
                   </div>
                 )}
@@ -665,7 +667,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         })
                       }
                       className={inputCls}
-                      placeholder='Comment URN'
+                      placeholder={t("Comment URN")}
                     />
                   </div>
                 )}
@@ -682,7 +684,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         data.onNodeDataChange(id, { pinId: e.target.value })
                       }
                       className={inputCls}
-                      placeholder='Pin ID'
+                      placeholder={t("Pin ID")}
                     />
                   </div>
                 )}
@@ -699,7 +701,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         data.onNodeDataChange(id, { videoId: e.target.value })
                       }
                       className={inputCls}
-                      placeholder='Video ID'
+                      placeholder={t("Video ID")}
                     />
                   </div>
                 )}
@@ -715,7 +717,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         data.onNodeDataChange(id, { tweetId: e.target.value })
                       }
                       className={inputCls}
-                      placeholder='Tweet ID'
+                      placeholder={t("Tweet ID")}
                     />
                   </div>
                 )}
@@ -731,7 +733,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         data.onNodeDataChange(id, { mediaId: e.target.value })
                       }
                       className={inputCls}
-                      placeholder='Media ID'
+                      placeholder={t("Media ID")}
                     />
                   </div>
                 )}
@@ -756,7 +758,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         })
                       }
                       className={cn(inputCls, "min-h-[40px] resize-none")}
-                      placeholder='Message text'
+                      placeholder={t("Message text")}
                     />
                   </div>
                 )}
@@ -777,7 +779,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                           })
                         }
                         className={inputCls}
-                        placeholder='New Title'
+                        placeholder={t("New Title")}
                       />
                     </div>
                     <div>
@@ -791,7 +793,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                           data.onNodeDataChange(id, { boardId: e.target.value })
                         }
                         className={inputCls}
-                        placeholder='Board ID'
+                        placeholder={t("Board ID")}
                       />
                     </div>
                   </>
@@ -813,7 +815,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                           })
                         }
                         className={inputCls}
-                        placeholder='New Title'
+                        placeholder={t("New Title")}
                       />
                     </div>
                     <div>
@@ -829,7 +831,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                           })
                         }
                         className={inputCls}
-                        placeholder='Category ID'
+                        placeholder={t("Category ID")}
                       />
                     </div>
                     <div>
@@ -843,7 +845,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                           data.onNodeDataChange(id, { tags: e.target.value })
                         }
                         className={inputCls}
-                        placeholder='tag1, tag2'
+                        placeholder={t("tag1, tag2")}
                       />
                     </div>
                     <div>
@@ -890,7 +892,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                     data.onNodeDataChange(id, { instruction: e.target.value })
                   }
                   className={cn(inputCls, "min-h-[50px] resize-none")}
-                  placeholder='Describe what to generate...'
+                  placeholder={t("Describe what to generate...")}
                 />
               </div>
             )}
@@ -898,18 +900,18 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
             {data.actionType === "generate_story_video" && (
               <>
                 <div>
-                  <label className={labelCls}>Story / ad brief</label>
+                  <label className={labelCls}><LocalizedText text={"Story / ad brief"} /></label>
                   <textarea
                     value={data.brief || ""}
                     onChange={(e) =>
                       data.onNodeDataChange(id, { brief: e.target.value })
                     }
                     className={cn(inputCls, "min-h-[72px] resize-y")}
-                    placeholder='Describe the story, audience, characters, and outcome'
+                    placeholder={t("Describe the story, audience, characters, and outcome")}
                   />
                 </div>
                 <div>
-                  <label className={labelCls}>Exact duration (seconds)</label>
+                  <label className={labelCls}><LocalizedText text={"Exact duration (seconds)"} /></label>
                   <input
                     type='number'
                     min={5}
@@ -924,7 +926,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                   />
                 </div>
                 <div>
-                  <label className={labelCls}>Creative behavior</label>
+                  <label className={labelCls}><LocalizedText text={"Creative behavior"} /></label>
                   <select
                     value={data.dynamicMode || "static"}
                     onChange={(e) =>
@@ -941,7 +943,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                 </div>
                 {data.dynamicMode && data.dynamicMode !== "static" && (
                   <div>
-                    <label className={labelCls}>Series memory key</label>
+                    <label className={labelCls}><LocalizedText text={"Series memory key"} /></label>
                     <input
                       value={data.creativeSeriesKey || ""}
                       onChange={(e) =>
@@ -950,12 +952,12 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         })
                       }
                       className={inputCls}
-                      placeholder='e.g. daily-brand-stories'
+                      placeholder={t("e.g. daily-brand-stories")}
                     />
                   </div>
                 )}
                 <div>
-                  <label className={labelCls}>Locked characters</label>
+                  <label className={labelCls}><LocalizedText text={"Locked characters"} /></label>
                   <textarea
                     value={data.characterDescription || ""}
                     onChange={(e) =>
@@ -964,11 +966,11 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       })
                     }
                     className={cn(inputCls, "min-h-[56px] resize-y")}
-                    placeholder='Appearance, clothing, colors, personality, and identity'
+                    placeholder={t("Appearance, clothing, colors, personality, and identity")}
                   />
                 </div>
                 <div>
-                  <label className={labelCls}>Narration / dialogue</label>
+                  <label className={labelCls}><LocalizedText text={"Narration / dialogue"} /></label>
                   <textarea
                     value={data.narrationScript || ""}
                     onChange={(e) =>
@@ -995,7 +997,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         })
                       }
                       className={inputCls}
-                      placeholder='Selected in chat before workflow creation'
+                      placeholder={t("Selected in chat before workflow creation")}
                     />
                   </div>
                 ))}
@@ -1027,7 +1029,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       })
                     }
                     className={inputCls}
-                    placeholder='Meeting title'
+                    placeholder={t("Meeting title")}
                   />
                 </div>
                 <div>
@@ -1043,7 +1045,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                       })
                     }
                     className={inputCls}
-                    placeholder='2024-01-15T10:00 or {{ trigger.date }}'
+                    placeholder={t("2024-01-15T10:00 or {{ trigger.date }}")}
                   />
                 </div>
               </>
@@ -1086,7 +1088,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
         ) : (
           <div className='space-y-1.5'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
             <div className='space-y-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] text-zinc-600 dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <span className='flex items-center gap-1.5 font-medium text-zinc-800 dark:text-neutral-200'>

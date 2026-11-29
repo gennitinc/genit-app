@@ -25,6 +25,8 @@ import { PlayIcon, PauseIcon, ViewIcon, FavouriteIcon, UserIcon, RefreshIcon, Ar
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -65,6 +67,7 @@ function VideoCard({
   onClick: (item: CommunityContent) => void;
   onRecreate: (item: CommunityContent) => void;
 }) {
+  const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isPlayingRef = useRef(false);
@@ -324,7 +327,7 @@ function VideoCard({
               {item.author.isVerified && (
                 <svg
                   viewBox='0 0 22 22'
-                  aria-label='Verified account'
+                  aria-label={t("Verified account")}
                   role='img'
                   className='h-3.5 w-3.5 flex-shrink-0'
                   data-testid='icon-verified'
@@ -379,8 +382,8 @@ export function CreatorProfileContent({
     e.stopPropagation();
     if (!user) {
       toast({
-        title: "Sign in required",
-        description: "Please sign in to like content",
+        title: translateUI("Sign in required"),
+        description: translateUI("Please sign in to like content"),
         variant: "destructive",
       });
       return;
@@ -418,8 +421,8 @@ export function CreatorProfileContent({
     } catch (error: any) {
       console.error("Error toggling like:", error);
       toast({
-        title: "Error",
-        description: "Failed to update like",
+        title: translateUI("Error"),
+        description: translateUI("Failed to update like"),
         variant: "destructive",
       });
     } finally {
@@ -458,8 +461,8 @@ export function CreatorProfileContent({
         hostHref(`/inspire/create?prompt=${encodeURIComponent(item.prompt)}&mode=${contentType === "images" ? "image" : "video"}`)
       );
       toast({
-        title: "Settings saved",
-        description: "All parameters will be restored on the create page",
+        title: translateUI("Settings saved"),
+        description: translateUI("All parameters will be restored on the create page"),
       });
     } catch (error) {
       console.error("Error preparing recreate:", error);
@@ -621,6 +624,7 @@ function ContentDetailContent({
   isLiked?: boolean;
   isLiking?: boolean;
 }) {
+  const { t: tUI } = useLanguage();
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const [copied, setCopied] = useState(false);
   const [showFullPrompt, setShowFullPrompt] = useState(false);
@@ -735,7 +739,7 @@ function ContentDetailContent({
                 {content.author.isVerified && (
                   <svg
                     viewBox='0 0 22 22'
-                    aria-label='Verified account'
+                    aria-label={tUI("Verified account")}
                     role='img'
                     className='h-4 w-4 flex-shrink-0'
                     data-testid='icon-verified'
@@ -802,8 +806,8 @@ function ContentDetailContent({
               navigator.clipboard.writeText(content.prompt);
               setCopied(true);
               toast({
-                title: "Prompt copied",
-                description: "Copied to clipboard",
+                title: translateUI("Prompt copied"),
+                description: translateUI("Copied to clipboard"),
               });
               setTimeout(() => setCopied(false), 2000);
             }}
@@ -823,8 +827,8 @@ function ContentDetailContent({
                   content.videoUrl || content.mediaUrl || content.thumbnailUrl;
                 if (!url) {
                   toast({
-                    title: "Error",
-                    description: "No media available to download",
+                    title: translateUI("Error"),
+                    description: translateUI("No media available to download"),
                     variant: "destructive",
                   });
                   return;
@@ -842,14 +846,14 @@ function ContentDetailContent({
                 document.body.removeChild(link);
                 window.URL.revokeObjectURL(downloadUrl);
                 toast({
-                  title: "Download started",
-                  description: "Your download has started",
+                  title: translateUI("Download started"),
+                  description: translateUI("Your download has started"),
                 });
               } catch (error) {
                 console.error("Error downloading:", error);
                 toast({
-                  title: "Error",
-                  description: "Failed to download media",
+                  title: translateUI("Error"),
+                  description: translateUI("Failed to download media"),
                   variant: "destructive",
                 });
               }

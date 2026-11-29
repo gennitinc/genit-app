@@ -122,16 +122,16 @@ function ResolutionCard({
           <div>
             <div className='flex items-center gap-2'>
               <p className='text-sm font-medium text-neutral-900 dark:text-white'>
-                {resolution.label}
+                <LocalizedText text={resolution.label} />
               </p>
               {resolution.badge && (
                 <span className='rounded bg-neutral-900 px-1.5 py-0.5 text-[10px] font-medium text-white dark:bg-neutral-100 dark:text-neutral-900'>
-                  {resolution.badge}
+                  <LocalizedText text={resolution.badge} />
                 </span>
               )}
             </div>
             <p className='text-xs text-neutral-500 dark:text-neutral-400'>
-              {resolution.description}
+              <LocalizedText text={resolution.description} />
             </p>
           </div>
         </div>
@@ -191,10 +191,10 @@ export function AspectRatioCard({
         </div>
         <div>
           <p className='text-sm font-medium text-neutral-900 dark:text-white'>
-            {ratio.label}
+            <LocalizedText text={ratio.label} />
           </p>
           <p className='text-xs text-neutral-500 dark:text-neutral-400'>
-            {ratio.description}
+            <LocalizedText text={ratio.description} />
           </p>
         </div>
       </div>
@@ -299,7 +299,7 @@ export function ResolutionSelector({
                   {currentResolution?.label || "Select Resolution"}
                 </p>
                 <p className='text-xs text-neutral-500 dark:text-neutral-400'>
-                  {currentResolution?.description}
+                  <LocalizedText text={currentResolution?.description} />
                 </p>
               </div>
             </div>
@@ -331,7 +331,7 @@ export function ResolutionSelector({
                   {currentAspectRatio?.label || "Select Aspect Ratio"}
                 </p>
                 <p className='text-xs text-neutral-500 dark:text-neutral-400'>
-                  {currentAspectRatio?.description}
+                  <LocalizedText text={currentAspectRatio?.description} />
                 </p>
               </div>
             </div>

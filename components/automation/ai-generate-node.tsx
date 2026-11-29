@@ -136,7 +136,7 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
                         : "text-zinc-500 hover:text-zinc-800 dark:text-neutral-400 dark:hover:text-neutral-200"
                     )}
                   >
-                    {ct.label}
+                    <LocalizedText text={ct.label} />
                   </button>
                 ))}
               </div>
@@ -244,7 +244,7 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
               />
             </div>
             <div>
-              <label className={labelCls}>Creative behavior</label>
+              <label className={labelCls}><LocalizedText text={"Creative behavior"} /></label>
               <select
                 value={data.dynamicMode || "static"}
                 onChange={(e) =>
@@ -259,7 +259,7 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
             </div>
             {data.dynamicMode && data.dynamicMode !== "static" && (
               <div>
-                <label className={labelCls}>Series memory key</label>
+                <label className={labelCls}><LocalizedText text={"Series memory key"} /></label>
                 <input
                   value={data.creativeSeriesKey || ""}
                   onChange={(e) =>
@@ -276,7 +276,7 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
         ) : (
           <div className='space-y-1.5'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
             <div className='space-y-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] text-zinc-600 dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <div className='flex items-center justify-between'>
@@ -291,7 +291,7 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
               </div>
               {data.contentType === "audio" && data.voiceName && (
                 <p className='truncate text-[10px] text-zinc-500 dark:text-neutral-400'>
-                  Voice: {data.voiceName}
+                  <LocalizedText text={"Voice:"} />{" "}{data.voiceName}
                 </p>
               )}
               {data.prompt && (

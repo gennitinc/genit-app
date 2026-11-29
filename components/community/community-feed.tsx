@@ -36,6 +36,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 /** Until a picture reports its size, tiles hold this shape (4:5). */
 const DEFAULT_RATIO = 4 / 5;
@@ -168,10 +169,11 @@ export function CommunityGrid({
 }
 
 function Spinner({ className }: { className?: string }) {
+  const { t: tUI } = useLanguage();
   return (
     <span
       role='status'
-      aria-label='Loading more designs'
+      aria-label={tUI("Loading more designs")}
       className={cn(
         "block size-5 animate-spin rounded-full border-2 border-zinc-300 border-t-primary dark:border-white/20",
         className
@@ -254,6 +256,7 @@ function CreatorChip({
   creator: NonNullable<CommunityItem["creator"]>;
   overlay?: boolean;
 }) {
+  const { t } = useLanguage();
   const size = overlay ? "size-4" : "size-7";
   return (
     <span
@@ -281,7 +284,7 @@ function CreatorChip({
         <HugeiconsIcon
           icon={CheckmarkBadge01Icon}
           className={cn("shrink-0 text-sky-500", overlay ? "size-3.5" : "size-[18px]")}
-          aria-label='Verified'
+          aria-label={t("Verified")}
         />
       ) : null}
     </span>
@@ -299,6 +302,7 @@ function CommunityPreview({
   item: CommunityItem | null;
   onClose: () => void;
 }) {
+  const { t: tUI } = useLanguage();
   const isPhone = useMediaQuery("(max-width: 639px)");
   const router = useRouter();
   const client = useQueryClient();
@@ -383,7 +387,7 @@ function CommunityPreview({
             value={details}
             maxLength={4000}
             onChange={(event) => setDetails(event.target.value)}
-            placeholder='Describe the issue…'
+            placeholder={tUI("Describe the issue…")}
             className='min-h-20 rounded-lg border border-zinc-200 bg-transparent p-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm dark:border-white/10'
           />
           <div className='flex gap-2'>

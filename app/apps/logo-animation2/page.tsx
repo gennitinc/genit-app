@@ -27,6 +27,7 @@ import { apiResponse } from "@/utils/apiResponse";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Upload01Icon, PlayIcon, SparklesIcon, CheckmarkCircle02Icon, Clock04Icon, Download01Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface LogoAnimationJob {
   _id: string;
@@ -40,6 +41,7 @@ interface LogoAnimationJob {
 }
 
 const LogoAnimationPage = () => {
+  const { t } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [prompt, setPrompt] = useState("");
@@ -200,7 +202,7 @@ const LogoAnimationPage = () => {
                         <div className='relative size-full p-2'>
                           <img
                             src={previewUrl}
-                            alt='Logo preview'
+                            alt={t("Logo preview")}
                             className='size-full rounded-lg object-contain'
                           />
                           <div className='absolute inset-0 flex items-center justify-center rounded-lg bg-black/40 opacity-0 transition-opacity group-hover:opacity-100'>
@@ -237,7 +239,7 @@ const LogoAnimationPage = () => {
                       onChange={setPrompt}
                       onSubmit={handleGenerate}
                       isGenerating={isGenerating}
-                      placeholder='Describe how your logo should move...'
+                      placeholder={t("Describe how your logo should move...")}
                       minHeight='50px'
                     />
                   </div>
@@ -248,7 +250,7 @@ const LogoAnimationPage = () => {
                       onValueChange={(val: any) => setExportFormat(val)}
                     >
                       <SelectTrigger className='bg-secondary/50 h-10 w-full border-black/10 dark:border-white/10'>
-                        <SelectValue placeholder='Select format' />
+                        <SelectValue placeholder={t("Select format")} />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value='Video'>
@@ -325,7 +327,7 @@ const LogoAnimationPage = () => {
                     <div className='relative isolate'>
                       <img
                         src='https://i.pinimg.com/originals/46/5b/c4/465bc4bc137942ccd0a2a8ecb96387e8.gif'
-                        alt='Demo'
+                        alt={t("Demo")}
                         className='max-h-[55vh] w-fit rounded-lg object-cover'
                       />
                     </div>
@@ -392,7 +394,7 @@ const LogoAnimationPage = () => {
                     <div className='relative h-64 w-64 overflow-hidden rounded-xl border border-white/10 bg-white/5'>
                       <img
                         src={previewUrl}
-                        alt='Preview'
+                        alt={t("Preview")}
                         className='size-full object-contain p-4'
                       />
                     </div>

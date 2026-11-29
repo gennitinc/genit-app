@@ -22,7 +22,10 @@ import { MaskEditor, toMask } from "react-mask-editor";
 import "react-mask-editor/dist/style.css";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
+import { uiLocale } from "@/lib/i18n";
 const getFullUrl = (url: string) => {
   if (!url) return "";
   if (url.startsWith("http://") || url.startsWith("https://")) {
@@ -123,7 +126,7 @@ const formatTimestamp = (timestamp: string): string => {
       return `${hours}h ago`;
     } else {
       // More than 24 hours, show date
-      return date.toLocaleDateString("en-US", {
+      return date.toLocaleDateString(uiLocale(), {
         month: "short",
         day: "numeric",
         hour: "2-digit",
@@ -152,6 +155,7 @@ export function VersioningMessage({
   originalPrompt,
   projectId,
 }: VersioningMessageProps) {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const { user } = useUserContext();
   const { setFocusedGenerationId, focusedGenerationId } = useProjectDesign();
@@ -193,8 +197,8 @@ export function VersioningMessage({
 
       if (response.data?.success) {
         toast({
-          title: "Deleted",
-          description: "This version has been removed.",
+          title: translateUI("Deleted"),
+          description: translateUI("This version has been removed."),
         });
 
         // Adjust slide index if we deleted the current slide or the last one
@@ -208,7 +212,7 @@ export function VersioningMessage({
       }
     } catch (err: any) {
       toast({
-        title: "Error",
+        title: translateUI("Error"),
         description: err?.message || "Failed to delete item",
         variant: "destructive",
       });
@@ -402,8 +406,8 @@ export function VersioningMessage({
 
     if (!user) {
       toast({
-        title: "Authentication required",
-        description: "Please sign in to publish to inspiration",
+        title: translateUI("Authentication required"),
+        description: translateUI("Please sign in to publish to inspiration"),
         variant: "destructive",
       });
       router.push("/signin");
@@ -443,17 +447,17 @@ export function VersioningMessage({
         // Update the published items state
         setPublishedItems((prev) => new Set(prev).add(item.id));
         toast({
-          title: "Published to inspiration",
-          description: "Your content has been added to the inspiration gallery",
+          title: translateUI("Published to inspiration"),
+          description: translateUI("Your content has been added to the inspiration gallery"),
         });
       } else {
         // Check if it's already published
         if (response.message?.includes("already been published")) {
           setPublishedItems((prev) => new Set(prev).add(item.id));
           toast({
-            title: "Already published",
+            title: translateUI("Already published"),
             description:
-              "This content has already been published to inspiration",
+              translateUI("This content has already been published to inspiration"),
           });
         } else {
           throw new Error(response.message || "Failed to publish");
@@ -473,12 +477,12 @@ export function VersioningMessage({
         // Item is already published
         setPublishedItems((prev) => new Set(prev).add(item.id));
         toast({
-          title: "Already published",
-          description: "This content has already been published to inspiration",
+          title: translateUI("Already published"),
+          description: translateUI("This content has already been published to inspiration"),
         });
       } else {
         toast({
-          title: "Publish failed",
+          title: translateUI("Publish failed"),
           description:
             errorMessage ||
             "Failed to publish to inspiration. Please try again.",
@@ -585,8 +589,8 @@ export function VersioningMessage({
   const handleInpaint = async () => {
     if (!inpaintItem || !inpaintPrompt.trim()) {
       toast({
-        title: "Missing info",
-        description: "Please paint a mask area and enter a prompt.",
+        title: translateUI("Missing info"),
+        description: translateUI("Please paint a mask area and enter a prompt."),
         variant: "destructive",
       });
       return;
@@ -626,8 +630,8 @@ export function VersioningMessage({
 
       if (response.data?.success) {
         toast({
-          title: "Inpaint applied!",
-          description: "Your edited image has been added to the version card.",
+          title: translateUI("Inpaint applied!"),
+          description: translateUI("Your edited image has been added to the version card."),
         });
         setInpaintItem(null);
         setInpaintPrompt("");
@@ -641,7 +645,7 @@ export function VersioningMessage({
         err?.message ||
         "Inpaint request failed";
       toast({
-        title: "Inpaint failed",
+        title: translateUI("Inpaint failed"),
         description: msg,
         variant: "destructive",
       });
@@ -665,8 +669,8 @@ export function VersioningMessage({
 
       if (response.data?.success) {
         toast({
-          title: "Selection saved",
-          description: "This version is now the active one for this card.",
+          title: translateUI("Selection saved"),
+          description: translateUI("This version is now the active one for this card."),
         });
         // We'll rely on the parent component or context to refresh the project state
         // if needed, but the current UI state already knows this is selected.
@@ -677,7 +681,7 @@ export function VersioningMessage({
       }
     } catch (err: any) {
       toast({
-        title: "Error",
+        title: translateUI("Error"),
         description: err?.message || "Failed to set active generation",
         variant: "destructive",
       });
@@ -939,7 +943,7 @@ export function VersioningMessage({
                               handleInpaint();
                             }
                           }}
-                          placeholder='Describe what to change…'
+                          placeholder={tUI("Describe what to change…")}
                           className='placeholder:text-muted-foreground/60 max-h-40 flex-1 resize-none overflow-y-auto bg-transparent text-sm outline-none'
                           rows={1}
                           disabled={isInpainting}
@@ -1190,7 +1194,7 @@ export function VersioningMessage({
                       if (setFocusedGenerationId) {
                         setFocusedGenerationId(item.id);
                         toast({
-                          title: "Canvas loaded",
+                          title: translateUI("Canvas loaded"),
                           description: `Loaded snapshot with ${item.data?.nodes?.length || 0} nodes.`,
                         });
                       }
@@ -1246,7 +1250,7 @@ export function VersioningMessage({
                       if (setFocusedGenerationId) {
                         setFocusedGenerationId(item.id);
                         toast({
-                          title: "Automation loaded",
+                          title: translateUI("Automation loaded"),
                           description: `Loaded snapshot with ${item.data?.nodes?.length || 0} nodes.`,
                         });
                       }
@@ -1346,7 +1350,7 @@ export function VersioningMessage({
                     });
                   }}
                   disabled={isDeletingItem}
-                  title='Delete this version'
+                  title={tUI("Delete this version")}
                 >
                   <HugeiconsIcon icon={Delete02Icon} className='h-3.5 w-3.5' />
                 </Button>
@@ -1470,7 +1474,7 @@ export function VersioningMessage({
                         name: repItem.name,
                       });
                     }}
-                    title='Download file'
+                    title={tUI("Download file")}
                   >
                     <HugeiconsIcon icon={Download01Icon} className='h-4 w-4' />
                   </Button>
@@ -1483,7 +1487,7 @@ export function VersioningMessage({
                         e.stopPropagation();
                         setShowDeleteConfirm(true);
                       }}
-                      title='Delete'
+                      title={tUI("Delete")}
                     >
                       <HugeiconsIcon icon={Delete02Icon} className='h-4 w-4' />
                     </Button>

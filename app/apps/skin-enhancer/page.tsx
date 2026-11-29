@@ -25,6 +25,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { MinusSignIcon, PlusSignIcon, Delete01Icon, Download01Icon, ArrowLeft01Icon, ArrowRight01Icon, Delete02Icon, SparklesIcon, Settings02Icon, Message01Icon, Clock04Icon } from "@hugeicons/core-free-icons";
 import { Toaster } from "sonner";
 import React, { useCallback, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -138,6 +139,7 @@ const GeneratedCarousel = ({
   jobId: string;
   onDelete: (imageId: string) => void;
 }) => {
+  const { t } = useLanguage();
   const [current, setCurrent] = useState(0);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -177,7 +179,7 @@ const GeneratedCarousel = ({
           onClick={() => handleDelete(img.id)}
           disabled={deletingId === img.id}
           className='absolute top-3 right-3 flex size-7 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-red-600 disabled:opacity-50'
-          title='Delete this image'
+          title={t("Delete this image")}
         >
           {deletingId === img.id ? (
             <Loading size={12} />
@@ -191,7 +193,7 @@ const GeneratedCarousel = ({
           target='_blank'
           rel='noopener noreferrer'
           className='absolute top-3 right-12 flex size-7 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-blue-600'
-          title='Download'
+          title={t("Download")}
         >
           <HugeiconsIcon icon={Download01Icon} className='size-3.5' />
         </a>
@@ -342,6 +344,7 @@ const HistoryCard = ({
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 const SkinEnhancerPage = () => {
+  const { t: tUI } = useLanguage();
   // Skin Realism
   const [skinTextureIntensity, setSkinTextureIntensity] = useState(70);
   const [poreVisibility, setPoreVisibility] = useState(60);
@@ -590,7 +593,7 @@ const SkinEnhancerPage = () => {
                           {previewUrl ? (
                             <img
                               src={previewUrl}
-                              alt='Skin preview'
+                              alt={tUI("Skin preview")}
                               className='size-full rounded-lg border border-white/10 object-cover shadow-2xl'
                             />
                           ) : (
@@ -730,7 +733,7 @@ const SkinEnhancerPage = () => {
                                   <LocalizedText text={"Skin Realism"} />
                                 </SectionLabel>
                                 <SliderControl
-                                  label='Skin Texture'
+                                  label={tUI("Skin Texture")}
                                   value={skinTextureIntensity}
                                   min={0}
                                   max={100}
@@ -738,7 +741,7 @@ const SkinEnhancerPage = () => {
                                   onChange={setSkinTextureIntensity}
                                 />
                                 <SliderControl
-                                  label='Pore Visibility'
+                                  label={tUI("Pore Visibility")}
                                   value={poreVisibility}
                                   min={0}
                                   max={100}
@@ -746,7 +749,7 @@ const SkinEnhancerPage = () => {
                                   onChange={setPoreVisibility}
                                 />
                                 <SliderControl
-                                  label='Imperfections'
+                                  label={tUI("Imperfections")}
                                   value={imperfectionLevel}
                                   min={0}
                                   max={100}
@@ -754,7 +757,7 @@ const SkinEnhancerPage = () => {
                                   onChange={setImperfectionLevel}
                                 />
                                 <SliderControl
-                                  label='Oil / Shine'
+                                  label={tUI("Oil / Shine")}
                                   value={oilShineLevel}
                                   min={0}
                                   max={100}
@@ -767,7 +770,7 @@ const SkinEnhancerPage = () => {
                                   <LocalizedText text={"Hair Details"} />
                                 </SectionLabel>
                                 <SliderControl
-                                  label='Facial Hair Density'
+                                  label={tUI("Facial Hair Density")}
                                   value={facialHairDensity}
                                   min={0}
                                   max={100}
@@ -775,7 +778,7 @@ const SkinEnhancerPage = () => {
                                   onChange={setFacialHairDensity}
                                 />
                                 <SliderControl
-                                  label='Body Hair'
+                                  label={tUI("Body Hair")}
                                   value={bodyHairVisibility}
                                   min={0}
                                   max={100}
@@ -783,7 +786,7 @@ const SkinEnhancerPage = () => {
                                   onChange={setBodyHairVisibility}
                                 />
                                 <SliderControl
-                                  label='Hair Strand Realism'
+                                  label={tUI("Hair Strand Realism")}
                                   value={hairStrandRealism}
                                   min={0}
                                   max={100}
@@ -796,7 +799,7 @@ const SkinEnhancerPage = () => {
                                   <LocalizedText text={"Enhancement"} />
                                 </SectionLabel>
                                 <SliderControl
-                                  label='Beauty Smoothing'
+                                  label={tUI("Beauty Smoothing")}
                                   value={beautySmoothing}
                                   min={0}
                                   max={100}
@@ -804,7 +807,7 @@ const SkinEnhancerPage = () => {
                                   onChange={setBeautySmoothing}
                                 />
                                 <SliderControl
-                                  label='Realism Level'
+                                  label={tUI("Realism Level")}
                                   value={realismLevel}
                                   min={0}
                                   max={100}
@@ -812,7 +815,7 @@ const SkinEnhancerPage = () => {
                                   onChange={setRealismLevel}
                                 />
                                 <SliderControl
-                                  label='Age Realism'
+                                  label={tUI("Age Realism")}
                                   value={ageRealism}
                                   min={0}
                                   max={100}
@@ -820,7 +823,7 @@ const SkinEnhancerPage = () => {
                                   onChange={setAgeRealism}
                                 />
                                 <SliderControl
-                                  label='Skin Tone Variation'
+                                  label={tUI("Skin Tone Variation")}
                                   value={skinToneVariation}
                                   min={0}
                                   max={100}
@@ -855,7 +858,7 @@ const SkinEnhancerPage = () => {
                                 onChange={setPrompt}
                                 onSubmit={handleEnhance}
                                 isGenerating={isGenerating}
-                                placeholder='Describe additional details...'
+                                placeholder={tUI("Describe additional details...")}
                                 minHeight='50px'
                               />
                             )}
@@ -906,7 +909,7 @@ const SkinEnhancerPage = () => {
                     <button
                       onClick={openHistory}
                       className='inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/5 px-3 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-black/10 hover:text-black dark:border-white/10 dark:bg-white/[0.05] dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-white'
-                      title='View history'
+                      title={tUI("View history")}
                     >
                       <HugeiconsIcon icon={Clock04Icon} className='size-3.5' />
                       <LocalizedText text={"History"} />
@@ -946,7 +949,7 @@ const SkinEnhancerPage = () => {
                       <div className='relative w-full max-w-lg overflow-hidden rounded-lg border border-white/10 shadow-2xl'>
                         <img
                           src={previewUrl}
-                          alt='Uploaded preview'
+                          alt={tUI("Uploaded preview")}
                           className='max-h-[55vh] w-full rounded-lg object-contain'
                         />
                       </div>

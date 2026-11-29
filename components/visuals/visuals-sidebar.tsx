@@ -6,6 +6,7 @@ import { Home03Icon, Layers01Icon, InboxIcon, Target01Icon, Calendar02Icon, Libr
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 const CATEGORIES = [
   { id: "home", label: "Home", icon: Home03Icon, href: "/visuals" },
@@ -78,7 +79,7 @@ export function VisualsSidebar() {
               <HugeiconsIcon icon={cat.icon}
                 className={`h-4 w-4 ${isActive ? "text-sky-500 dark:text-sky-300" : ""}`}
               />
-              {cat.label}
+              <LocalizedText text={cat.label} />
             </Link>
           );
         })}

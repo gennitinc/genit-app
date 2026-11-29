@@ -16,6 +16,7 @@ import { FilterIcon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const TryNowButton = () => (
   <button
@@ -106,7 +107,7 @@ const AppCard = ({
                     color: badge.textColor,
                   }}
                 >
-                  <span>{badge.text}</span>
+                  <span><LocalizedText text={badge.text} /></span>
                 </span>
               </div>
             )}
@@ -796,6 +797,7 @@ const appSections = [
 ];
 
 const Apps = () => {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeType, setActiveType] = useState("All Types");
   const pathname = usePathname();
@@ -843,7 +845,7 @@ const Apps = () => {
                       />
                     </svg>
                     <input
-                      placeholder='Search'
+                      placeholder={t("Search")}
                       className='text-font-primary placeholder:text-text-secondary min-w-0 flex-1 bg-transparent text-sm outline-none'
                       type='text'
                       defaultValue=''
@@ -950,10 +952,10 @@ const Apps = () => {
                           <div className='flex items-end justify-between gap-4'>
                             <div className='flex-1 space-y-1'>
                               <h2 className='text-h-sm-bold font-grotesk text-font-primary uppercase'>
-                                {section.title}
+                                <LocalizedText text={section.title} />
                               </h2>
                               <p className='text-text-secondary text-sm'>
-                                {section.description}
+                                <LocalizedText text={section.description} />
                               </p>
                             </div>
                             <button

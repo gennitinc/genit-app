@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { IconDotsVertical } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface CompareProps {
   firstImage?: string;
@@ -29,6 +30,7 @@ export const Compare = ({
   autoplay = false,
   autoplayDuration = 5000,
 }: CompareProps) => {
+  const { t } = useLanguage();
   const [sliderXPercent, setSliderXPercent] = useState(initialSliderPercentage);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -207,7 +209,7 @@ export const Compare = ({
               transition={{ duration: 0 }}
             >
               <img
-                alt='first image'
+                alt={t("first image")}
                 src={firstImage}
                 className={cn(
                   "absolute inset-0 z-20 h-full w-full shrink-0 rounded-lg select-none",
@@ -227,7 +229,7 @@ export const Compare = ({
               "absolute top-0 left-0 z-[19] h-full w-full rounded-lg select-none",
               secondImageClassname
             )}
-            alt='second image'
+            alt={t("second image")}
             src={secondImage}
             draggable={false}
           />

@@ -9,6 +9,7 @@ import { AUTOMATION_PREVIEW_ID } from "@/lib/chat-preview";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ZapIcon, SentIcon, Message01Icon, GitBranchIcon, Clock01Icon, BotIcon, CodeIcon, GlobeIcon, Upload01Icon, Calendar01Icon, WebhookIcon, Mail01Icon, AddCircleIcon, CloudIcon, Notification01Icon, Share08Icon, Image01Icon, Video01Icon, Mic01Icon, FilterIcon, LayoutGridIcon, Link02Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import type { ReactNode } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 // ─── Helpers ───
 
@@ -258,7 +259,7 @@ export function AutomationNodeCreatedCard({ data }: { data: any }) {
             <LocalizedText text={"Node added"} />
           </span>
           <span className='text-muted-foreground font-normal'>·</span>
-          <span className={"text-foreground"}>{config.label}</span>
+          <span className={"text-foreground"}><LocalizedText text={config.label} /></span>
         </span>
       }
       meta={
@@ -283,7 +284,7 @@ export function AutomationNodeCreatedCard({ data }: { data: any }) {
               ) : (
                 subtypeInfo.icon
               )}
-              {subtypeInfo.label}
+              <LocalizedText text={subtypeInfo.label} />
             </span>
           </div>
         )}
@@ -304,6 +305,7 @@ export function AutomationNodeCreatedCard({ data }: { data: any }) {
 // ─── Nodes Connected Card ───
 
 export function AutomationNodesConnectedCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const { setFocusedGenerationId } = useProjectDesign();
   const sourceLabel = data?.sourceId
     ? data.sourceId.replace(/-\d+$/, "").replace(/_/g, " ")
@@ -317,7 +319,7 @@ export function AutomationNodesConnectedCard({ data }: { data: any }) {
       icon={
         <HugeiconsIcon icon={Link02Icon} className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
       }
-      title='Nodes connected'
+      title={t("Nodes connected")}
       tone='success'
     >
       <div className='flex flex-wrap items-center gap-2 text-[12.5px]'>
@@ -377,7 +379,7 @@ export function AutomationWorkflowSummaryCard({
         {nodeCount > 0 && (
           <details className='group rounded-lg border border-white/10 bg-white/[0.02]'>
             <summary className='text-foreground flex cursor-pointer list-none items-center justify-between px-3 py-2 text-xs font-medium'>
-              View nodes
+              <LocalizedText text={"View nodes"} />
               <span className='text-muted-foreground transition-transform group-open:rotate-180'>
                 ⌄
               </span>

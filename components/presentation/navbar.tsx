@@ -19,6 +19,7 @@ import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface PresentationNavbarProps {
   title?: string;
@@ -45,6 +46,7 @@ export function PresentationNavbar({
   canUndo = false,
   canRedo = false,
 }: PresentationNavbarProps = {}) {
+  const { t: tUI } = useLanguage();
   const { user } = useUserContext();
   const { theme, setTheme } = useTheme();
   const router = useRouter();
@@ -113,7 +115,7 @@ export function PresentationNavbar({
           <div className='group relative flex-shrink-0'>
             <Image
               src={appLogo || "/placeholder.svg"}
-              alt='genit Logo'
+              alt={tUI("genit Logo")}
               width={200}
               height={80}
               className='relative z-10 h-5 w-5 transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8'
@@ -186,7 +188,7 @@ export function PresentationNavbar({
                 onClick={onUndo}
                 disabled={!canUndo}
                 className='h-8 w-8 p-0'
-                title='Undo (Ctrl+Z)'
+                title={tUI("Undo (Ctrl+Z)")}
               >
                 <HugeiconsIcon icon={Undo02Icon} className='h-4 w-4' />
               </Button>
@@ -196,7 +198,7 @@ export function PresentationNavbar({
                 onClick={onRedo}
                 disabled={!canRedo}
                 className='h-8 w-8 p-0'
-                title='Redo (Ctrl+Y)'
+                title={tUI("Redo (Ctrl+Y)")}
               >
                 <HugeiconsIcon icon={Redo02Icon} className='h-4 w-4' />
               </Button>
@@ -273,7 +275,7 @@ export function PresentationNavbar({
               size='icon' // Use size="icon" for perfectly centered icon
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className='hover:bg-accent h-8 w-8 rounded-lg'
-              title='Toggle Theme'
+              title={tUI("Toggle Theme")}
             >
               {theme === "dark" ? (
                 <HugeiconsIcon icon={Sun01Icon} className='h-4 w-4' />
@@ -315,7 +317,7 @@ export function PresentationNavbar({
               size='icon' // Use size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className='hover:bg-accent h-8 w-8 rounded-lg'
-              title='Toggle Theme'
+              title={tUI("Toggle Theme")}
             >
               {theme === "dark" ? (
                 <HugeiconsIcon icon={Sun01Icon} className='h-4 w-4' />

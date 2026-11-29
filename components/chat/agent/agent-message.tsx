@@ -47,6 +47,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { LinkSquare02Icon, CheckmarkCircle02Icon, AlertCircleIcon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export interface AgentRunView {
   runId: string;
@@ -143,7 +144,7 @@ function ResultLinkAnchor({ link }: { link: ResultLink }) {
       rel='noopener noreferrer'
       className='text-foreground hover:text-foreground/80 inline-flex items-center gap-1 text-[12px] font-medium underline-offset-2 hover:underline'
     >
-      {link.label}
+      <LocalizedText text={link.label} />
       <HugeiconsIcon icon={LinkSquare02Icon} className='h-3 w-3' />
     </a>
   );
@@ -181,6 +182,7 @@ function ToolCallView({
   call: AgentToolCall;
   onInspirationSelect?: (image: string) => void | Promise<void>;
 }) {
+  const { t } = useLanguage();
   // Hide request_user_input tool calls from the tool call UI list completely,
   // since the elicitation card itself handles asking the user, and a tool card
   // for "request_user_input" is redundant and clutters the UI.
@@ -251,9 +253,9 @@ function ToolCallView({
     return (
       <AgentCard
         icon={
-          <PluginLogo label='Google Calendar' slug='google_calendar' compact />
+          <PluginLogo label={t("Google Calendar")} slug='google_calendar' compact />
         }
-        title='Event created'
+        title={t("Event created")}
         meta={<PluginName name='Google Calendar' slug='google_calendar' />}
         tone='success'
       >
@@ -278,7 +280,7 @@ function ToolCallView({
     return (
       <AgentCard
         icon={<HugeiconsIcon icon={CheckmarkCircle02Icon} className='h-3.5 w-3.5' />}
-        title='Web sources'
+        title={t("Web sources")}
         tone='success'
       >
         <div className='space-y-2'>
@@ -616,16 +618,15 @@ export function AgentMessage({
             {showCapabilityFeedback && (
               <div className='border-border/70 bg-muted/20 mt-2 rounded-lg border px-3 py-3'>
                 <p className='text-foreground text-xs font-medium'>
-                  Want Genit to support this capability?
+                  <LocalizedText text={"Want Genit to support this capability?"} />
                 </p>
                 <p className='text-muted-foreground mt-1 text-xs leading-relaxed'>
-                  Send the request to our team or raise a support ticket if you
-                  expected it to work already.
+                  <LocalizedText text={"Send the request to our team or raise a support ticket if you expected it to work already."} />
                 </p>
                 <div className='mt-2.5 flex flex-wrap gap-2'>
                   <Button asChild size='sm' className='h-8 text-xs'>
                     <Link href={hostHref("/feedback?tab=suggestion")}>
-                      Request this feature
+                      <LocalizedText text={"Request this feature"} />
                     </Link>
                   </Button>
                   <Button
@@ -634,7 +635,7 @@ export function AgentMessage({
                     variant='outline'
                     className='h-8 text-xs'
                   >
-                    <Link href={hostHref("/feedback?tab=support")}>Contact support</Link>
+                    <Link href={hostHref("/feedback?tab=support")}><LocalizedText text={"Contact support"} /></Link>
                   </Button>
                 </div>
               </div>

@@ -26,6 +26,8 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Delete02Icon, FloppyDiskIcon, MagicWand01Icon, Upload01Icon, PlusSignIcon, ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const emptyDraft = { name: "", description: "", instructions: "" };
 const NEW = "new";
@@ -40,6 +42,7 @@ export function AgentSkillsSettings({
   organization: Organization | null;
   readOnly: boolean;
 }) {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const orgId = organization?._id;
   const [skills, setSkills] = useState<AgentSkill[]>([]);
@@ -64,7 +67,7 @@ export function AgentSkillsSettings({
       setLimits(data.limits);
     } catch (error) {
       toast({
-        title: "Could not load skills",
+        title: translateUI("Could not load skills"),
         description: errorText(error),
         variant: "destructive",
       });
@@ -131,7 +134,7 @@ export function AgentSkillsSettings({
           instructions: skill.instructions,
         });
       }
-      toast({ title: "Skill saved" });
+      toast({ title: translateUI("Skill saved") });
     }, "Could not save skill");
 
   const toggle = (skill: AgentSkill, enabled: boolean) =>
@@ -148,7 +151,7 @@ export function AgentSkillsSettings({
       await deleteAgentSkill(orgId, skill._id);
       setSkills((prev) => prev.filter((s) => s._id !== skill._id));
       setOpenId(null);
-      toast({ title: "Skill deleted" });
+      toast({ title: translateUI("Skill deleted") });
     }, "Could not delete skill");
 
   const importFiles = (files: FileList | null) =>
@@ -203,7 +206,7 @@ export function AgentSkillsSettings({
           onChange={(e) =>
             setDraft((d) => ({ ...d, description: e.target.value }))
           }
-          placeholder='Use when a customer asks for a refund or to cancel an order.'
+          placeholder={t("Use when a customer asks for a refund or to cancel an order.")}
         />
       </div>
       <div className='space-y-2'>
@@ -329,7 +332,7 @@ export function AgentSkillsSettings({
                         {skill.name}
                       </p>
                       <p className='text-muted-foreground mt-1 line-clamp-1 text-xs'>
-                        {skill.description}
+                        <LocalizedText text={skill.description} />
                       </p>
                     </div>
                     <HugeiconsIcon icon={ArrowDown01Icon}

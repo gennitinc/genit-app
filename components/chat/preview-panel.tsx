@@ -20,6 +20,7 @@ import Loading from "@/utils/Loading";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowShrink01Icon, ArrowExpand01Icon, Layout01Icon, ViewIcon, LinkSquare02Icon, Download01Icon, GlobeIcon } from "@hugeicons/core-free-icons";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export const PreviewPanel = ({
   previewType,
@@ -78,6 +79,7 @@ const PreviewPanelContent = ({
   isFullscreen?: boolean;
   onToggleFullscreen?: () => void;
 }) => {
+  const { t } = useLanguage();
   const { artifactPreview, project, isLoadingProject, aiStatus } =
     useProjectDesign();
   const [artifactReloadKey, setArtifactReloadKey] = React.useState(0);
@@ -196,7 +198,7 @@ const PreviewPanelContent = ({
                   }
                   target='_blank'
                   rel='noreferrer'
-                  title='Open'
+                  title={t("Open")}
                 >
                   <HugeiconsIcon icon={LinkSquare02Icon} className='h-3.5 w-3.5' />
                 </a>
@@ -211,7 +213,7 @@ const PreviewPanelContent = ({
                   <a
                     href={artifactPreview.downloadUrl}
                     download={artifactPreview.fileName}
-                    title='Download'
+                    title={t("Download")}
                   >
                     <HugeiconsIcon icon={Download01Icon} className='h-3.5 w-3.5' />
                   </a>

@@ -27,6 +27,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Socket, io } from "socket.io-client";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 export interface VideoGenerationParamsCallback {
   // Common
@@ -152,8 +154,8 @@ export function VideoCommunityTab({
       } catch (error) {
         console.error("Error fetching community videos:", error);
         toast({
-          title: "Error",
-          description: "Failed to load community videos. Please try again.",
+          title: translateUI("Error"),
+          description: translateUI("Failed to load community videos. Please try again."),
           variant: "destructive",
         });
       } finally {
@@ -262,9 +264,9 @@ export function VideoCommunityTab({
         onParamsRestore.onTabChange("preview");
 
         toast({
-          title: "Settings restored",
+          title: translateUI("Settings restored"),
           description:
-            "All generation parameters have been loaded. Click Generate to create your version.",
+            translateUI("All generation parameters have been loaded. Click Generate to create your version."),
         });
       } else {
         // Store recreate data in localStorage for navigation
@@ -286,8 +288,8 @@ export function VideoCommunityTab({
         onPromptSelect(video.prompt);
         onTabChange("preview");
         toast({
-          title: "Settings saved",
-          description: "All parameters will be restored on the create page",
+          title: translateUI("Settings saved"),
+          description: translateUI("All parameters will be restored on the create page"),
         });
       }
     } catch (error) {
@@ -338,8 +340,8 @@ export function VideoCommunityTab({
     } catch (error) {
       console.error("Error toggling like:", error);
       toast({
-        title: "Error",
-        description: "Failed to update like. Please try again.",
+        title: translateUI("Error"),
+        description: translateUI("Failed to update like. Please try again."),
         variant: "destructive",
       });
     } finally {
@@ -499,6 +501,7 @@ function VideoCard({
   isLiked?: boolean;
   isLiking?: boolean;
 }) {
+  const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isPlayingRef = useRef(false);
@@ -723,7 +726,7 @@ function VideoCard({
             {video.author.isVerified && (
               <svg
                 viewBox='0 0 22 22'
-                aria-label='Verified account'
+                aria-label={t("Verified account")}
                 role='img'
                 className='h-3.5 w-3.5 flex-shrink-0'
                 data-testid='icon-verified'
@@ -769,6 +772,7 @@ function VideoDetailContent({
   isLiked?: boolean;
   isLiking?: boolean;
 }) {
+  const { t: tUI } = useLanguage();
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const [copied, setCopied] = useState(false);
   const [showFullPrompt, setShowFullPrompt] = useState(false);
@@ -881,7 +885,7 @@ function VideoDetailContent({
                 {video.author.isVerified && (
                   <svg
                     viewBox='0 0 22 22'
-                    aria-label='Verified account'
+                    aria-label={tUI("Verified account")}
                     role='img'
                     className='h-4 w-4 flex-shrink-0'
                     data-testid='icon-verified'
@@ -934,8 +938,8 @@ function VideoDetailContent({
               navigator.clipboard.writeText(video.prompt);
               setCopied(true);
               toast({
-                title: "Prompt copied",
-                description: "Copied to clipboard",
+                title: translateUI("Prompt copied"),
+                description: translateUI("Copied to clipboard"),
               });
               setTimeout(() => setCopied(false), 2000);
             }}
@@ -955,8 +959,8 @@ function VideoDetailContent({
                   video.videoUrl || video.mediaUrl || video.thumbnailUrl;
                 if (!url) {
                   toast({
-                    title: "Error",
-                    description: "No media available to download",
+                    title: translateUI("Error"),
+                    description: translateUI("No media available to download"),
                     variant: "destructive",
                   });
                   return;
@@ -972,14 +976,14 @@ function VideoDetailContent({
                 document.body.removeChild(link);
                 window.URL.revokeObjectURL(downloadUrl);
                 toast({
-                  title: "Download started",
-                  description: "Your download has started",
+                  title: translateUI("Download started"),
+                  description: translateUI("Your download has started"),
                 });
               } catch (error) {
                 console.error("Error downloading:", error);
                 toast({
-                  title: "Error",
-                  description: "Failed to download media",
+                  title: translateUI("Error"),
+                  description: translateUI("Failed to download media"),
                   variant: "destructive",
                 });
               }

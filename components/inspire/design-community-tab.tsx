@@ -26,6 +26,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Socket, io } from "socket.io-client";
 import { useEffect, useRef, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 export interface GenerationParamsCallback {
   // Common
@@ -154,8 +155,8 @@ export function DesignsCommunityTab({
       } catch (error) {
         console.error("Error fetching community images:", error);
         toast({
-          title: "Error",
-          description: "Failed to load community images. Please try again.",
+          title: translateUI("Error"),
+          description: translateUI("Failed to load community images. Please try again."),
           variant: "destructive",
         });
       } finally {

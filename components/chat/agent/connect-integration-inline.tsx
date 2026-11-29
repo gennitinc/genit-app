@@ -11,6 +11,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Plug01Icon, SecurityCheckIcon, CheckmarkCircle02Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 export function ConnectIntegrationInline({
   required,
@@ -19,6 +21,7 @@ export function ConnectIntegrationInline({
   required: AgentIntegrationRequired;
   onConnected?: () => Promise<void> | void;
 }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [connected, setConnected] = useState(false);
   const [resuming, setResuming] = useState(false);
@@ -38,7 +41,7 @@ export function ConnectIntegrationInline({
       await onConnected();
     } catch {
       toast.error(`${pluginName} is connected, but the chat could not resume`, {
-        description: "Click Continue chat to retry.",
+        description: translateUI("Click Continue chat to retry."),
       });
     } finally {
       setResuming(false);
@@ -49,7 +52,7 @@ export function ConnectIntegrationInline({
     <>
       <AgentCard
         icon={<HugeiconsIcon icon={Plug01Icon} className='h-3.5 w-3.5' />}
-        title='Connection required'
+        title={t("Connection required")}
         meta={
           <span className='flex items-center gap-1.5'>
             <PluginLogo icon={toolkit?.logo} label={pluginName} compact />
@@ -68,7 +71,7 @@ export function ConnectIntegrationInline({
         <div className='text-muted-foreground mt-2 flex items-center gap-1.5 text-[11px]'>
           <HugeiconsIcon icon={SecurityCheckIcon} className='h-3 w-3' />
           <span>
-            Connect securely
+            <LocalizedText text={"Connect securely"} />
             {toolkitSlug ? " through Composio" : ` to ${pluginName}`}.
           </span>
         </div>

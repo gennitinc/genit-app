@@ -32,6 +32,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as z from "zod";
+import { LocalizedText } from "@/components/localized-text";
 
 const createFormSchema = (t: (text: string) => string) =>
   z.object({
@@ -157,7 +158,7 @@ export default function LandingContact() {
                     href='mailto:support@trygenit.com'
                     className='text-sm font-semibold text-neutral-900 hover:underline dark:text-white'
                   >
-                    support@trygenit.com
+                    <LocalizedText text={"support@trygenit.com"} />
                   </a>
                 </div>
               </div>
@@ -195,7 +196,7 @@ export default function LandingContact() {
           <img
             className='h-auto max-h-[300px] w-full object-cover'
             src='https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'
-            alt='Genit team at work'
+            alt={t("Genit team at work")}
           />
         </figure>
           </div>
@@ -229,7 +230,7 @@ export default function LandingContact() {
                         </FormLabel>
                         <FormControl>
                           <Input
-                            placeholder='Alex Morgan'
+                            placeholder={t("Alex Morgan")}
                             className='h-11 rounded-lg border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900 focus-visible:ring-1 focus-visible:ring-neutral-950 dark:focus-visible:ring-white'
                             {...field}
                           />
@@ -251,7 +252,7 @@ export default function LandingContact() {
                           <FormControl>
                             <Input
                               type='email'
-                              placeholder='alex@company.com'
+                              placeholder={t("alex@company.com")}
                               className='h-11 rounded-lg border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900 focus-visible:ring-1 focus-visible:ring-neutral-950 dark:focus-visible:ring-white'
                               {...field}
                             />
@@ -424,7 +425,7 @@ export default function LandingContact() {
                                       (selectedFile as File).size /
                                       (1024 * 1024)
                                     ).toFixed(2)}{" "}
-                                    MB
+                                    <LocalizedText text={"MB"} />
                                   </span>
                                 </div>
                               ) : (
@@ -434,7 +435,7 @@ export default function LandingContact() {
                                     {t("Click to attach brief or guideline")}
                                   </span>
                                   <span className='text-[10px] text-neutral-400 dark:text-neutral-500'>
-                                    PDF, DOCX, PNG, JPG (Max 5MB)
+                                    <LocalizedText text={"PDF, DOCX, PNG, JPG (Max 5MB)"} />
                                   </span>
                                 </div>
                               )}
@@ -451,7 +452,7 @@ export default function LandingContact() {
                                     if (input) input.value = "";
                                   }}
                                   className='absolute top-3 right-3 rounded-full border border-neutral-200 bg-white p-1 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-700'
-                                  title='Remove file'
+                                  title={t("Remove file")}
                                 >
                                   <HugeiconsIcon icon={Cancel01Icon} className='size-3.5' />
                                 </button>

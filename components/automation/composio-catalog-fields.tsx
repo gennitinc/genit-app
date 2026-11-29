@@ -16,6 +16,8 @@ import Loading from "@/utils/Loading";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Search01Icon, CheckmarkCircle02Icon, Plug01Icon } from "@hugeicons/core-free-icons";
 import React, { useEffect, useMemo, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Props = {
   mode: "trigger" | "action";
@@ -52,6 +54,7 @@ function parseInput(value: string, schema: any) {
 }
 
 export function ComposioCatalogFields({ mode, data, onChange }: Props) {
+  const { t } = useLanguage();
   const [toolkits, setToolkits] = useState<ComposioToolkit[]>([]);
   const [items, setItems] = useState<
     Array<ComposioTriggerType | ComposioToolDefinition>
@@ -163,7 +166,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
   return (
     <div className='space-y-3 rounded-md border border-violet-500/15 bg-violet-500/[0.03] p-2.5'>
       <div>
-        <label className={labelCls}>Connected app</label>
+        <label className={labelCls}><LocalizedText text={"Connected app"} /></label>
         <input
           list={`composio-toolkits-${mode}`}
           value={toolkit}
@@ -182,7 +185,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
             })
           }
           className={inputCls}
-          placeholder='Search 1,000+ apps'
+          placeholder={t("Search 1,000+ apps")}
         />
         <datalist id={`composio-toolkits-${mode}`}>
           {toolkits.map((item) => (
@@ -204,7 +207,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
               value={itemSearch}
               onChange={(event) => setItemSearch(event.target.value)}
               className={cn(inputCls, "pl-7")}
-              placeholder='Search every available action'
+              placeholder={t("Search every available action")}
             />
           </div>
         )}
@@ -243,7 +246,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
         </div>
         {selected?.description && (
           <p className='mt-1.5 line-clamp-3 text-[10px] leading-4 text-zinc-500'>
-            {selected.description}
+            <LocalizedText text={selected.description} />
           </p>
         )}
         {!loading && toolkit && !items.length && (
@@ -344,7 +347,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
             disabled
             className='h-7 text-[10px] disabled:opacity-100'
           >
-            <HugeiconsIcon icon={CheckmarkCircle02Icon} /> Connected
+            <HugeiconsIcon icon={CheckmarkCircle02Icon} />{" "}<LocalizedText text={"Connected"} />
           </Button>
         ) : (
           <Button
@@ -356,7 +359,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
               setConnectOpen(true);
             }}
           >
-            <HugeiconsIcon icon={Plug01Icon} /> Connect app
+            <HugeiconsIcon icon={Plug01Icon} />{" "}<LocalizedText text={"Connect app"} />
           </Button>
         ))}
 

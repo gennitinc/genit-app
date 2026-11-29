@@ -21,12 +21,14 @@ import { cn } from "@/lib/utils";
 import Loading from "@/utils/Loading";
 import type { StickToBottomContext } from "use-stick-to-bottom";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function TextChatContent({
   useDocumentScroll = false,
 }: {
   useDocumentScroll?: boolean;
 }) {
+  const { t: tUI } = useLanguage();
   const {
     userName,
     retryLoading,
@@ -398,7 +400,7 @@ export function TextChatContent({
 
   return (
     <ChatInput
-      placeholder='Ask a follow up message...'
+      placeholder={tUI("Ask a follow up message...")}
       className={useDocumentScroll ? "flex-1" : "h-full"}
       useDocumentScroll={useDocumentScroll}
     >

@@ -1,7 +1,14 @@
 "use client";
 
 import { useUserContext } from "@/context/AuthenticatedContext";
-import { Language, isLanguage, translations } from "@/lib/i18n";
+import {
+  Language,
+  isLanguage,
+  getActiveLanguage,
+  setActiveLanguage,
+  translateText,
+  translateUI,
+} from "@/lib/i18n";
 import React, {
   createContext,
   useCallback,
@@ -21,9 +28,19 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+const fallbackLanguageContext: LanguageContextValue = {
+  get language() {
+    return getActiveLanguage();
+  },
+  setLanguage: () => {},
+  t: translateUI,
+};
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const { user, updateUserPreferences } = useUserContext();
   const [language, setLanguageState] = useState<Language>("en");
+  // Keep the non-hook translator in step during render so children see it.
+  setActiveLanguage(language);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -56,8 +73,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     () => ({
       language,
       setLanguage,
-      t: (text) =>
-        language === "en" ? text : (translations[language][text] ?? text),
+      t: (text) => translateText(language, text),
     }),
     [language, setLanguage]
   );
@@ -70,8 +86,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (!context)
-    throw new Error("useLanguage must be used within LanguageProvider");
-  return context;
+  // Outside the provider (portals rendered elsewhere, error boundaries) fall
+  // back to the active language instead of crashing the tree.
+  return useContext(LanguageContext) ?? fallbackLanguageContext;
 }

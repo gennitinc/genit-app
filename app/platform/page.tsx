@@ -4,6 +4,7 @@ import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { marketingCapabilities } from "@/lib/marketing-capabilities";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LocalizedText } from "@/components/localized-text";
 
 export const metadata: Metadata = {
   title: "Platform | Genit",
@@ -68,26 +69,23 @@ export default function PlatformPage() {
             id='platform-hero'
             className='text-3xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-white'
           >
-            One workspace for the whole marketing job.
+            <LocalizedText text={"One workspace for the whole marketing job."} />
           </h1>
           <p className='mt-6 text-base leading-8 text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400'>
-            Genit covers the steps between an idea and a published campaign:
-            brand setup, planning, design, video, scheduling, outreach, replies,
-            and reporting. Each part shares the same brand profile and media
-            library, and AI agents can work across all of them.
+            <LocalizedText text={"Genit covers the steps between an idea and a published campaign: brand setup, planning, design, video, scheduling, outreach, replies, and reporting. Each part shares the same brand profile and media library, and AI agents can work across all of them."} />
           </p>
           <div className='mt-8 flex flex-wrap items-center gap-4'>
             <Link
               href='/pricing'
               className='rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-neutral-950'
             >
-              Start on the free plan
+              <LocalizedText text={"Start on the free plan"} />
             </Link>
             <Link
               href='/use-cases'
               className='text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white'
             >
-              Browse use cases →
+              <LocalizedText text={"Browse use cases →"} />
             </Link>
           </div>
         </section>
@@ -110,12 +108,10 @@ export default function PlatformPage() {
                 id='lifecycle-heading'
                 className='text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white'
               >
-                How work moves through Genit
+                <LocalizedText text={"How work moves through Genit"} />
               </h2>
               <p className='text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                You can use any step on its own. The benefit of doing them in
-                one place is that nothing has to be re-explained or re-uploaded
-                between them.
+                <LocalizedText text={"You can use any step on its own. The benefit of doing them in one place is that nothing has to be re-explained or re-uploaded between them."} />
               </p>
             </div>
 
@@ -147,7 +143,7 @@ export default function PlatformPage() {
             id='capabilities-heading'
             className='text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white'
           >
-            What the platform includes
+            <LocalizedText text={"What the platform includes"} />
           </h2>
 
           <figure className='my-8 overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900'>
@@ -172,7 +168,7 @@ export default function PlatformPage() {
                   </span>
                 </h3>
                 <p className='mt-2 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                  {capability.description}
+                  <LocalizedText text={capability.description} />
                 </p>
               </Link>
             ))}
@@ -196,36 +192,29 @@ export default function PlatformPage() {
               id='control-heading'
               className='text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white'
             >
-              You decide what runs on its own
+              <LocalizedText text={"You decide what runs on its own"} />
             </h2>
             <p className='text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-              Publishing a post, sending an email, or messaging a customer
-              happens through accounts you connect and permissions you grant.
-              Routine steps can run automatically; anything you mark as
-              needing review waits for you.
+              <LocalizedText text={"Publishing a post, sending an email, or messaging a customer happens through accounts you connect and permissions you grant. Routine steps can run automatically; anything you mark as needing review waits for you."} />
             </p>
             <ul className='space-y-4'>
               <li className='border-l border-neutral-300 ps-4 text-sm leading-7 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400'>
                 <strong className='font-semibold text-neutral-950 dark:text-white'>
-                  Connected accounts only.
+                  <LocalizedText text={"Connected accounts only."} />
                 </strong>{" "}
-                Genit acts through the social, email, and ad accounts you sign
-                in to, and you can disconnect any of them at any time.
+                <LocalizedText text={"Genit acts through the social, email, and ad accounts you sign in to, and you can disconnect any of them at any time."} />
               </li>
               <li className='border-l border-neutral-300 ps-4 text-sm leading-7 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400'>
                 <strong className='font-semibold text-neutral-950 dark:text-white'>
-                  One brand profile per workspace.
+                  <LocalizedText text={"One brand profile per workspace."} />
                 </strong>{" "}
-                Agencies can keep each client separate so their voice and
-                assets never mix.
+                <LocalizedText text={"Agencies can keep each client separate so their voice and assets never mix."} />
               </li>
               <li className='border-l border-neutral-300 ps-4 text-sm leading-7 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400'>
                 <strong className='font-semibold text-neutral-950 dark:text-white'>
-                  Works with your stack.
+                  <LocalizedText text={"Works with your stack."} />
                 </strong>{" "}
-                Native connections to Meta, Google, LinkedIn, X, TikTok, and
-                YouTube, plus a plugin catalog for CRMs, stores, and other
-                business apps.
+                <LocalizedText text={"Native connections to Meta, Google, LinkedIn, X, TikTok, and YouTube, plus a plugin catalog for CRMs, stores, and other business apps."} />
               </li>
             </ul>
           </div>
@@ -233,24 +222,23 @@ export default function PlatformPage() {
 
         <section className='mt-20 rounded-2xl border border-neutral-200 p-8 text-center sm:p-12 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 dark:text-white'>
-            Start with one thing
+            <LocalizedText text={"Start with one thing"} />
           </h2>
           <p className='mx-auto mt-3 max-w-xl text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-            Most people begin with a single task, like a week of posts or a
-            launch graphic, and add the rest as they need it.
+            <LocalizedText text={"Most people begin with a single task, like a week of posts or a launch graphic, and add the rest as they need it."} />
           </p>
           <div className='mt-6 flex flex-wrap items-center justify-center gap-4'>
             <Link
               href={hostHref("/signup")}
               className='rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-neutral-950'
             >
-              Get started free
+              <LocalizedText text={"Get started free"} />
             </Link>
             <Link
               href='/plugins'
               className='rounded-full border border-neutral-300 px-6 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-900'
             >
-              See integrations
+              <LocalizedText text={"See integrations"} />
             </Link>
           </div>
         </section>

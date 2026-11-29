@@ -15,6 +15,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { SmileIcon } from "@hugeicons/core-free-icons";
 import dynamic from "next/dynamic";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const loadPicker = () => import("emoji-picker-react");
 
@@ -45,6 +46,7 @@ export const EmojiPickerButton = memo(function EmojiPickerButton({
   theme: "light" | "dark";
   disabled?: boolean;
 }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const onPickRef = useRef(onPick);
@@ -89,7 +91,7 @@ export const EmojiPickerButton = memo(function EmojiPickerButton({
           size='icon'
           disabled={disabled}
           className='text-muted-foreground hover:text-foreground h-8 w-8'
-          aria-label='Add emoji'
+          aria-label={t("Add emoji")}
           // Start fetching the chunk before the click lands.
           onPointerEnter={() => void loadPicker()}
           onFocus={() => void loadPicker()}

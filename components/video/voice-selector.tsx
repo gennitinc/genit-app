@@ -31,6 +31,8 @@ import { voiceApi } from "@/utils/inspire-api";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PauseIcon, PlayIcon, Tick02Icon, Delete02Icon, PlusSignIcon, Mic01Icon, SquareIcon, Upload01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 // Language and accent options
 const LANGUAGES = [
@@ -103,6 +105,7 @@ function VoiceCard({
   onDelete?: () => void;
   showDelete?: boolean;
 }) {
+  const { t } = useLanguage();
   return (
     <div className='group relative'>
       <button
@@ -159,7 +162,7 @@ function VoiceCard({
             onDelete();
           }}
           className='absolute top-1.5 left-1.5 flex h-6 w-6 items-center justify-center rounded bg-white/90 text-neutral-600 opacity-0 backdrop-blur-sm transition-colors group-hover:opacity-100 hover:text-red-600 dark:bg-neutral-800/90 dark:text-neutral-400 dark:hover:text-red-400'
-          title='Delete voice'
+          title={t("Delete voice")}
         >
           <HugeiconsIcon icon={Delete02Icon} className='h-3 w-3' />
         </button>
@@ -177,6 +180,7 @@ export function VoiceSelector({
   onCloningChange,
   onDrawerClose,
 }: VoiceSelectorProps) {
+  const { t: tUI } = useLanguage();
   const [isRecording, setIsRecording] = useState(false);
   const [recordingTime, setRecordingTime] = useState(0);
   const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
@@ -343,8 +347,8 @@ export function VoiceSelector({
     // Validate audio file
     if (!file.type.startsWith("audio/")) {
       toast({
-        title: "Invalid file",
-        description: "Please select an audio file.",
+        title: translateUI("Invalid file"),
+        description: translateUI("Please select an audio file."),
         variant: "destructive",
       });
       return;
@@ -363,8 +367,8 @@ export function VoiceSelector({
   const handleCloneVoice = async () => {
     if (!audioBlob) {
       toast({
-        title: "No audio",
-        description: "Please record or upload your voice first.",
+        title: translateUI("No audio"),
+        description: translateUI("Please record or upload your voice first."),
         variant: "destructive",
       });
       return;
@@ -372,8 +376,8 @@ export function VoiceSelector({
 
     if (!voiceName.trim()) {
       toast({
-        title: "Name required",
-        description: "Please enter a name for your voice.",
+        title: translateUI("Name required"),
+        description: translateUI("Please enter a name for your voice."),
         variant: "destructive",
       });
       return;
@@ -425,14 +429,14 @@ export function VoiceSelector({
         setActiveTab("my-audio");
         setIsOpen(false);
         toast({
-          title: "Voice cloned successfully",
-          description: "Your voice has been saved and is ready to use.",
+          title: translateUI("Voice cloned successfully"),
+          description: translateUI("Your voice has been saved and is ready to use."),
         });
       }
     } catch (error: any) {
       console.error("Error cloning voice:", error);
       toast({
-        title: "Clone failed",
+        title: translateUI("Clone failed"),
         description:
           error?.response?.data?.message ||
           "Failed to clone voice. Please try again.",
@@ -493,14 +497,14 @@ export function VoiceSelector({
         }
 
         toast({
-          title: "Voice deleted",
-          description: "Your voice has been deleted successfully.",
+          title: translateUI("Voice deleted"),
+          description: translateUI("Your voice has been deleted successfully."),
         });
       }
     } catch (error: any) {
       console.error("Error deleting voice:", error);
       toast({
-        title: "Delete failed",
+        title: translateUI("Delete failed"),
         description:
           error?.response?.data?.message ||
           "Failed to delete voice. Please try again.",
@@ -1065,7 +1069,7 @@ export function VoiceSelector({
                     type='text'
                     value={voiceName}
                     onChange={(e) => setVoiceName(e.target.value)}
-                    placeholder='e.g., My Professional Voice'
+                    placeholder={tUI("e.g., My Professional Voice")}
                     className='w-full rounded-lg border border-neutral-300 bg-neutral-100 px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-500 focus:border-transparent focus:ring-2 focus:ring-cyan-500 focus:outline-none dark:border-neutral-600 dark:bg-neutral-800 dark:text-white'
                   />
                 </div>
@@ -1080,7 +1084,7 @@ export function VoiceSelector({
                     onValueChange={setVoiceLanguage}
                   >
                     <SelectTrigger className='w-full border border-neutral-300 bg-neutral-100 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-white'>
-                      <SelectValue placeholder='Select language' />
+                      <SelectValue placeholder={tUI("Select language")} />
                     </SelectTrigger>
                     <SelectContent>
                       {LANGUAGES.map((lang) => (
@@ -1099,7 +1103,7 @@ export function VoiceSelector({
                   </label>
                   <Select value={voiceAccent} onValueChange={setVoiceAccent}>
                     <SelectTrigger className='w-full border border-neutral-300 bg-neutral-100 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-white'>
-                      <SelectValue placeholder='Select accent' />
+                      <SelectValue placeholder={tUI("Select accent")} />
                     </SelectTrigger>
                     <SelectContent>
                       {ACCENTS.map((accent) => (

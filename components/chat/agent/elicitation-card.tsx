@@ -13,6 +13,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { MessageQuestionIcon, CheckmarkCircle02Icon, PlusSignIcon, Attachment01Icon, Cancel01Icon, SentIcon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 export function ElicitationCard({
   elicitation,
@@ -26,6 +28,7 @@ export function ElicitationCard({
   ) => Promise<void> | void;
   disabled?: boolean;
 }) {
+  const { t } = useLanguage();
   const [value, setValue] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [pickedValue, setPickedValue] = useState<string | null>(null);
@@ -54,7 +57,7 @@ export function ElicitationCard({
         attachedFiles,
       });
     } catch {
-      toast.error("Could not send your answer and attachments");
+      toast.error(translateUI("Could not send your answer and attachments"));
     } finally {
       setSubmitting(false);
     }
@@ -63,11 +66,11 @@ export function ElicitationCard({
   const addFiles = (selected: File[]) => {
     const accepted = selected.filter((file) => file.size <= 10 * 1024 * 1024);
     if (accepted.length !== selected.length) {
-      toast.error("Each attachment must be 10MB or smaller");
+      toast.error(translateUI("Each attachment must be 10MB or smaller"));
     }
     setFiles((current) => {
       if (current.length + accepted.length > 4) {
-        toast.error("You can attach up to 4 files");
+        toast.error(translateUI("You can attach up to 4 files"));
       }
       return [...current, ...accepted].slice(0, 4);
     });
@@ -114,7 +117,7 @@ export function ElicitationCard({
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={MessageQuestionIcon} className='h-3.5 w-3.5' />}
-      title='Needs your input'
+      title={t("Needs your input")}
       tone='neutral'
       className='relative'
     >
@@ -148,7 +151,7 @@ export function ElicitationCard({
                 : "mt-3 flex flex-wrap gap-1.5"
           }
           role={isMultiple ? "group" : "radiogroup"}
-          aria-label='Answer choices'
+          aria-label={t("Answer choices")}
         >
           {elicitation.options!.map((opt) => {
             const isPicked = isMultiple
@@ -185,16 +188,16 @@ export function ElicitationCard({
                     <PluginLogo icon={opt.icon} label={opt.label} />
                     <span className='min-w-0 flex-1'>
                       <span className='flex items-center gap-1.5 text-sm font-semibold'>
-                        <span>{opt.label}</span>
+                        <span><LocalizedText text={opt.label} /></span>
                         {opt.connected && (
                           <span className='shrink-0 text-[10px] font-medium text-emerald-500'>
-                            Connected
+                            <LocalizedText text={"Connected"} />
                           </span>
                         )}
                       </span>
                       {opt.description && (
                         <span className='text-muted-foreground mt-0.5 block truncate text-[11px] font-normal'>
-                          {opt.description}
+                          <LocalizedText text={opt.description} />
                         </span>
                       )}
                     </span>
@@ -209,10 +212,10 @@ export function ElicitationCard({
                     <span className='text-2xl font-semibold tabular-nums'>
                       {opt.value}s
                     </span>
-                    <span>{opt.label}</span>
+                    <span><LocalizedText text={opt.label} /></span>
                     {opt.description && (
                       <span className='text-center text-[10px] font-normal opacity-65'>
-                        {opt.description}
+                        <LocalizedText text={opt.description} />
                       </span>
                     )}
                   </>
@@ -262,10 +265,10 @@ export function ElicitationCard({
                 </span>
               )}
               <span>
-                <span className='block text-xs font-semibold'>Other</span>
+                <span className='block text-xs font-semibold'><LocalizedText text={"Other"} /></span>
                 {isPluginPicker && (
                   <span className='text-muted-foreground mt-0.5 block text-[11px] font-normal'>
-                    Enter another plugin or describe what you need
+                    <LocalizedText text={"Enter another plugin or describe what you need"} />
                   </span>
                 )}
               </span>
@@ -290,7 +293,7 @@ export function ElicitationCard({
       {(!hasOptions || showOther) && (
         <div className='mt-3 space-y-2'>
           {files.length > 0 && (
-            <div className='flex flex-wrap gap-1.5' aria-label='Attachments'>
+            <div className='flex flex-wrap gap-1.5' aria-label={t("Attachments")}>
               {files.map((file, index) => (
                 <span
                   key={`${file.name}-${file.lastModified}-${index}`}
@@ -350,8 +353,8 @@ export function ElicitationCard({
               variant='secondary'
               disabled={disabled || submitting || files.length >= 4}
               className='h-8 px-2'
-              aria-label='Attach images or videos'
-              title='Attach images or videos (10MB max each)'
+              aria-label={t("Attach images or videos")}
+              title={t("Attach images or videos (10MB max each)")}
               onClick={() => fileInputRef.current?.click()}
             >
               <HugeiconsIcon icon={Attachment01Icon} className='size-3.5' />
@@ -363,7 +366,7 @@ export function ElicitationCard({
                 disabled || submitting || (!value.trim() && files.length === 0)
               }
               className='h-8'
-              aria-label='Send'
+              aria-label={t("Send")}
             >
               {submitting ? (
                 <LoadingFileLoader size={12} />

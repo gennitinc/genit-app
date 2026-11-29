@@ -18,11 +18,25 @@ async function sourceFiles(directory) {
       if (entry.isDirectory()) return sourceFiles(relative);
       if (!entry.name.endsWith(".tsx")) return [];
       if (/\bcopy\b|page \d+\.tsx$/i.test(entry.name)) return [];
+      if (/(^|\/)(test|api)(\/|$)/.test(relative)) return [];
       return [relative];
     })
   );
   return files.flat();
 }
+
+const translatorNames = new Set(["t", "tUI", "translateUI"]);
+const dataCopyProperties = new Set([
+  "title", "label", "description", "subtitle", "text", "heading", "cta",
+  "desc", "tagline", "badge", "category", "caption", "placeholder",
+  "buttonText", "ctaText", "subheading", "summary", "question", "answer",
+  "eyebrow", "tag",
+]);
+const looksLikeCopy = (text) =>
+  text.length > 1 &&
+  text.length < 400 &&
+  /[A-Za-z]{2,}/.test(text) &&
+  !/^https?:|^\/|^#|^[a-z0-9_.:-]+$|^[a-z]+[A-Z][A-Za-z0-9]*$|\$\{|\.(png|jpe?g|svg|mp4|webp)$/.test(text);
 
 function literalText(node) {
   if (ts.isStringLiteralLike(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
@@ -45,11 +59,21 @@ function collectTranslationKeys(source, filename) {
     if (
       ts.isCallExpression(node) &&
       ts.isIdentifier(node.expression) &&
-      node.expression.text === "t" &&
+      translatorNames.has(node.expression.text) &&
       node.arguments.length
     ) {
-      const text = literalText(node.arguments[0]);
-      if (text) keys.add(text);
+      // t("a") and t(condition ? "a" : "b")
+      const collect = (argument) => {
+        if (ts.isParenthesizedExpression(argument)) return collect(argument.expression);
+        if (ts.isConditionalExpression(argument)) {
+          collect(argument.whenTrue);
+          collect(argument.whenFalse);
+          return;
+        }
+        const text = literalText(argument);
+        if (text) keys.add(text);
+      };
+      collect(node.arguments[0]);
     }
 
     if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(file) === "LocalizedText") {
@@ -69,6 +93,16 @@ function collectTranslationKeys(source, filename) {
           if (text) keys.add(text);
         }
       }
+    }
+
+    // Static UI copy kept in data objects ({ label: "Inbox" }) and rendered
+    // through <LocalizedText text={item.label} />.
+    if (
+      ts.isPropertyAssignment(node) &&
+      dataCopyProperties.has(node.name.getText(file).replace(/["']/g, ""))
+    ) {
+      const text = literalText(node.initializer);
+      if (looksLikeCopy(text)) keys.add(text);
     }
 
     ts.forEachChild(node, visit);
@@ -123,32 +157,63 @@ function batches(keys) {
   return result;
 }
 
-async function translateBatch(language, texts, attempt = 1) {
+async function requestTranslation(language, text) {
   const body = new URLSearchParams({
     client: "gtx",
     sl: "en",
     tl: language,
     dt: "t",
-    q: JSON.stringify(texts),
+    q: text,
   });
+  const response = await fetch(
+    "https://translate.googleapis.com/translate_a/single",
+    { method: "POST", body, signal: AbortSignal.timeout(30_000) }
+  );
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const payload = await response.json();
+  return payload[0].map((part) => part[0]).join("");
+}
+
+async function withRetry(task, attempt = 1) {
   try {
-    const response = await fetch(
-      "https://translate.googleapis.com/translate_a/single",
-      { method: "POST", body, signal: AbortSignal.timeout(30_000) }
-    );
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const payload = await response.json();
-    const translatedJson = payload[0].map((part) => part[0]).join("");
-    const translated = JSON.parse(translatedJson);
-    if (!Array.isArray(translated) || translated.length !== texts.length) {
-      throw new Error("Translation response did not preserve the batch");
-    }
-    return translated;
+    return await task();
   } catch (error) {
     if (attempt >= 4) throw error;
     await new Promise((resolve) => setTimeout(resolve, 500 * 2 ** attempt));
-    return translateBatch(language, texts, attempt + 1);
+    return withRetry(task, attempt + 1);
   }
+}
+
+// Batches go out as one JSON array; when the translator mangles the JSON
+// (quotes inside strings), the batch is split until single strings remain,
+// which are translated as plain text. A string that still fails stays English.
+async function translateBatch(language, texts) {
+  if (texts.length === 1) {
+    try {
+      return [await withRetry(() => requestTranslation(language, texts[0]))];
+    } catch {
+      return [undefined];
+    }
+  }
+  try {
+    const translated = JSON.parse(
+      await withRetry(() => requestTranslation(language, JSON.stringify(texts)))
+    );
+    if (
+      Array.isArray(translated) &&
+      translated.length === texts.length &&
+      translated.every((item) => typeof item === "string")
+    ) {
+      return translated;
+    }
+  } catch {
+    // fall through to splitting
+  }
+  const middle = Math.ceil(texts.length / 2);
+  return [
+    ...(await translateBatch(language, texts.slice(0, middle))),
+    ...(await translateBatch(language, texts.slice(middle))),
+  ];
 }
 
 async function mapConcurrent(items, mapper) {
@@ -179,6 +244,7 @@ for (const language of targets) {
   const outputPath = path.join(root, "locales", `${language}.generated.json`);
   const existing = JSON.parse(await fs.readFile(outputPath, "utf8"));
   const missing = [...keys]
+    .filter((key) => /[A-Za-z]{2,}/.test(key))
     .filter((key) => !manual[language].has(key) && !existing[key])
     .sort((a, b) => a.localeCompare(b));
   const chunks = batches(missing);
@@ -190,7 +256,8 @@ for (const language of targets) {
   });
   chunks.forEach((chunk, chunkIndex) => {
     chunk.forEach((key, keyIndex) => {
-      existing[key] = translations[chunkIndex][keyIndex];
+      const value = translations[chunkIndex][keyIndex];
+      if (value) existing[key] = value;
     });
   });
   const ordered = Object.fromEntries(

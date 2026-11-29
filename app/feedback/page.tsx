@@ -21,8 +21,10 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { File02Icon, Attachment01Icon, Cancel01Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { SnackbarProvider, closeSnackbar, enqueueSnackbar } from "notistack";
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function FeedbackPage() {
+  const { t: tUI } = useLanguage();
   const [activeTab, setActiveTab] = useState("support");
   // Support form state
   const [supportName, setSupportName] = useState("");
@@ -252,12 +254,10 @@ export default function FeedbackPage() {
       <main className='mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24'>
         <div className='max-w-3xl'>
           <h1 className='text-3xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-white'>
-            Support and feature requests
+            <LocalizedText text={"Support and feature requests"} />
           </h1>
           <p className='mt-5 text-base leading-7 text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400'>
-            Something broken, a billing question, or an idea for what Genit
-            should do next? Pick the form that fits. Every submission is read
-            by the people who build the product.
+            <LocalizedText text={"Something broken, a billing question, or an idea for what Genit should do next? Pick the form that fits. Every submission is read by the people who build the product."} />
           </p>
         </div>
 
@@ -265,7 +265,7 @@ export default function FeedbackPage() {
           <img
             className='h-auto max-h-[500px] w-full object-cover'
             src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'
-            alt='Product team reviewing feedback'
+            alt={tUI("Product team reviewing feedback")}
           />
         </figure>
 
@@ -362,7 +362,7 @@ export default function FeedbackPage() {
                         name='name'
                         value={supportName}
                         onChange={handleSupportChange}
-                        placeholder='Alex Morgan'
+                        placeholder={tUI("Alex Morgan")}
                         required
                         className='h-11 rounded-lg border-neutral-200 bg-white focus-visible:ring-1 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus-visible:ring-white'
                       />
@@ -381,7 +381,7 @@ export default function FeedbackPage() {
                         type='email'
                         value={supportEmail}
                         onChange={handleSupportChange}
-                        placeholder='alex@company.com'
+                        placeholder={tUI("alex@company.com")}
                         required
                         className='h-11 rounded-lg border-neutral-200 bg-white focus-visible:ring-1 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus-visible:ring-white'
                       />
@@ -401,7 +401,7 @@ export default function FeedbackPage() {
                         name='subject'
                         value={supportSubject}
                         onChange={handleSupportChange}
-                        placeholder='Integration auth error'
+                        placeholder={tUI("Integration auth error")}
                         required
                         className='h-11 rounded-lg border-neutral-200 bg-white focus-visible:ring-1 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus-visible:ring-white'
                       />
@@ -423,7 +423,7 @@ export default function FeedbackPage() {
                           id='support-ticket-type'
                           className='h-11 w-full rounded-lg border-neutral-200 bg-white focus:ring-1 focus:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus:ring-white'
                         >
-                          <SelectValue placeholder='Select category' />
+                          <SelectValue placeholder={tUI("Select category")} />
                         </SelectTrigger>
                         <SelectContent className='border-neutral-200 dark:border-neutral-800'>
                           <SelectItem value='bug'>
@@ -458,7 +458,7 @@ export default function FeedbackPage() {
                       name='description'
                       value={supportDescription}
                       onChange={handleSupportChange}
-                      placeholder='Please describe the issue in detail, including steps to reproduce...'
+                      placeholder={tUI("Please describe the issue in detail, including steps to reproduce...")}
                       required
                       className='min-h-[120px] resize-none rounded-lg border-neutral-200 bg-white focus-visible:ring-1 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus-visible:ring-white'
                     />
@@ -499,7 +499,7 @@ export default function FeedbackPage() {
                               </span>
                             </div>
                             <span className='mt-1 font-mono text-[11px] text-neutral-500'>
-                              {(supportFile.size / (1024 * 1024)).toFixed(2)} MB
+                              {(supportFile.size / (1024 * 1024)).toFixed(2)}{" "}<LocalizedText text={"MB"} />
                             </span>
                           </div>
                         ) : (
@@ -513,7 +513,7 @@ export default function FeedbackPage() {
                               />
                             </span>
                             <span className='text-[10px] text-neutral-400 dark:text-neutral-500'>
-                              PDF, DOCX, PNG, JPG, LOG (Max 10MB)
+                              <LocalizedText text={"PDF, DOCX, PNG, JPG, LOG (Max 10MB)"} />
                             </span>
                           </div>
                         )}
@@ -530,7 +530,7 @@ export default function FeedbackPage() {
                               if (input) input.value = "";
                             }}
                             className='absolute top-3 right-3 rounded-full border border-neutral-200 bg-white p-1 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-700'
-                            title='Remove file'
+                            title={tUI("Remove file")}
                           >
                             <HugeiconsIcon icon={Cancel01Icon} className='size-3.5' />
                           </button>
@@ -587,7 +587,7 @@ export default function FeedbackPage() {
                         name='name'
                         value={suggestionName}
                         onChange={handleSuggestionChange}
-                        placeholder='Alex Morgan'
+                        placeholder={tUI("Alex Morgan")}
                         required
                         className='h-11 rounded-lg border-neutral-200 bg-white focus-visible:ring-1 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus-visible:ring-white'
                       />
@@ -606,7 +606,7 @@ export default function FeedbackPage() {
                         type='email'
                         value={suggestionEmail}
                         onChange={handleSuggestionChange}
-                        placeholder='alex@company.com'
+                        placeholder={tUI("alex@company.com")}
                         required
                         className='h-11 rounded-lg border-neutral-200 bg-white focus-visible:ring-1 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus-visible:ring-white'
                       />
@@ -625,7 +625,7 @@ export default function FeedbackPage() {
                       name='subject'
                       value={suggestionSubject}
                       onChange={handleSuggestionChange}
-                      placeholder='e.g. Automated Pinterest carousel publishing'
+                      placeholder={tUI("e.g. Automated Pinterest carousel publishing")}
                       required
                       className='h-11 rounded-lg border-neutral-200 bg-white focus-visible:ring-1 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus-visible:ring-white'
                     />
@@ -643,7 +643,7 @@ export default function FeedbackPage() {
                       name='description'
                       value={suggestionDescription}
                       onChange={handleSuggestionChange}
-                      placeholder='What are you trying to do, and how do you do it today?'
+                      placeholder={tUI("What are you trying to do, and how do you do it today?")}
                       required
                       className='min-h-[140px] resize-none rounded-lg border-neutral-200 bg-white focus-visible:ring-1 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:focus-visible:ring-white'
                     />

@@ -5,6 +5,7 @@ import { AgentCard } from "./agent-card";
 import { LocalizedText } from "@/components/localized-text";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { MapPinIcon, UserGroupIcon, LinkSquare02Icon } from "@hugeicons/core-free-icons";
+import { useLanguage } from "@/context/LanguageContext";
 
 type GcalEvent = {
   id?: string;
@@ -82,10 +83,11 @@ export function CalendarEventsCard({
   events: GcalEvent[];
   account?: string;
 }) {
+  const { t } = useLanguage();
   return (
     <AgentCard
       icon={
-        <PluginLogo label='Google Calendar' slug='google_calendar' compact />
+        <PluginLogo label={t("Google Calendar")} slug='google_calendar' compact />
       }
       title={`${events.length} ${events.length === 1 ? "event" : "events"}`}
       meta={
@@ -146,7 +148,7 @@ export function CalendarEventsCard({
                       target='_blank'
                       rel='noreferrer'
                       className='text-muted-foreground hover:text-foreground -mr-1 shrink-0 rounded p-1 transition-colors'
-                      aria-label='Open in Google Calendar'
+                      aria-label={t("Open in Google Calendar")}
                     >
                       <HugeiconsIcon icon={LinkSquare02Icon} className='h-3.5 w-3.5' />
                     </a>

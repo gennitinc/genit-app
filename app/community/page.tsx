@@ -27,7 +27,7 @@ export default function CommunityPage() {
             </p>
             <CategoryAndSearch
               destination='/community'
-              placeholder='Search community creations...'
+              placeholder={t("Search community creations...")}
             />
           </div>
         </div>

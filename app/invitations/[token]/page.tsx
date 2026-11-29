@@ -13,6 +13,7 @@ import { MailRemove01Icon, Building03Icon, UserGroupIcon } from "@hugeicons/core
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useCallback, useEffect, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 type InvitationStatus =
   "pending" | "accepted" | "declined" | "revoked" | "expired";
@@ -86,7 +87,7 @@ export default function AcceptInvitationPage() {
       return;
     }
     if (!emailMatch) {
-      toast.error("This invitation was sent to a different email address");
+      toast.error(translateUI("This invitation was sent to a different email address"));
       return;
     }
     setAccepting(true);
@@ -94,12 +95,12 @@ export default function AcceptInvitationPage() {
       const { data } = await apiResponse.post(
         `/orgs/invitations/${token}/accept`
       );
-      toast.success(data?.message || "You're in!");
+      toast.success(data?.message || translateUI("You're in!"));
       await fetchCurrentUser();
       router.push(hostHref("/"));
     } catch (err: any) {
       toast.error(
-        err?.response?.data?.message || "Couldn't accept the invitation"
+        err?.response?.data?.message || translateUI("Couldn't accept the invitation")
       );
     } finally {
       setAccepting(false);

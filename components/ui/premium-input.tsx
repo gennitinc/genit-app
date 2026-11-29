@@ -15,6 +15,8 @@ import { AlertCircleIcon, ZapIcon, CircleArrowUp02Icon, Mic01Icon } from "@hugei
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface PremiumInputProps {
   value: string;
@@ -49,6 +51,7 @@ export function PremiumInput({
   minHeight = "30px",
   maxHeight = "300px",
 }: PremiumInputProps) {
+  const { t } = useLanguage();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [isEnhancingPrompt, setIsEnhancingPrompt] = useState(false);
 
@@ -103,7 +106,7 @@ export function PremiumInput({
         textareaRef.current?.focus();
       });
     } catch (error: any) {
-      toast.error("Could not enhance prompt", {
+      toast.error(translateUI("Could not enhance prompt"), {
         description:
           error?.response?.data?.message ||
           error?.message ||
@@ -249,7 +252,7 @@ export function PremiumInput({
             <TooltipTrigger asChild>
               <button
                 type='button'
-                aria-label='Enhance with AI'
+                aria-label={t("Enhance with AI")}
                 className='text-muted-foreground hover:text-foreground absolute top-1.5 right-1.5 z-10 inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-indigo-600/10 disabled:cursor-not-allowed disabled:opacity-50'
                 onClick={handleEnhancePrompt}
                 disabled={

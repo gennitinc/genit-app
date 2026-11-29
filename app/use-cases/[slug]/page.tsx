@@ -5,6 +5,7 @@ import { getUseCase, useCases } from "@/lib/use-cases";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LocalizedText } from "@/components/localized-text";
 
 export function generateStaticParams() {
   return useCases.map(({ slug }) => ({ slug }));
@@ -90,7 +91,7 @@ export default async function UseCasePage({
             href='/use-cases'
             className='transition-colors hover:text-neutral-900 dark:hover:text-white'
           >
-            Use cases
+            <LocalizedText text={"Use cases"} />
           </Link>
           <span className='text-neutral-300 dark:text-neutral-700'>/</span>
           <span className='text-neutral-900 dark:text-white'>
@@ -100,7 +101,7 @@ export default async function UseCasePage({
 
         <section className='mt-8 max-w-3xl'>
           <h1 className='text-3xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-white'>
-            {useCase.title}
+            <LocalizedText text={useCase.title} />
           </h1>
           <p className='mt-6 text-base leading-8 text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400'>
             {useCase.intro}
@@ -116,14 +117,14 @@ export default async function UseCasePage({
               href='/pricing'
               className='text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white'
             >
-              See pricing →
+              <LocalizedText text={"See pricing →"} />
             </Link>
           </div>
         </section>
 
         <section className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 dark:text-white'>
-            How it works
+            <LocalizedText text={"How it works"} />
           </h2>
           <ol className='mt-8 grid grid-cols-1 gap-8 md:grid-cols-3'>
             {useCase.steps.map((step, index) => (
@@ -132,10 +133,10 @@ export default async function UseCasePage({
                   {index + 1}
                 </span>
                 <h3 className='mt-4 font-semibold text-neutral-950 dark:text-white'>
-                  {step.title}
+                  <LocalizedText text={step.title} />
                 </h3>
                 <p className='mt-2 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                  {step.description}
+                  <LocalizedText text={step.description} />
                 </p>
               </li>
             ))}
@@ -144,16 +145,16 @@ export default async function UseCasePage({
 
         <section className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 dark:text-white'>
-            What&apos;s included
+            <LocalizedText text={"What&apos;s included"} />
           </h2>
           <div className='mt-8 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2'>
             {useCase.details.map((detail) => (
               <div key={detail.title}>
                 <h3 className='font-semibold text-neutral-950 dark:text-white'>
-                  {detail.title}
+                  <LocalizedText text={detail.title} />
                 </h3>
                 <p className='mt-1 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                  {detail.description}
+                  <LocalizedText text={detail.description} />
                 </p>
               </div>
             ))}
@@ -162,7 +163,7 @@ export default async function UseCasePage({
 
         <section className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 dark:text-white'>
-            Examples
+            <LocalizedText text={"Examples"} />
           </h2>
           <ul className='mt-6 space-y-3'>
             {useCase.examples.map((example) => (
@@ -178,7 +179,7 @@ export default async function UseCasePage({
 
         <section className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 dark:text-white'>
-            Questions
+            <LocalizedText text={"Questions"} />
           </h2>
           <div className='mt-6 divide-y divide-neutral-200 dark:divide-neutral-800'>
             {useCase.faq.map(({ question, answer }) => (
@@ -197,7 +198,7 @@ export default async function UseCasePage({
         {related.length > 0 && (
           <section className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
             <h2 className='text-2xl font-bold tracking-tight text-neutral-950 dark:text-white'>
-              Works well with
+              <LocalizedText text={"Works well with"} />
             </h2>
             <div className='mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3'>
               {related.map((item) => (
@@ -210,7 +211,7 @@ export default async function UseCasePage({
                     {item.name}
                   </span>
                   <p className='mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-400'>
-                    {item.description}
+                    <LocalizedText text={item.description} />
                   </p>
                 </Link>
               ))}

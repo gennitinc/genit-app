@@ -8,6 +8,7 @@ import { useIsMobile } from "@/components/ui/use-mobile";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Calendar04Icon, Settings02Icon, SecurityCheckIcon } from "@hugeicons/core-free-icons";
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function AutoModeDialog({
   open,
@@ -20,6 +21,7 @@ export function AutoModeDialog({
   onApprove: () => void | Promise<void>;
   approving?: boolean;
 }) {
+  const { t: tUI } = useLanguage();
   const isMobile = useIsMobile();
 
   const content = (
@@ -27,7 +29,7 @@ export function AutoModeDialog({
       <div className='relative h-28 overflow-hidden sm:h-auto'>
         <Image
           src='/genit-auto.png'
-          alt='Genit Auto'
+          alt={tUI("Genit Auto")}
           fill
           sizes='(max-width: 640px) 100vw, 320px'
           className='object-cover object-[center_26%] sm:object-center'
@@ -79,10 +81,10 @@ export function AutoModeDialog({
                 </span>
                 <div>
                   <p className='text-sm font-medium text-zinc-900 dark:text-zinc-100'>
-                    {item.title}
+                    <LocalizedText text={item.title} />
                   </p>
                   <p className='mt-0.5 text-sm leading-5 text-zinc-500 dark:text-zinc-500'>
-                    {item.description}
+                    <LocalizedText text={item.description} />
                   </p>
                 </div>
               </div>

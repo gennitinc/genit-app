@@ -23,6 +23,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export type InlineCitationProps = ComponentProps<"span">;
 
@@ -191,6 +192,7 @@ export const InlineCitationCarouselPrev = ({
   className,
   ...props
 }: InlineCitationCarouselPrevProps) => {
+  const { t } = useLanguage();
   const api = useCarouselApi();
 
   const handleClick = useCallback(() => {
@@ -201,7 +203,7 @@ export const InlineCitationCarouselPrev = ({
 
   return (
     <button
-      aria-label='Previous'
+      aria-label={t("Previous")}
       className={cn("shrink-0", className)}
       onClick={handleClick}
       type='button'
@@ -218,6 +220,7 @@ export const InlineCitationCarouselNext = ({
   className,
   ...props
 }: InlineCitationCarouselNextProps) => {
+  const { t } = useLanguage();
   const api = useCarouselApi();
 
   const handleClick = useCallback(() => {
@@ -228,7 +231,7 @@ export const InlineCitationCarouselNext = ({
 
   return (
     <button
-      aria-label='Next'
+      aria-label={t("Next")}
       className={cn("shrink-0", className)}
       onClick={handleClick}
       type='button'

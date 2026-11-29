@@ -3,8 +3,10 @@
 import { WobbleCard } from "../ui/wobble-card";
 import { LocalizedText } from "@/components/localized-text";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function HomeInfoGrid() {
+  const { t } = useLanguage();
   return (
     <div className='mx-auto mt-16 grid w-full max-w-7xl grid-cols-1 gap-4 lg:grid-cols-3'>
       <WobbleCard
@@ -27,7 +29,7 @@ export function HomeInfoGrid() {
           src='https://tint.creativemarket.com/jzjcvEkPbNmoaPfm0dMIj5rIz0cO7Qq8TzZFFlEqEK4/width:1200/height:800/gravity:nowe/rt:fill-down/el:1/czM6Ly9maWxlcy5jcmVhdGl2ZW1hcmtldC5jb20vaW1hZ2VzL3NjcmVlbnNob3RzL3Byb2R1Y3RzLzQ5ODIvNDk4MjUvNDk4MjU3MjMvcHJldmlldy1vLmpwZw?1704144735'
           width={500}
           height={500}
-          alt='linear demo image'
+          alt={t("linear demo image")}
           className='absolute -right-4 -bottom-10 rounded-lg object-contain filter lg:-right-[10%]'
         />
       </WobbleCard>

@@ -21,6 +21,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { GlobeIcon, Link02Icon, ArrowRight02Icon, PlusSignIcon, Upload01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { useCallback, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface StepImportProps {
   onComplete: (brand: BrandData) => void;
@@ -61,6 +63,7 @@ export function StepImport({
   onSkip,
   isSkipping,
 }: StepImportProps) {
+  const { t } = useLanguage();
   const [mode, setMode] = useState<"import" | "manual">("import");
   const [url, setUrl] = useState("");
   const [isImporting, setIsImporting] = useState(false);
@@ -68,7 +71,7 @@ export function StepImport({
 
   const handleImport = useCallback(async () => {
     if (!url.trim()) {
-      toast.error("Enter a website or social link");
+      toast.error(translateUI("Enter a website or social link"));
       return;
     }
     setIsImporting(true);
@@ -99,7 +102,7 @@ export function StepImport({
       toast.error(
         err?.response?.data?.message ||
           err?.message ||
-          "Could not import that site. Try another URL or add manually."
+          translateUI("Could not import that site. Try another URL or add manually.")
       );
       setIsImporting(false);
     }
@@ -129,25 +132,25 @@ export function StepImport({
 
       {/* Source icons row */}
       <div className='onb-animate-in onb-stagger-3 mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6'>
-        <SourceIcon icon={<HugeiconsIcon icon={GlobeIcon} className='h-5 w-5' />} label='Website' />
+        <SourceIcon icon={<HugeiconsIcon icon={GlobeIcon} className='h-5 w-5' />} label={t("Website")} />
         <SourceIcon
           icon={<FacebookBrand className='h-7 w-7' />}
-          label='Facebook'
+          label={t("Facebook")}
           branded
         />
         <SourceIcon
           icon={<InstagramBrand className='h-7 w-7' />}
-          label='Instagram'
+          label={t("Instagram")}
           branded
         />
         <SourceIcon
           icon={<LinkedinBrand className='h-7 w-7' />}
-          label='LinkedIn'
+          label={t("LinkedIn")}
           branded
         />
         <SourceIcon
           icon={<YoutubeBrand className='h-7 w-7' />}
-          label='YouTube'
+          label={t("YouTube")}
           branded
         />
         <SourceIcon
@@ -166,7 +169,7 @@ export function StepImport({
           <Input
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder='yoursite.com  ·  instagram.com/yourbrand  ·  linkedin.com/in/you'
+            placeholder={t("yoursite.com  ·  instagram.com/yourbrand  ·  linkedin.com/in/you")}
             className='focus-visible:border-neutral h-14 rounded-lg border-neutral-200 bg-white pr-32 pl-12 text-base text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-transparent dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-400 dark:text-white dark:placeholder:text-neutral-500'
             onKeyDown={(e) => {
               if (e.key === "Enter") handleImport();
@@ -367,6 +370,7 @@ function ManualSetup({
   onComplete: (brand: BrandData) => void;
   onBack: () => void;
 }) {
+  const { t: tUI } = useLanguage();
   const fileRef = useRef<HTMLInputElement>(null);
   const [logoPreview, setLogoPreview] = useState<string>("");
   const [logoUrl, setLogoUrl] = useState<string>("");
@@ -384,7 +388,7 @@ function ManualSetup({
 
   const handleLogoSelect = async (file: File) => {
     if (file.size > 5 * 1024 * 1024) {
-      toast.error("Logo must be under 5MB");
+      toast.error(translateUI("Logo must be under 5MB"));
       return;
     }
     setLogoPreview(URL.createObjectURL(file));
@@ -401,7 +405,7 @@ function ManualSetup({
       }
     } catch (err) {
       console.error("Logo upload failed", err);
-      toast.error("Could not upload logo");
+      toast.error(translateUI("Could not upload logo"));
     } finally {
       setIsUploading(false);
     }
@@ -409,12 +413,12 @@ function ManualSetup({
 
   const handleContinue = () => {
     if (!businessName.trim()) {
-      toast.error("Add a business name to continue");
+      toast.error(translateUI("Add a business name to continue"));
       return;
     }
     if (!hasAnyContact) {
       toast.error(
-        "Add a website or at least one social URL so we know where to find you"
+        translateUI("Add a website or at least one social URL so we know where to find you")
       );
       return;
     }
@@ -475,7 +479,7 @@ function ManualSetup({
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={logoPreview}
-                alt='logo preview'
+                alt={tUI("logo preview")}
                 className='max-h-full max-w-full object-contain'
               />
             ) : (
@@ -511,13 +515,13 @@ function ManualSetup({
 
         <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
           <DarkField
-            label='Business name'
+            label={tUI("Business name")}
             value={businessName}
             onChange={setBusinessName}
-            placeholder='Your brand name'
+            placeholder={tUI("Your brand name")}
           />
           <DarkField
-            label='Website (optional)'
+            label={tUI("Website (optional)")}
             value={website}
             onChange={setWebsite}
             placeholder='https://'

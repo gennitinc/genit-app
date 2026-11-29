@@ -13,6 +13,8 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { apiResponse } from "@/utils/apiResponse";
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const MIN_TOP_UP = 10;
 const METER_MAX = 1000;
@@ -26,6 +28,7 @@ export default function CreditTopUpModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useLanguage();
   const [amount, setAmount] = useState(MIN_TOP_UP);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
@@ -43,7 +46,7 @@ export default function CreditTopUpModal({
 
   const handleSubmit = async () => {
     if (!isValidAmount) {
-      toast({ title: "The minimum top up is $10", variant: "destructive" });
+      toast({ title: translateUI("The minimum top up is $10"), variant: "destructive" });
       return;
     }
 
@@ -56,8 +59,8 @@ export default function CreditTopUpModal({
     } catch {
       setLoading(false);
       toast({
-        title: "Could not start checkout",
-        description: "Please check the amount and try again.",
+        title: translateUI("Could not start checkout"),
+        description: translateUI("Please check the amount and try again."),
         variant: "destructive",
       });
     }
@@ -96,7 +99,7 @@ export default function CreditTopUpModal({
                   value={amount}
                   onChange={(event) => setAmount(Number(event.target.value))}
                   className='pl-7 text-right'
-                  aria-label='Top up amount in US dollars'
+                  aria-label={t("Top up amount in US dollars")}
                 />
               </div>
             </div>
@@ -108,7 +111,7 @@ export default function CreditTopUpModal({
               value={Math.min(Math.max(amount, MIN_TOP_UP), METER_MAX)}
               onChange={(event) => setAmount(Number(event.target.value))}
               className='accent-primary w-full cursor-pointer'
-              aria-label='Adjust top up amount'
+              aria-label={t("Adjust top up amount")}
             />
             <div className='text-muted-foreground flex justify-between text-xs'>
               <span>${MIN_TOP_UP}</span>

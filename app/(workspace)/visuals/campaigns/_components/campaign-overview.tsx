@@ -7,6 +7,8 @@ import type { GtmCampaign } from "@/lib/gtm-api";
 import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Props = {
   campaign: GtmCampaign;
@@ -21,6 +23,7 @@ const NEXT_STEP = {
 } as const;
 
 export function CampaignOverview({ campaign, linkedPosts, onNavigate }: Props) {
+  const { t: tUI } = useLanguage();
   const readiness = campaignReadiness(campaign, linkedPosts);
   const next =
     readiness.next && readiness.next.id in NEXT_STEP
@@ -43,9 +46,9 @@ export function CampaignOverview({ campaign, linkedPosts, onNavigate }: Props) {
         <div className='flex flex-wrap items-center justify-between gap-3 rounded-md bg-zinc-50 px-4 py-3 dark:bg-white/[0.03]'>
           <p className='text-sm'>
             <span className='text-muted-foreground'>
-              {readiness.completed} of {readiness.steps.length} set up ·{" "}
+              {readiness.completed} of {readiness.steps.length}{" "}<LocalizedText text={"set up ·"} />{" "}
             </span>
-            Next: {next.copy}
+            <LocalizedText text={"Next:"} />{" "}{next.copy}
           </p>
           <Button
             size='sm'
@@ -53,7 +56,7 @@ export function CampaignOverview({ campaign, linkedPosts, onNavigate }: Props) {
             onClick={() => onNavigate(next.tab)}
             className='-mr-2'
           >
-            Continue <HugeiconsIcon icon={ArrowRight02Icon} />
+            <LocalizedText text={"Continue"} />{" "}<HugeiconsIcon icon={ArrowRight02Icon} />
           </Button>
         </div>
       )}
@@ -68,7 +71,7 @@ export function CampaignOverview({ campaign, linkedPosts, onNavigate }: Props) {
 
           {campaign.plan.funnel.length > 0 && (
             <Section
-              title='Funnel'
+              title={tUI("Funnel")}
               meta={`${campaign.plan.funnel.length} stages`}
             >
               <ol className='divide-y'>
@@ -107,14 +110,14 @@ export function CampaignOverview({ campaign, linkedPosts, onNavigate }: Props) {
           )}
 
           {calendar.length > 0 && (
-            <Section title='Calendar' meta='Planned actions by campaign day'>
+            <Section title={tUI("Calendar")} meta='Planned actions by campaign day'>
               <div className='overflow-x-auto'>
                 <table className={cn(tableClass, "min-w-[480px]")}>
                   <thead className={theadClass}>
                     <tr>
-                      <th className='w-16'>Day</th>
-                      <th className='w-32'>Channel</th>
-                      <th>Action</th>
+                      <th className='w-16'><LocalizedText text={"Day"} /></th>
+                      <th className='w-32'><LocalizedText text={"Channel"} /></th>
+                      <th><LocalizedText text={"Action"} /></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -134,7 +137,7 @@ export function CampaignOverview({ campaign, linkedPosts, onNavigate }: Props) {
           )}
 
           {campaign.research?.summary && (
-            <Section title='Research'>
+            <Section title={tUI("Research")}>
               <p className='text-muted-foreground max-w-prose text-sm leading-6 whitespace-pre-line'>
                 {campaign.research.summary}
               </p>
@@ -184,7 +187,7 @@ export function CampaignOverview({ campaign, linkedPosts, onNavigate }: Props) {
           </dl>
           {campaign.plan.kpis.length > 0 && (
             <div>
-              <p className='text-muted-foreground text-xs'>KPIs</p>
+              <p className='text-muted-foreground text-xs'><LocalizedText text={"KPIs"} /></p>
               <ul className='mt-1.5 space-y-1 text-sm'>
                 {campaign.plan.kpis.map((kpi) => (
                   <li key={kpi}>{kpi}</li>

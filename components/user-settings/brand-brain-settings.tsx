@@ -37,6 +37,8 @@ import { LoadingFileLoader } from "@/utils/Loading";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { SecurityCheckIcon, SparklesIcon, PackageIcon, BrainIcon, File02Icon, Delete02Icon, FloppyDiskIcon, Upload01Icon, GlobeIcon, CheckmarkCircle02Icon, RefreshIcon, ArrowDown01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const typeOptions: Array<{
   value: BrandBrainItemType;
@@ -65,6 +67,7 @@ export function BrandBrainSettings({
   organization: Organization | null;
   readOnly: boolean;
 }) {
+  const { t: tUI } = useLanguage();
   const { toast } = useToast();
   const [items, setItems] = useState<BrandBrainItem[]>([]);
   const [canEdit, setCanEdit] = useState(false);
@@ -103,7 +106,7 @@ export function BrandBrainSettings({
       );
     } catch (error: any) {
       toast({
-        title: "Could not load brand brain",
+        title: translateUI("Could not load brand brain"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -154,7 +157,7 @@ export function BrandBrainSettings({
     if (!organization?._id || !editable) return;
     if (!draft.title.trim() || !draft.content.trim()) {
       toast({
-        title: "Title and content are required",
+        title: translateUI("Title and content are required"),
         variant: "destructive",
       });
       return;
@@ -186,10 +189,10 @@ export function BrandBrainSettings({
       setOpenSourceIds((current) =>
         current.includes(item._id) ? current : [item._id, ...current]
       );
-      toast({ title: "Brand brain saved" });
+      toast({ title: translateUI("Brand brain saved") });
     } catch (error: any) {
       toast({
-        title: "Could not save brand brain",
+        title: translateUI("Could not save brand brain"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -208,10 +211,10 @@ export function BrandBrainSettings({
         current.filter((id) => id !== selected._id)
       );
       resetDraft();
-      toast({ title: "Brain item deleted" });
+      toast({ title: translateUI("Brain item deleted") });
     } catch (error: any) {
       toast({
-        title: "Could not delete item",
+        title: translateUI("Could not delete item"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -233,10 +236,10 @@ export function BrandBrainSettings({
         ...current,
       ]);
       setFiles([]);
-      toast({ title: "Documents added" });
+      toast({ title: translateUI("Documents added") });
     } catch (error: any) {
       toast({
-        title: "Could not upload documents",
+        title: translateUI("Could not upload documents"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -259,10 +262,10 @@ export function BrandBrainSettings({
         current.includes(item._id) ? current : [item._id, ...current]
       );
       setWebsiteUrl("");
-      toast({ title: "Website learned" });
+      toast({ title: translateUI("Website learned") });
     } catch (error: any) {
       toast({
-        title: "Could not learn website",
+        title: translateUI("Could not learn website"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -277,10 +280,10 @@ export function BrandBrainSettings({
     try {
       await syncBrandBrainFromBrand(organization._id);
       await load();
-      toast({ title: "Brand synced to brain" });
+      toast({ title: translateUI("Brand synced to brain") });
     } catch (error: any) {
       toast({
-        title: "Could not sync brand",
+        title: translateUI("Could not sync brand"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -296,7 +299,7 @@ export function BrandBrainSettings({
       setMatches(data.chunks);
     } catch (error: any) {
       toast({
-        title: "Search failed",
+        title: translateUI("Search failed"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -315,7 +318,7 @@ export function BrandBrainSettings({
             onChange={(e) =>
               setDraft((prev) => ({ ...prev, title: e.target.value }))
             }
-            placeholder='Product facts, voice rules, FAQs'
+            placeholder={tUI("Product facts, voice rules, FAQs")}
           />
         </div>
         <div className='space-y-2'>
@@ -337,7 +340,7 @@ export function BrandBrainSettings({
             <SelectContent>
               {typeOptions.map((type) => (
                 <SelectItem key={type.value} value={type.value}>
-                  {type.label}
+                  <LocalizedText text={type.label} />
                 </SelectItem>
               ))}
             </SelectContent>
@@ -369,7 +372,7 @@ export function BrandBrainSettings({
             setDraft((prev) => ({ ...prev, content: e.target.value }))
           }
           rows={7}
-          placeholder='Add approved knowledge for AI agents'
+          placeholder={tUI("Add approved knowledge for AI agents")}
         />
       </div>
       <div className='space-y-2'>
@@ -381,7 +384,7 @@ export function BrandBrainSettings({
           onChange={(e) =>
             setDraft((prev) => ({ ...prev, tags: e.target.value }))
           }
-          placeholder='brand, product, support'
+          placeholder={tUI("brand, product, support")}
         />
       </div>
       {draft.tags.trim() && (
@@ -565,7 +568,7 @@ export function BrandBrainSettings({
                       >
                         <div className='min-w-0'>
                           <p className='truncate text-sm font-medium'>
-                            {item.title}
+                            <LocalizedText text={item.title} />
                           </p>
                           <p className='text-muted-foreground mt-1 line-clamp-1 text-xs'>
                             {item.summary || item.content}
@@ -617,7 +620,7 @@ export function BrandBrainSettings({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") runSearch();
                 }}
-                placeholder='Check what agents will retrieve'
+                placeholder={tUI("Check what agents will retrieve")}
               />
               <Button type='button' variant='outline' onClick={runSearch}>
                 <HugeiconsIcon icon={Search01Icon} className='h-4 w-4' />

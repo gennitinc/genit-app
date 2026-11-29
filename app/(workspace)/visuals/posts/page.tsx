@@ -87,6 +87,8 @@ import {
   YAxis,
 } from "recharts";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const PLATFORMS: IntegrationPlatform[] = [
   "facebook",
@@ -203,17 +205,18 @@ function PostMetrics({
   metrics: SocialPostMetrics;
   loading?: boolean;
 }) {
+  const { t } = useLanguage();
   return (
     <div className='text-muted-foreground flex items-center gap-3 text-[10px]'>
-      <span className='flex items-center gap-1' title='Views or impressions'>
+      <span className='flex items-center gap-1' title={t("Views or impressions")}>
         <HugeiconsIcon icon={ViewIcon} className='h-3 w-3' />
         {compact(metrics.views || metrics.impressions)}
       </span>
-      <span className='flex items-center gap-1' title='Likes'>
+      <span className='flex items-center gap-1' title={t("Likes")}>
         <HugeiconsIcon icon={FavouriteIcon} className='h-3 w-3' />
         {compact(metrics.likes)}
       </span>
-      <span className='flex items-center gap-1' title='Comments'>
+      <span className='flex items-center gap-1' title={t("Comments")}>
         <HugeiconsIcon icon={BubbleChatIcon} className='h-3 w-3' />
         {compact(metrics.comments)}
       </span>
@@ -333,6 +336,7 @@ function mergeMetrics(
 }
 
 export default function PostsPage() {
+  const { t: tUI } = useLanguage();
   const {
     orgId,
     integrations,
@@ -587,7 +591,7 @@ export default function PostsPage() {
     },
     onError: (error: any) =>
       toast({
-        title: "Could not save post",
+        title: translateUI("Could not save post"),
         description:
           error?.response?.data?.msg ||
           error?.response?.data?.message ||
@@ -614,11 +618,11 @@ export default function PostsPage() {
       queryClient.invalidateQueries({ queryKey: ["connected-social-posts"] });
       if (detailPost?._id === post._id) setDetailPost(null);
       setDeleteTarget(null);
-      toast({ title: "Post deleted" });
+      toast({ title: translateUI("Post deleted") });
     },
     onError: (error: any) =>
       toast({
-        title: "Could not delete post",
+        title: translateUI("Could not delete post"),
         description:
           error?.response?.data?.msg ||
           error?.response?.data?.message ||
@@ -634,11 +638,11 @@ export default function PostsPage() {
         ...current,
         [variables.field === "title" ? "title" : "content"]: text,
       }));
-      toast({ title: "AI enhancement added" });
+      toast({ title: translateUI("AI enhancement added") });
     },
     onError: (error: any) =>
       toast({
-        title: "Could not generate text",
+        title: translateUI("Could not generate text"),
         description:
           error?.response?.data?.msg ||
           error?.response?.data?.message ||
@@ -869,7 +873,7 @@ export default function PostsPage() {
                   className='rounded-xl bg-zinc-50 px-3 py-2.5 ring-1 ring-zinc-200 dark:bg-white/[0.04] dark:ring-white/10'
                 >
                   <p className='text-[11px] text-zinc-500 dark:text-white/50'>
-                    {item.label}
+                    <LocalizedText text={item.label} />
                   </p>
                   <p className='mt-0.5 text-lg font-semibold'>{item.value}</p>
                 </div>
@@ -910,7 +914,7 @@ export default function PostsPage() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder='Search posts'
+                placeholder={tUI("Search posts")}
                 className='h-10 w-full rounded-xl border-zinc-200 bg-white pl-9 text-zinc-950 placeholder:text-zinc-400 md:w-56 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35'
               />
             </div>
@@ -935,7 +939,7 @@ export default function PostsPage() {
                 size='icon'
                 className='h-10 w-10 shrink-0 rounded-xl border-zinc-200 bg-white text-zinc-700 transition-[background-color,transform] duration-150 hover:bg-zinc-100 active:scale-[0.96] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/10'
                 onClick={() => liveQuery.refetch()}
-                aria-label='Refresh live posts'
+                aria-label={tUI("Refresh live posts")}
               >
                 {liveQuery.isFetching ? (
                   <div className=''>
@@ -1024,7 +1028,7 @@ export default function PostsPage() {
                     <DropdownMenuTrigger asChild>
                       <button
                         className='absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/50 bg-white/55 text-zinc-800 shadow-[0_6px_20px_rgba(0,0,0,0.12)] backdrop-blur-xl transition hover:border-white/80 hover:bg-white/75 hover:shadow-[0_8px_24px_rgba(0,0,0,0.18)] dark:border-white/15 dark:bg-black/40 dark:text-white dark:hover:border-white/25 dark:hover:bg-black/55'
-                        aria-label='Post actions'
+                        aria-label={tUI("Post actions")}
                       >
                         <HugeiconsIcon icon={MoreHorizontalIcon} className='h-4 w-4' />
                       </button>

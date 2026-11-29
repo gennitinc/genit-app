@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useLanguage } from "@/context/LanguageContext";
 
 export type Activity = {
   name: string;
@@ -90,7 +91,7 @@ function Delta({ values }: { values: number[] }) {
         {percent > 0 ? "↑" : percent < 0 ? "↓" : ""} {Math.abs(percent)}%
       </span>
       <span className='text-zinc-400 dark:text-white/40'>
-        vs prior {result.days}d
+        <LocalizedText text={"vs prior"} />{" "}{result.days}d
       </span>
     </p>
   );
@@ -165,6 +166,7 @@ export default function VisualsCharts({
   stats?: { drafted?: number; activeProjects?: number; engagement?: number };
   channels?: number;
 }) {
+  const { t } = useLanguage();
   const [metric, setMetric] = useState<MetricKey>("Projects");
   const chartData = useMemo(() => bucket(activityData, 16), [activityData]);
   const total = activityData.reduce((sum, day) => sum + day[metric], 0);
@@ -178,25 +180,25 @@ export default function VisualsCharts({
       {/* A 1px gap over a border-colored backdrop draws the dividers at every breakpoint. */}
       <div className='grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 xl:grid-cols-4 dark:border-white/10 dark:bg-white/10 [&>*]:bg-white dark:[&>*]:bg-[#0b0b0b]'>
         <Kpi
-          label='Posts drafted'
+          label={t("Posts drafted")}
           value={stats?.drafted}
           dataKey='Drafted'
           data={activityData}
         />
         <Kpi
-          label='Active projects'
+          label={t("Active projects")}
           value={stats?.activeProjects}
           dataKey='Projects'
           data={activityData}
         />
         <Kpi
-          label='Engagement'
+          label={t("Engagement")}
           value={stats?.engagement}
           dataKey='Engagement'
           data={activityData}
         />
         <Kpi
-          label='Channels'
+          label={t("Channels")}
           value={channels}
           caption='Ready to publish'
           data={activityData}
@@ -221,7 +223,7 @@ export default function VisualsCharts({
           </div>
           <div
             role='tablist'
-            aria-label='Metric'
+            aria-label={t("Metric")}
             className='flex w-full border-b border-zinc-200 sm:w-auto dark:border-white/10'
           >
             {METRICS.map((key) => {

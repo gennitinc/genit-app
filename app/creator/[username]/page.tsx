@@ -51,6 +51,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Camera01Icon, UserIcon, Share08Icon, Copy01Icon, Cancel01Icon, Facebook01Icon, Linkedin01Icon, Settings01Icon, Delete02Icon, PlusSignIcon, UserGroupIcon, Image01Icon, InstagramIcon, TwitterIcon, GithubIcon, Video01Icon } from "@hugeicons/core-free-icons";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface CreatorProfile {
   _id: string;
@@ -81,6 +83,7 @@ interface CreatorProfile {
 }
 
 export default function CreatorProfilePage() {
+  const { t: tUI } = useLanguage();
   const params = useParams();
   const router = useRouter();
   const { user: currentUser } = useUserContext();
@@ -241,8 +244,8 @@ export default function CreatorProfilePage() {
     } catch (error: any) {
       console.error("Error fetching profile:", error);
       toast({
-        title: "Error",
-        description: "Failed to load creator profile",
+        title: translateUI("Error"),
+        description: translateUI("Failed to load creator profile"),
         variant: "destructive",
       });
     } finally {
@@ -285,8 +288,8 @@ export default function CreatorProfilePage() {
   const handleFollow = async () => {
     if (!currentUser || !profile) {
       toast({
-        title: "Sign in required",
-        description: "Please sign in to follow creators",
+        title: translateUI("Sign in required"),
+        description: translateUI("Please sign in to follow creators"),
         variant: "destructive",
       });
       return;
@@ -322,7 +325,7 @@ export default function CreatorProfilePage() {
     } catch (error: any) {
       console.error("Error following/unfollowing:", error);
       toast({
-        title: "Error",
+        title: translateUI("Error"),
         description:
           error?.response?.data?.message || "Failed to update follow status",
         variant: "destructive",
@@ -349,15 +352,15 @@ export default function CreatorProfilePage() {
           prev ? { ...prev, coverPhoto: response.data.coverPhoto } : null
         );
         toast({
-          title: "Success",
-          description: "Cover photo updated successfully",
+          title: translateUI("Success"),
+          description: translateUI("Cover photo updated successfully"),
         });
       }
     } catch (error: any) {
       console.error("Error uploading cover photo:", error);
       toast({
-        title: "Error",
-        description: "Failed to upload cover photo",
+        title: translateUI("Error"),
+        description: translateUI("Failed to upload cover photo"),
         variant: "destructive",
       });
     } finally {
@@ -385,15 +388,15 @@ export default function CreatorProfilePage() {
           prev ? { ...prev, userdp: response.data.userdp } : null
         );
         toast({
-          title: "Success",
-          description: "Profile picture updated successfully",
+          title: translateUI("Success"),
+          description: translateUI("Profile picture updated successfully"),
         });
       }
     } catch (error: any) {
       console.error("Error uploading profile picture:", error);
       toast({
-        title: "Error",
-        description: "Failed to upload profile picture",
+        title: translateUI("Error"),
+        description: translateUI("Failed to upload profile picture"),
         variant: "destructive",
       });
     } finally {
@@ -448,15 +451,15 @@ export default function CreatorProfilePage() {
         setIsSettingsDrawerOpen(false);
         setIsSettingsDialogOpen(false);
         toast({
-          title: "Success",
-          description: "Profile updated successfully",
+          title: translateUI("Success"),
+          description: translateUI("Profile updated successfully"),
         });
       }
     } catch (error: any) {
       console.error("Error updating profile:", error);
       toast({
-        title: "Error",
-        description: "Failed to update profile",
+        title: translateUI("Error"),
+        description: translateUI("Failed to update profile"),
         variant: "destructive",
       });
     } finally {
@@ -510,14 +513,14 @@ export default function CreatorProfilePage() {
       await navigator.clipboard.writeText(profileUrl);
       setCopiedLink(true);
       toast({
-        title: "Link copied!",
-        description: "Profile link has been copied to clipboard.",
+        title: translateUI("Link copied!"),
+        description: translateUI("Profile link has been copied to clipboard."),
       });
       setTimeout(() => setCopiedLink(false), 2000);
     } catch (error) {
       toast({
-        title: "Failed to copy",
-        description: "Could not copy link to clipboard.",
+        title: translateUI("Failed to copy"),
+        description: translateUI("Could not copy link to clipboard."),
         variant: "destructive",
       });
     }
@@ -563,7 +566,7 @@ export default function CreatorProfilePage() {
           <div className='relative h-40 w-full border-t border-neutral-200 md:h-40 dark:border-neutral-800'>
             <img
               src={profile.coverPhoto || fallbackCoverPhoto}
-              alt='Cover'
+              alt={tUI("Cover")}
               className='h-full w-full object-cover'
               loading='eager'
               fetchPriority='high'
@@ -579,7 +582,7 @@ export default function CreatorProfilePage() {
                 <button
                   onClick={() => router.back()}
                   className='absolute top-4 left-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white shadow-md transition-colors hover:bg-neutral-50 dark:bg-neutral-900 dark:hover:bg-neutral-800'
-                  aria-label='Previous page'
+                  aria-label={tUI("Previous page")}
                 >
                   <svg
                     fill='currentColor'
@@ -766,7 +769,7 @@ export default function CreatorProfilePage() {
                               <textarea
                                 value={settingsBio}
                                 onChange={(e) => setSettingsBio(e.target.value)}
-                                placeholder='Tell us about yourself...'
+                                placeholder={tUI("Tell us about yourself...")}
                                 className='min-h-[100px] w-full resize-none rounded-md border px-3 py-2'
                                 maxLength={115}
                               />
@@ -791,7 +794,7 @@ export default function CreatorProfilePage() {
                                     <div key={socialKey} className='flex gap-2'>
                                       <div className='flex-1'>
                                         <label className='mb-1 block text-xs text-neutral-500'>
-                                          {social.label}
+                                          <LocalizedText text={social.label} />
                                         </label>
                                         <Input
                                           type='url'
@@ -831,7 +834,7 @@ export default function CreatorProfilePage() {
                                       <Select onValueChange={handleAddSocial}>
                                         <SelectTrigger className='w-full'>
                                           <HugeiconsIcon icon={PlusSignIcon} className='mr-2 h-4 w-4' />
-                                          <SelectValue placeholder='Add social media' />
+                                          <SelectValue placeholder={tUI("Add social media")} />
                                         </SelectTrigger>
                                         <SelectContent>
                                           {availableSocials.map((option) => (
@@ -839,7 +842,7 @@ export default function CreatorProfilePage() {
                                               key={option.key}
                                               value={option.key}
                                             >
-                                              {option.label}
+                                              <LocalizedText text={option.label} />
                                             </SelectItem>
                                           ))}
                                         </SelectContent>
@@ -939,7 +942,7 @@ export default function CreatorProfilePage() {
                     {profile.isVerified && (
                       <svg
                         viewBox='0 0 22 22'
-                        aria-label='Verified account'
+                        aria-label={tUI("Verified account")}
                         role='img'
                         className='h-6 w-6 flex-shrink-0'
                         data-testid='icon-verified'
@@ -1009,7 +1012,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='Instagram'
+                              title={tUI("Instagram")}
                             >
                               <HugeiconsIcon icon={InstagramIcon} className='h-4 w-4 text-neutral-700 dark:text-neutral-300' />
                             </a>
@@ -1020,7 +1023,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='Twitter/X'
+                              title={tUI("Twitter/X")}
                             >
                               <HugeiconsIcon icon={TwitterIcon} className='h-4 w-4 text-neutral-700 dark:text-neutral-300' />
                             </a>
@@ -1031,7 +1034,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='GitHub'
+                              title={tUI("GitHub")}
                             >
                               <HugeiconsIcon icon={GithubIcon} className='h-4 w-4 text-neutral-700 dark:text-neutral-300' />
                             </a>
@@ -1042,7 +1045,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='LinkedIn'
+                              title={tUI("LinkedIn")}
                             >
                               <HugeiconsIcon icon={Linkedin01Icon} className='h-4 w-4 text-neutral-700 dark:text-neutral-300' />
                             </a>
@@ -1053,7 +1056,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='Facebook'
+                              title={tUI("Facebook")}
                             >
                               <svg
                                 className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1070,7 +1073,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='YouTube'
+                              title={tUI("YouTube")}
                             >
                               <svg
                                 className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1087,7 +1090,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='Dribbble'
+                              title={tUI("Dribbble")}
                             >
                               <svg
                                 className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1104,7 +1107,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='Behance'
+                              title={tUI("Behance")}
                             >
                               <svg
                                 className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1121,7 +1124,7 @@ export default function CreatorProfilePage() {
                               target='_blank'
                               rel='noopener noreferrer'
                               className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                              title='TikTok'
+                              title={tUI("TikTok")}
                             >
                               <svg
                                 className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1207,7 +1210,7 @@ export default function CreatorProfilePage() {
                           <textarea
                             value={settingsBio}
                             onChange={(e) => setSettingsBio(e.target.value)}
-                            placeholder='Tell us about yourself...'
+                            placeholder={tUI("Tell us about yourself...")}
                             className='min-h-[100px] w-full resize-none rounded-md border px-3 py-2'
                             maxLength={115}
                           />
@@ -1232,7 +1235,7 @@ export default function CreatorProfilePage() {
                                 <div key={socialKey} className='flex gap-2'>
                                   <div className='flex-1'>
                                     <label className='mb-1 block text-xs text-neutral-500'>
-                                      {social.label}
+                                      <LocalizedText text={social.label} />
                                     </label>
                                     <Input
                                       type='url'
@@ -1272,7 +1275,7 @@ export default function CreatorProfilePage() {
                                   <Select onValueChange={handleAddSocial}>
                                     <SelectTrigger className='w-full'>
                                       <HugeiconsIcon icon={PlusSignIcon} className='mr-2 h-4 w-4' />
-                                      <SelectValue placeholder='Add social media' />
+                                      <SelectValue placeholder={tUI("Add social media")} />
                                     </SelectTrigger>
                                     <SelectContent>
                                       {availableSocials.map((option) => (
@@ -1280,7 +1283,7 @@ export default function CreatorProfilePage() {
                                           key={option.key}
                                           value={option.key}
                                         >
-                                          {option.label}
+                                          <LocalizedText text={option.label} />
                                         </SelectItem>
                                       ))}
                                     </SelectContent>
@@ -1352,7 +1355,7 @@ export default function CreatorProfilePage() {
                 {profile.isVerified && (
                   <svg
                     viewBox='0 0 22 22'
-                    aria-label='Verified account'
+                    aria-label={tUI("Verified account")}
                     role='img'
                     className='h-5 w-5 flex-shrink-0'
                     data-testid='icon-verified'
@@ -1430,7 +1433,7 @@ export default function CreatorProfilePage() {
                           <textarea
                             value={settingsBio}
                             onChange={(e) => setSettingsBio(e.target.value)}
-                            placeholder='Tell us about yourself...'
+                            placeholder={tUI("Tell us about yourself...")}
                             className='min-h-[100px] w-full resize-none rounded-md border px-3 py-2'
                             maxLength={115}
                           />
@@ -1455,7 +1458,7 @@ export default function CreatorProfilePage() {
                                 <div key={socialKey} className='flex gap-2'>
                                   <div className='flex-1'>
                                     <label className='mb-1 block text-xs text-neutral-500'>
-                                      {social.label}
+                                      <LocalizedText text={social.label} />
                                     </label>
                                     <Input
                                       type='url'
@@ -1495,7 +1498,7 @@ export default function CreatorProfilePage() {
                                   <Select onValueChange={handleAddSocial}>
                                     <SelectTrigger className='w-full'>
                                       <HugeiconsIcon icon={PlusSignIcon} className='mr-2 h-4 w-4' />
-                                      <SelectValue placeholder='Add social media' />
+                                      <SelectValue placeholder={tUI("Add social media")} />
                                     </SelectTrigger>
                                     <SelectContent>
                                       {availableSocials.map((option) => (
@@ -1503,7 +1506,7 @@ export default function CreatorProfilePage() {
                                           key={option.key}
                                           value={option.key}
                                         >
-                                          {option.label}
+                                          <LocalizedText text={option.label} />
                                         </SelectItem>
                                       ))}
                                     </SelectContent>
@@ -1583,7 +1586,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='Instagram'
+                          title={tUI("Instagram")}
                         >
                           <HugeiconsIcon icon={InstagramIcon} className='h-4 w-4 text-neutral-700 dark:text-neutral-300' />
                         </a>
@@ -1594,7 +1597,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='Twitter/X'
+                          title={tUI("Twitter/X")}
                         >
                           <HugeiconsIcon icon={TwitterIcon} className='h-4 w-4 text-neutral-700 dark:text-neutral-300' />
                         </a>
@@ -1605,7 +1608,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='GitHub'
+                          title={tUI("GitHub")}
                         >
                           <HugeiconsIcon icon={GithubIcon} className='h-4 w-4 text-neutral-700 dark:text-neutral-300' />
                         </a>
@@ -1616,7 +1619,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='LinkedIn'
+                          title={tUI("LinkedIn")}
                         >
                           <HugeiconsIcon icon={Linkedin01Icon} className='h-4 w-4 text-neutral-700 dark:text-neutral-300' />
                         </a>
@@ -1627,7 +1630,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='Facebook'
+                          title={tUI("Facebook")}
                         >
                           <svg
                             className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1644,7 +1647,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='YouTube'
+                          title={tUI("YouTube")}
                         >
                           <svg
                             className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1661,7 +1664,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='Dribbble'
+                          title={tUI("Dribbble")}
                         >
                           <svg
                             className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1678,7 +1681,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='Behance'
+                          title={tUI("Behance")}
                         >
                           <svg
                             className='h-4 w-4 text-neutral-700 dark:text-neutral-300'
@@ -1695,7 +1698,7 @@ export default function CreatorProfilePage() {
                           target='_blank'
                           rel='noopener noreferrer'
                           className='flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700'
-                          title='TikTok'
+                          title={tUI("TikTok")}
                         >
                           <svg
                             className='h-4 w-4 text-neutral-700 dark:text-neutral-300'

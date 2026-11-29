@@ -16,7 +16,10 @@ import { RefreshIcon, CrownIcon, Medal01Icon, Download01Icon, CodeIcon, Link01Ic
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
+import { uiLocale } from "@/lib/i18n";
 interface ReferredUser {
   _id: string;
   username: string;
@@ -39,6 +42,7 @@ interface ReferralStats {
 }
 
 export default function ReferralDashboard() {
+  const { t: tUI } = useLanguage();
   const { user } = useUserContext();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -179,16 +183,16 @@ export default function ReferralDashboard() {
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(stats.referralLink);
-    toast.success("Link copied!", {
-      description: "Referral link has been copied to clipboard.",
+    toast.success(translateUI("Link copied!"), {
+      description: translateUI("Referral link has been copied to clipboard."),
     });
   };
 
   const handleCopyCode = () => {
     const code = `<a href="${stats.referralLink}" target="_blank" rel="noopener noreferrer">Join me on genit</a>`;
     navigator.clipboard.writeText(code);
-    toast.success("Code copied!", {
-      description: "Referral code has been copied to clipboard.",
+    toast.success(translateUI("Code copied!"), {
+      description: translateUI("Referral code has been copied to clipboard."),
     });
   };
 
@@ -283,7 +287,7 @@ export default function ReferralDashboard() {
           <CardContent>
             <div className='text-foreground text-3xl font-semibold'>
               $
-              {stats.totalRevenue.toLocaleString("en-US", {
+              {stats.totalRevenue.toLocaleString(uiLocale(), {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
               })}
@@ -460,7 +464,7 @@ export default function ReferralDashboard() {
                 <LocalizedText text={"QR Code"} />
               </div>
               <div className='flex items-center justify-center rounded-lg border bg-white p-4'>
-                <img src={qrCodeUrl} alt='QR Code' className='h-48 w-48' />
+                <img src={qrCodeUrl} alt={tUI("QR Code")} className='h-48 w-48' />
               </div>
               <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
                 <Button

@@ -17,6 +17,8 @@ import { motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Globe02Icon, PlayIcon, PauseIcon, ZoomInAreaIcon, CheckmarkSquare02Icon, SquareIcon } from "@hugeicons/core-free-icons";
 import React, { useEffect, useRef, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 // import { ColorManagement } from "./color-management";
 
@@ -47,6 +49,7 @@ export function DesignInspirationResults({
   message,
   onSelect,
 }: DesignInspirationResultsProps) {
+  const { t } = useLanguage();
   const safeResults = results || [];
   const { selectedFiles, setSelectedFiles, project, setProject } =
     useProjectDesign();
@@ -207,7 +210,7 @@ export function DesignInspirationResults({
       <div className='flex items-center gap-2'>
         <HugeiconsIcon icon={Globe02Icon} className='text-primary h-3 w-3 shrink-0' />
         <p className='line-clamp-1 truncate text-[11px] text-blue-500'>
-          Internet search results ({safeResults.length}) —{" "}
+          <LocalizedText text={"Internet search results ("} />{safeResults.length}) —{" "}
           <span className='text-foreground/70 font-mono normal-case italic'>
             "{query}"
           </span>
@@ -322,7 +325,7 @@ export function DesignInspirationResults({
                           setPreviewIndex(i);
                           setIsPreviewOpen(true);
                         }}
-                        aria-label='Preview inspiration'
+                        aria-label={t("Preview inspiration")}
                       >
                         <HugeiconsIcon icon={ZoomInAreaIcon} className='h-3.5 w-3.5' />
                       </button>

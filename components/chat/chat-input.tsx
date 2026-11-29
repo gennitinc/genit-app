@@ -35,6 +35,8 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface ChatInputProps {
   children?: React.ReactNode;
@@ -51,6 +53,7 @@ export function ChatInput({
   onHeightChange,
   useDocumentScroll = false,
 }: ChatInputProps) {
+  const { t } = useLanguage();
   const {
     inputValue,
     attachedFiles,
@@ -190,7 +193,7 @@ export function ChatInput({
         credits_remaining: creditsRemaining,
         user_plan: user?.userPlan,
       });
-      toast.error(`Low Credits`, {
+      toast.error(translateUI("Low Credits"), {
         description: `You have ${creditsRemaining} credits remaining.`,
         action: {
           label: isBasic ? "Upgrade" : "Buy Credits",
@@ -258,7 +261,7 @@ export function ChatInput({
         }
 
         if (formData.has("files")) {
-          toast.loading("Uploading files...", { id: "agent-upload" });
+          toast.loading(translateUI("Uploading files..."), { id: "agent-upload" });
           try {
             const res = await apiResponseFileUpload.post(
               "/agents/upload",
@@ -269,7 +272,7 @@ export function ChatInput({
             toast.dismiss("agent-upload");
           } catch (err) {
             toast.dismiss("agent-upload");
-            toast.error("Failed to upload files");
+            toast.error(translateUI("Failed to upload files"));
             throw err;
           }
         }
@@ -351,7 +354,7 @@ export function ChatInput({
       await stopAgent(activeRun.runId);
     } catch (error) {
       console.error("Failed to stop agent:", error);
-      toast.error("Could not stop Genit");
+      toast.error(translateUI("Could not stop Genit"));
     } finally {
       setIsStopping(false);
     }
@@ -713,7 +716,7 @@ export function ChatInput({
                       type='button'
                       onClick={() => setIsBrandSettingsOpen(false)}
                       className='flex h-6 w-6 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:text-gray-500 dark:hover:bg-zinc-800 dark:hover:text-gray-300'
-                      aria-label='Close settings'
+                      aria-label={t("Close settings")}
                     >
                       <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />
                     </button>

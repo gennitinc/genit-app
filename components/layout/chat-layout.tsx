@@ -26,6 +26,7 @@ import { PanelRightCloseIcon, PanelRightOpenIcon, Cancel01Icon } from "@hugeicon
 import { useSearchParams } from "next/navigation";
 import React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function ChatLayout() {
   return (
@@ -60,6 +61,7 @@ export function PreviewResizeHandle({
   onResizingChange: (resizing: boolean) => void;
   containerRef: React.RefObject<HTMLDivElement | null>;
 }) {
+  const { t } = useLanguage();
   const [dragging, setDragging] = useState(false);
   const widthAt = (clientX: number) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -79,12 +81,12 @@ export function PreviewResizeHandle({
       <div
         role='separator'
         aria-orientation='vertical'
-        aria-label='Resize chat and preview'
+        aria-label={t("Resize chat and preview")}
         aria-valuenow={Math.round(100 - width)}
         aria-valuemin={0}
         aria-valuemax={100}
         tabIndex={0}
-        title='Drag to resize · double-click to reset'
+        title={t("Drag to resize · double-click to reset")}
         className='group absolute top-0 bottom-0 z-40 flex w-3 -translate-x-1/2 cursor-col-resize touch-none justify-center outline-none'
         style={{ left: `${100 - width}%` }}
         onPointerDown={(event) => {
@@ -165,6 +167,7 @@ function PreviewToggle({
 }
 
 function ChatLayoutInner() {
+  const { t } = useLanguage();
   const searchParams = useSearchParams();
   const isMobile = useMediaQuery("(max-width: 767px)");
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -460,7 +463,7 @@ function ChatLayoutInner() {
               <button
                 type='button'
                 onClick={() => setIsDrawerOpen(false)}
-                aria-label='Close preview'
+                aria-label={t("Close preview")}
                 className='hover:bg-accent absolute top-1.5 right-2 inline-flex h-8 w-8 items-center justify-center rounded-md'
               >
                 <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />

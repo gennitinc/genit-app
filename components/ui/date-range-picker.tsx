@@ -8,7 +8,9 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Calendar03Icon, ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
+import { uiLocale } from "@/lib/i18n";
 export const DAY_MS = 86_400_000;
 
 export function isoDate(date: Date) {
@@ -23,7 +25,7 @@ export function dateFromIso(value: string) {
 }
 
 function prettyDateRange(from: string, to: string) {
-  const format = new Intl.DateTimeFormat("en-US", {
+  const format = new Intl.DateTimeFormat(uiLocale(), {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -59,7 +61,7 @@ function DateRangeMonth({
   return (
     <div>
       <h3 className='mb-4 text-center text-sm font-semibold text-zinc-950 dark:text-white'>
-        {month.toLocaleDateString("en-US", {
+        {month.toLocaleDateString(uiLocale(), {
           month: "long",
           year: "numeric",
         })}
@@ -110,6 +112,7 @@ export function DateRangePicker({
   to: string;
   onChange: (from: string, to: string) => void;
 }) {
+  const { t } = useLanguage();
   const today = useMemo(() => new Date(), []);
   const [isPickingRangeEnd, setIsPickingRangeEnd] = useState(false);
   const [visibleMonth, setVisibleMonth] = useState(
@@ -154,7 +157,7 @@ export function DateRangePicker({
             type='button'
             onClick={() => setVisibleMonth((month) => addMonths(month, -1))}
             className='flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:bg-white/10'
-            aria-label='Previous month'
+            aria-label={t("Previous month")}
           >
             <HugeiconsIcon icon={ArrowLeft01Icon} className='h-4 w-4' />
           </button>
@@ -165,7 +168,7 @@ export function DateRangePicker({
             type='button'
             onClick={() => setVisibleMonth((month) => addMonths(month, 1))}
             className='flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:bg-white/10'
-            aria-label='Next month'
+            aria-label={t("Next month")}
           >
             <HugeiconsIcon icon={ArrowRight01Icon} className='h-4 w-4' />
           </button>

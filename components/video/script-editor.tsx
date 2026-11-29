@@ -8,6 +8,7 @@ import Loading from "@/utils/Loading";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { SparklesIcon, Mic01Icon, RefreshIcon, VolumeHighIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface ScriptEditorProps {
   script: string;
@@ -22,6 +23,7 @@ export function ScriptEditor({
   onScriptChange,
   onGenerateScript,
 }: ScriptEditorProps) {
+  const { t: tUI } = useLanguage();
   const [isGenerating, setIsGenerating] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [prompt, setPrompt] = useState("");
@@ -98,7 +100,7 @@ export function ScriptEditor({
               type='text'
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
-              placeholder='Write a script about Business promotion for product.'
+              placeholder={tUI("Write a script about Business promotion for product.")}
               className='placeholder:text-muted-foreground flex-1 border-none bg-transparent text-sm outline-none'
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey) {
@@ -142,7 +144,7 @@ export function ScriptEditor({
         <Textarea
           value={script}
           onChange={(e) => onScriptChange(e.target.value)}
-          placeholder='Enter your script here or use AI to generate one...'
+          placeholder={tUI("Enter your script here or use AI to generate one...")}
           className='min-h-[200px] resize-none'
           maxLength={MAX_CHARACTERS}
         />

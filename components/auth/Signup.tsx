@@ -26,8 +26,11 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import React, { useCallback, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 export const SignupComp = () => {
+  const { t: tUI } = useLanguage();
   const pathname = usePathname();
   const [profile, setProfile] = useState<string>("");
   const [provider, setProvider] = useState("");
@@ -156,7 +159,7 @@ export const SignupComp = () => {
       });
       if (response.status === 200) {
         toast.success(
-          "Account Created Successfully! Please check your email to verify your account."
+          translateUI("Account Created Successfully! Please check your email to verify your account.")
         );
 
         const longerEXP = 1000 * 60 * 60 * 24 * 30;
@@ -199,7 +202,7 @@ export const SignupComp = () => {
 
       toast.error(
         error?.response?.data?.message ||
-          "We couldn't create your account. Please try again."
+          translateUI("We couldn't create your account. Please try again.")
       );
     } finally {
       setLoading(false);
@@ -218,7 +221,7 @@ export const SignupComp = () => {
         withCredentials: true,
       });
       if (response.status === 200) {
-        toast.success("Account Created Successfully!");
+        toast.success(translateUI("Account Created Successfully!"));
 
         const longerEXP = 1000 * 60 * 60 * 24 * 30;
 
@@ -256,7 +259,7 @@ export const SignupComp = () => {
 
       toast.error(
         error?.response?.data?.message ||
-          "We couldn't complete Google sign up. Please try again."
+          translateUI("We couldn't complete Google sign up. Please try again.")
       );
     } finally {
       setLoading2(false);
@@ -1159,7 +1162,7 @@ export const SignupComp = () => {
                   </div>
                 }
                 onIdToken={handleGoogleSignUp}
-                onError={() => toast.error("Google sign up was cancelled or failed")}
+                onError={() => toast.error(translateUI("Google sign up was cancelled or failed"))}
               />
             </div>
 
@@ -1196,7 +1199,7 @@ export const SignupComp = () => {
                         SignupValidate(regexProps);
                       }}
                       className='w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 pl-11 text-sm text-gray-900 transition-colors focus:border-transparent focus:ring-2 focus:ring-cyan-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100'
-                      placeholder='Enter email'
+                      placeholder={tUI("Enter email")}
                     />
                     <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4'>
                       <svg
@@ -1243,7 +1246,7 @@ export const SignupComp = () => {
                         SignupValidate(regexProps);
                       }}
                       className='w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 pr-11 pl-11 text-sm text-gray-900 transition-colors focus:border-transparent focus:ring-2 focus:ring-cyan-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100'
-                      placeholder='Enter password'
+                      placeholder={tUI("Enter password")}
                     />
                     <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4'>
                       <svg

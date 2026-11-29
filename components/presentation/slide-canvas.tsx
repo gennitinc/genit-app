@@ -26,6 +26,7 @@ import { Icon } from "@iconify/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Settings01Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface SlideCanvasProps {
   slide: Slide;
@@ -48,6 +49,7 @@ export function SlideCanvas({
   selectedBlockId,
   theme = "onyx",
 }: SlideCanvasProps) {
+  const { t } = useLanguage();
   const canvasRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const dragOffsetRef = useRef<{ x: number; y: number } | null>(null);
@@ -210,7 +212,7 @@ export function SlideCanvas({
               size='sm'
               className='absolute top-2 right-2 z-50 h-7 w-7 p-0 opacity-0 transition-opacity group-hover:opacity-100'
               onClick={(e) => e.stopPropagation()}
-              title='Slide settings'
+              title={t("Slide settings")}
             >
               <HugeiconsIcon icon={Settings01Icon} className='h-4 w-4' />
             </Button>

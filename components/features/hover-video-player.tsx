@@ -39,6 +39,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 // Types
 interface VideoPlayerState {
@@ -622,6 +623,7 @@ const HoverVideoPlayerVideo: React.FC<{
   loop: boolean;
   preload: string;
 }> = ({ src, unloadVideoOnPaused, loop, preload }) => {
+  const { t } = useLanguage();
   const { videoRef, muted, cropTop, cropBottom, isHovering } =
     useHoverVideoPlayer();
   const isVimeoVideo = isVimeoUrl(src);
@@ -717,7 +719,7 @@ const HoverVideoPlayerVideo: React.FC<{
       preload={preload}
       playsInline
       crossOrigin='anonymous'
-      aria-label='Video player'
+      aria-label={t("Video player")}
       role='application'
     />
   );
@@ -727,6 +729,7 @@ const HoverVideoPlayerVideo: React.FC<{
  * Thumbnail component shown when video is not playing
  */
 const HoverVideoPlayerThumbnail: React.FC<{ src: string }> = ({ src }) => {
+  const { t } = useLanguage();
   const { cropTop, cropBottom, isHovering, isLoading, isPlaying } =
     useHoverVideoPlayer();
 
@@ -744,7 +747,7 @@ const HoverVideoPlayerThumbnail: React.FC<{ src: string }> = ({ src }) => {
     >
       <Image
         src={src}
-        alt='Video thumbnail'
+        alt={t("Video thumbnail")}
         fill
         sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
         className='object-cover'
@@ -877,6 +880,7 @@ const HoverVideoPlayerPlayPauseButton: React.FC = () => {
  * Volume control component with mute toggle and volume slider
  */
 const HoverVideoPlayerVolumeControl: React.FC = () => {
+  const { t } = useLanguage();
   const { muted, toggleMute, volume, setVolume } = useHoverVideoPlayer();
 
   return (
@@ -901,7 +905,7 @@ const HoverVideoPlayerVolumeControl: React.FC = () => {
         max={100}
         step={1}
         onValueChange={(value) => setVolume(value[0] / 100)}
-        aria-label='Volume'
+        aria-label={t("Volume")}
       />
     </div>
   );
@@ -911,6 +915,7 @@ const HoverVideoPlayerVolumeControl: React.FC = () => {
  * Progress bar component for video timeline
  */
 const HoverVideoPlayerProgressBar: React.FC = () => {
+  const { t } = useLanguage();
   const { progress, setProgress, videoRef } = useHoverVideoPlayer();
 
   return (
@@ -927,7 +932,7 @@ const HoverVideoPlayerProgressBar: React.FC = () => {
           setProgress(value[0]);
         }
       }}
-      aria-label='Video progress'
+      aria-label={t("Video progress")}
     />
   );
 };

@@ -12,6 +12,9 @@ import { ArrowLeft02Icon, YoutubeIcon, Image01Icon, Film01Icon, Delete02Icon, Pl
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 type Character = {
   id: string;
@@ -79,6 +82,7 @@ const fieldClass =
   "h-11 rounded-xl border-white/10 bg-white/[0.04] text-sm text-white outline-none transition-[border-color,background-color] duration-150 focus:border-red-500/60 focus:bg-white/[0.06]";
 
 export default function YouTubeWorkflow({ slug }: { slug?: string }) {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const isNew = !slug || slug === "create";
   const [projectName, setProjectName] = useState("YouTube Studio");
@@ -139,7 +143,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
         setStoryboard(saved.storyboard);
         setExportUrl(saved.exportUrl || null);
       })
-      .catch(() => toast.error("Could not load this YouTube project"))
+      .catch(() => toast.error(translateUI("Could not load this YouTube project")))
       .finally(() => setLoading(false));
   }, [isNew, slug]);
 
@@ -194,11 +198,11 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
       (file) => file.type.startsWith("image/") && file.size <= 10 * 1024 * 1024
     );
     if (valid.length !== selected.length) {
-      toast.error("Character references must be images smaller than 10 MB");
+      toast.error(translateUI("Character references must be images smaller than 10 MB"));
     }
     const accepted = valid.slice(0, Math.max(0, 20 - characters.length));
     if (accepted.length !== valid.length) {
-      toast.error("You can add up to 20 character references");
+      toast.error(translateUI("You can add up to 20 character references"));
     }
     const additions = accepted.map((file) => ({
       file,
@@ -217,7 +221,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
 
   const generateStoryboard = async () => {
     if (!brief.trim()) {
-      toast.error("Add a title, idea, storyline, or script first");
+      toast.error(translateUI("Add a title, idea, storyline, or script first"));
       return;
     }
 
@@ -261,14 +265,14 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
         { withCredentials: true }
       );
       setStoryboard(response.data.data.storyboard);
-      toast.success("Your storyboard is ready");
+      toast.success(translateUI("Your storyboard is ready"));
 
       if (isNew && projectSlug) {
         router.replace(`/apps/workflow/${projectSlug}`);
       }
     } catch (error: any) {
       toast.error(
-        error.response?.data?.message || "Storyboard generation failed"
+        error.response?.data?.message || translateUI("Storyboard generation failed")
       );
     } finally {
       setGenerating(false);
@@ -409,7 +413,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
       (scene) => scene.number === sceneNumber
     );
     if (index < 0) {
-      toast.error("Scene not found");
+      toast.error(translateUI("Scene not found"));
       return;
     }
     setGeneratingAssets(true);
@@ -434,7 +438,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
       };
       setStoryboard({ ...working, scenes: [...working.scenes] });
       await saveStoryboard(working).catch(() => {});
-      toast.error(error.response?.data?.message || "Scene generation failed");
+      toast.error(error.response?.data?.message || translateUI("Scene generation failed"));
     } finally {
       setGeneratingAssets(false);
     }
@@ -442,7 +446,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
 
   const generateProduction = async () => {
     if (!storyboard || !slug || slug === "create") {
-      toast.error("Save the storyboard before generating production assets");
+      toast.error(translateUI("Save the storyboard before generating production assets"));
       return;
     }
 
@@ -471,7 +475,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
       }
       setActiveTab("editor");
       setPlayhead(0);
-      toast.success("All scenes and voiceovers are placed on the timeline");
+      toast.success(translateUI("All scenes and voiceovers are placed on the timeline"));
     } catch (error: any) {
       const failedIndex = working.scenes.findIndex(
         (scene) => scene.generationStatus === "generating"
@@ -485,7 +489,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
         await saveStoryboard(working).catch(() => {});
       }
       toast.error(
-        error.response?.data?.message || "Production generation stopped"
+        error.response?.data?.message || translateUI("Production generation stopped")
       );
     } finally {
       setGeneratingAssets(false);
@@ -495,7 +499,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
   const exportVideo = async () => {
     if (!storyboard || !slug || slug === "create") return;
     if (storyboard.scenes.some((scene) => !scene.assetUrl)) {
-      toast.error("Generate every scene before exporting");
+      toast.error(translateUI("Generate every scene before exporting"));
       return;
     }
     setExporting(true);
@@ -519,13 +523,13 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
           throw new Error(job.error || "Export failed");
         if (job.status === "complete") {
           setExportUrl(job.url);
-          toast.success("MP4 export is ready");
+          toast.success(translateUI("MP4 export is ready"));
           break;
         }
       }
     } catch (error: any) {
       toast.error(
-        error.response?.data?.message || error.message || "Export failed"
+        error.response?.data?.message || error.message || translateUI("Export failed")
       );
     } finally {
       setExporting(false);
@@ -608,13 +612,13 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
   if (!storyboard) {
     return (
       <div className='min-h-screen bg-[#09090b] text-white'>
-        <Navbar title='YouTube Studio' />
+        <Navbar title={tUI("YouTube Studio")} />
         <main className='relative flex min-h-[calc(100vh-64px)] items-center justify-center overflow-hidden px-4 py-16'>
           <button
             onClick={() => router.push("/apps")}
             className='absolute top-6 left-6 flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors duration-150 hover:text-zinc-200'
           >
-            <HugeiconsIcon icon={ArrowLeft02Icon} className='h-3.5 w-3.5' /> Apps
+            <HugeiconsIcon icon={ArrowLeft02Icon} className='h-3.5 w-3.5' />{" "}<LocalizedText text={"Apps"} />
           </button>
 
           <div className='w-full max-w-3xl'>
@@ -623,10 +627,10 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                 <HugeiconsIcon icon={YoutubeIcon} className='h-6 w-6' />
               </span>
               <h1 className='text-3xl font-semibold tracking-tight sm:text-4xl'>
-                Create your next YouTube story
+                <LocalizedText text={"Create your next YouTube story"} />
               </h1>
               <p className='mt-3 text-sm text-zinc-500'>
-                Start with a title, an idea, or paste your complete story.
+                <LocalizedText text={"Start with a title, an idea, or paste your complete story."} />
               </p>
             </div>
 
@@ -677,7 +681,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   <div className='my-4 h-px bg-white/10' />
                   <div className='grid gap-2 sm:grid-cols-3'>
                     <select
-                      aria-label='Content type'
+                      aria-label={tUI("Content type")}
                       value={contentKind}
                       onChange={(event) => setContentKind(event.target.value)}
                       className={cn(fieldClass, "px-3")}
@@ -689,7 +693,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       ))}
                     </select>
                     <select
-                      aria-label='Target length'
+                      aria-label={tUI("Target length")}
                       value={targetLength}
                       onChange={(event) => setTargetLength(event.target.value)}
                       className={cn(fieldClass, "px-3")}
@@ -701,7 +705,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       <option>10-20 minutes</option>
                     </select>
                     <select
-                      aria-label='Visual style'
+                      aria-label={tUI("Visual style")}
                       value={visualStyle}
                       onChange={(event) => setVisualStyle(event.target.value)}
                       className={cn(fieldClass, "px-3")}
@@ -773,8 +777,8 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       event.currentTarget.form?.requestSubmit();
                     }
                   }}
-                  placeholder='What story do you want to create?'
-                  aria-label='YouTube story idea'
+                  placeholder={tUI("What story do you want to create?")}
+                  aria-label={tUI("YouTube story idea")}
                   className='min-h-28 w-full resize-none bg-transparent px-4 py-3 text-base leading-6 text-white outline-none placeholder:text-zinc-600'
                 />
 
@@ -782,7 +786,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   <div className='flex items-center gap-2'>
                     <label className='flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-300 transition-[background-color,transform] duration-150 hover:bg-white/[0.09] active:scale-[0.97]'>
                       <HugeiconsIcon icon={PlusSignIcon} className='h-5 w-5' />
-                      <span className='sr-only'>Upload character images</span>
+                      <span className='sr-only'><LocalizedText text={"Upload character images"} /></span>
                       <input
                         type='file'
                         accept='image/*'
@@ -792,7 +796,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       />
                     </label>
                     <span className='rounded-full bg-white/[0.05] px-4 py-2.5 text-xs font-medium text-zinc-300'>
-                      Story agent
+                      <LocalizedText text={"Story agent"} />
                     </span>
                   </div>
 
@@ -809,7 +813,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                     <button
                       type='submit'
                       disabled={generating || !brief.trim()}
-                      aria-label='Generate story'
+                      aria-label={tUI("Generate story")}
                       className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 transition-[background-color,transform,opacity] duration-150 hover:bg-white active:scale-[0.97] disabled:opacity-30'
                     >
                       {generating ? (
@@ -822,7 +826,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                 </div>
               </form>
               <p className='mt-3 text-center text-[11px] text-zinc-700'>
-                Send generates the story and turns it into editable scenes.
+                <LocalizedText text={"Send generates the story and turns it into editable scenes."} />
               </p>
             </div>
           </div>
@@ -842,7 +846,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
               onClick={() => router.push("/apps")}
               className='mb-3 flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors duration-150 hover:text-zinc-200'
             >
-              <HugeiconsIcon icon={ArrowLeft02Icon} className='h-3.5 w-3.5' /> Apps
+              <HugeiconsIcon icon={ArrowLeft02Icon} className='h-3.5 w-3.5' />{" "}<LocalizedText text={"Apps"} />
             </button>
             <div className='flex items-center gap-3'>
               <span className='flex h-10 w-10 items-center justify-center rounded-xl bg-red-600 shadow-[0_0_28px_rgba(220,38,38,0.22)]'>
@@ -850,10 +854,10 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
               </span>
               <div>
                 <h1 className='text-xl font-semibold tracking-tight sm:text-2xl'>
-                  YouTube Studio AI
+                  <LocalizedText text={"YouTube Studio AI"} />
                 </h1>
                 <p className='mt-0.5 text-sm text-zinc-500'>
-                  Idea to production-ready storyboard, scene by scene.
+                  <LocalizedText text={"Idea to production-ready storyboard, scene by scene."} />
                 </p>
               </div>
             </div>
@@ -875,27 +879,27 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
             <aside className='rounded-2xl border border-white/10 bg-white/[0.025] p-4 shadow-2xl shadow-black/20 lg:sticky lg:top-4'>
               <div className='mb-4 flex items-center justify-between'>
                 <div>
-                  <h2 className='text-sm font-semibold'>Create your story</h2>
+                  <h2 className='text-sm font-semibold'><LocalizedText text={"Create your story"} /></h2>
                   <p className='mt-1 text-xs text-zinc-500'>
-                    A title is enough. A full script works too.
+                    <LocalizedText text={"A title is enough. A full script works too."} />
                   </p>
                 </div>
                 <HugeiconsIcon icon={SparklesIcon} className='h-4 w-4 text-red-400' />
               </div>
 
               <label className='mb-2 block text-xs font-medium text-zinc-400'>
-                Title, idea, storyline, or script
+                <LocalizedText text={"Title, idea, storyline, or script"} />
               </label>
               <textarea
                 value={brief}
                 onChange={(event) => setBrief(event.target.value)}
-                placeholder='A young Nigerian man discovers that his pastor has been secretly stealing people’s destinies...'
+                placeholder={tUI("A young Nigerian man discovers that his pastor has been secretly stealing people’s destinies...")}
                 className='min-h-40 w-full resize-y rounded-xl border border-white/10 bg-white/[0.04] p-3 text-sm leading-6 text-white transition-[border-color,background-color] duration-150 outline-none placeholder:text-zinc-600 focus:border-red-500/60 focus:bg-white/[0.06]'
               />
 
               <div className='mt-4 grid grid-cols-2 gap-3'>
                 <label className='space-y-2 text-xs font-medium text-zinc-400'>
-                  Content type
+                  <LocalizedText text={"Content type"} />
                   <span className='relative block'>
                     <select
                       value={contentKind}
@@ -915,7 +919,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   </span>
                 </label>
                 <label className='space-y-2 text-xs font-medium text-zinc-400'>
-                  Target length
+                  <LocalizedText text={"Target length"} />
                   <span className='relative block'>
                     <select
                       value={targetLength}
@@ -938,7 +942,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
 
               <div className='mt-4'>
                 <label className='mb-2 block text-xs font-medium text-zinc-400'>
-                  Production mode
+                  <LocalizedText text={"Production mode"} />
                 </label>
                 <div className='grid grid-cols-2 rounded-xl border border-white/10 bg-black/30 p-1'>
                   {(["image", "video"] as const).map((mode) => (
@@ -965,7 +969,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
 
               <div className='mt-4 grid grid-cols-2 gap-3'>
                 <label className='space-y-2 text-xs font-medium text-zinc-400'>
-                  Aspect ratio
+                  <LocalizedText text={"Aspect ratio"} />
                   <select
                     value={aspectRatio}
                     onChange={(event) => setAspectRatio(event.target.value)}
@@ -977,7 +981,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   </select>
                 </label>
                 <label className='space-y-2 text-xs font-medium text-zinc-400'>
-                  Visual style
+                  <LocalizedText text={"Visual style"} />
                   <select
                     value={visualStyle}
                     onChange={(event) => setVisualStyle(event.target.value)}
@@ -997,11 +1001,11 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                 <div className='mb-3 flex items-center justify-between'>
                   <div>
                     <p className='text-xs font-medium text-zinc-300'>
-                      Character references{" "}
-                      <span className='text-zinc-600'>(optional)</span>
+                      <LocalizedText text={"Character references"} />{" "}
+                      <span className='text-zinc-600'><LocalizedText text={"(optional)"} /></span>
                     </p>
                     <p className='mt-1 text-[11px] text-zinc-600'>
-                      Upload a clear image and name each person.
+                      <LocalizedText text={"Upload a clear image and name each person."} />
                     </p>
                   </div>
                   <span className='text-[10px] text-zinc-600'>
@@ -1010,7 +1014,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                 </div>
 
                 <label className='flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 bg-white/[0.025] px-3 py-4 text-xs font-medium text-zinc-400 transition-[border-color,background-color,color] duration-150 hover:border-red-500/40 hover:bg-red-500/[0.04] hover:text-zinc-200'>
-                  <HugeiconsIcon icon={Upload01Icon} className='h-4 w-4' /> Upload character images
+                  <HugeiconsIcon icon={Upload01Icon} className='h-4 w-4' />{" "}<LocalizedText text={"Upload character images"} />
                   <input
                     type='file'
                     accept='image/*'
@@ -1067,7 +1071,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
               >
                 {generating ? (
                   <>
-                    <LoadingFileLoader size={18} /> Directing your story...
+                    <LoadingFileLoader size={18} />{" "}<LocalizedText text={"Directing your story..."} />
                   </>
                 ) : (
                   <>
@@ -1091,11 +1095,10 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   </span>
                 </div>
                 <h2 className='text-lg font-semibold'>
-                  Your storyboard will appear here
+                  <LocalizedText text={"Your storyboard will appear here"} />
                 </h2>
                 <p className='mt-2 max-w-md text-sm leading-6 text-zinc-500'>
-                  Add your idea and optional character references. AI will write
-                  the story, map recurring characters, and direct every scene.
+                  <LocalizedText text={"Add your idea and optional character references. AI will write the story, map recurring characters, and direct every scene."} />
                 </p>
                 <div className='mt-8 grid w-full max-w-xl grid-cols-3 gap-3 text-left'>
                   {[
@@ -1125,7 +1128,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   <div className='mb-4 flex flex-wrap items-start justify-between gap-4'>
                     <div className='max-w-3xl'>
                       <div className='mb-2 flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-red-400 uppercase'>
-                        <HugeiconsIcon icon={Tick02Icon} className='h-3.5 w-3.5' /> Storyboard ready
+                        <HugeiconsIcon icon={Tick02Icon} className='h-3.5 w-3.5' />{" "}<LocalizedText text={"Storyboard ready"} />
                       </div>
                       <h2 className='text-xl font-semibold tracking-tight sm:text-2xl'>
                         {storyboard.title}
@@ -1147,13 +1150,13 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       >
                         {generatingAssets ? (
                           <>
-                            <LoadingFileLoader size={20} /> Generating{" "}
+                            <LoadingFileLoader size={20} />{" "}<LocalizedText text={"Generating"} />{" "}
                             {generationProgress}%
                           </>
                         ) : (
                           <>
                             <HugeiconsIcon icon={MagicWand02Icon} className='mr-1.5 h-3.5 w-3.5' />
-                            Generate production
+                            <LocalizedText text={"Generate production"} />
                           </>
                         )}
                       </Button>
@@ -1165,7 +1168,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       >
                         {exporting ? (
                           <>
-                            <LoadingFileLoader size={20} /> Exporting{" "}
+                            <LoadingFileLoader size={20} />{" "}<LocalizedText text={"Exporting"} />{" "}
                             {exportProgress}%
                           </>
                         ) : (
@@ -1241,7 +1244,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                           <div className='mt-3 flex items-center justify-between text-[10px] text-zinc-600'>
                             <span>{character.voice}</span>
                             <span>
-                              Scenes {character.scenes?.join(", ") || "—"}
+                              <LocalizedText text={"Scenes"} />{" "}{character.scenes?.join(", ") || "—"}
                             </span>
                           </div>
                         </div>
@@ -1278,8 +1281,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                                 {activeScene?.scene.title || "Timeline preview"}
                               </p>
                               <p className='mt-2 text-xs leading-5 text-zinc-600'>
-                                Generate production assets to replace scene
-                                placeholders.
+                                <LocalizedText text={"Generate production assets to replace scene placeholders."} />
                               </p>
                             </div>
                           )}
@@ -1298,7 +1300,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       </div>
                       <aside className='border-t border-white/10 p-4 lg:border-t-0 lg:border-l'>
                         <p className='text-[10px] font-semibold tracking-wider text-zinc-600 uppercase'>
-                          Current scene
+                          <LocalizedText text={"Current scene"} />
                         </p>
                         <h3 className='mt-2 text-sm font-semibold'>
                           {activeScene?.scene.title || "No scene selected"}
@@ -1324,7 +1326,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                         </div>
                         <div className='mt-5 rounded-xl border border-white/10 bg-white/[0.025] p-3'>
                           <p className='text-[10px] font-semibold text-zinc-600 uppercase'>
-                            Voiceover
+                            <LocalizedText text={"Voiceover"} />
                           </p>
                           <p className='mt-2 text-xs leading-5 text-zinc-400'>
                             {activeScene?.scene.narration ||
@@ -1342,7 +1344,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                             setPlaying(false);
                             setPlayhead(0);
                           }}
-                          aria-label='Go to beginning'
+                          aria-label={tUI("Go to beginning")}
                           className='rounded-lg p-2 text-zinc-500 transition-colors duration-150 hover:bg-white/5 hover:text-white'
                         >
                           <HugeiconsIcon icon={PreviousIcon} className='h-4 w-4' />
@@ -1368,7 +1370,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                             setPlaying(false);
                             setPlayhead(Number(event.target.value));
                           }}
-                          aria-label='Timeline playhead'
+                          aria-label={tUI("Timeline playhead")}
                           className='h-1 flex-1 accent-red-600'
                         />
                         <HugeiconsIcon icon={VolumeHighIcon} className='h-4 w-4 text-zinc-600' />
@@ -1508,7 +1510,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                             <div className='mt-4 grid gap-3 md:grid-cols-2'>
                               <div className='rounded-xl border border-white/[0.07] bg-black/20 p-3'>
                                 <p className='mb-1.5 text-[10px] font-semibold tracking-wide text-zinc-600 uppercase'>
-                                  Action & emotion
+                                  <LocalizedText text={"Action & emotion"} />
                                 </p>
                                 <p className='text-xs leading-5 text-zinc-400'>
                                   {scene.action}{" "}
@@ -1519,7 +1521,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                               </div>
                               <div className='rounded-xl border border-white/[0.07] bg-black/20 p-3'>
                                 <p className='mb-1.5 text-[10px] font-semibold tracking-wide text-zinc-600 uppercase'>
-                                  Audio
+                                  <LocalizedText text={"Audio"} />
                                 </p>
                                 <p className='text-xs leading-5 text-zinc-400'>
                                   {scene.dialogue ||
@@ -1530,8 +1532,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                             </div>
                             <div className='mt-3 rounded-xl border border-red-500/10 bg-red-500/[0.035] p-3'>
                               <p className='mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-red-400 uppercase'>
-                                <HugeiconsIcon icon={MagicWand02Icon} className='h-3 w-3' /> Generation
-                                prompt
+                                <HugeiconsIcon icon={MagicWand02Icon} className='h-3 w-3' />{" "}<LocalizedText text={"Generation prompt"} />
                               </p>
                               <p className='text-xs leading-5 text-zinc-400'>
                                 {scene.visualPrompt}
@@ -1605,7 +1606,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       disabled={generatingAssets || !activeScene}
                       className='flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-xs font-medium text-zinc-300 transition-[background-color,transform] duration-150 hover:bg-white/[0.08] active:scale-[0.97] disabled:opacity-40'
                     >
-                      <HugeiconsIcon icon={RefreshIcon} className='h-3.5 w-3.5' /> Scene{" "}
+                      <HugeiconsIcon icon={RefreshIcon} className='h-3.5 w-3.5' />{" "}<LocalizedText text={"Scene"} />{" "}
                       {activeScene?.scene.number}
                     </button>
                     <button
@@ -1613,7 +1614,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       disabled={generatingAssets}
                       className='flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-xs font-medium text-zinc-300 transition-[background-color,transform] duration-150 hover:bg-white/[0.08] active:scale-[0.97] disabled:opacity-40'
                     >
-                      <HugeiconsIcon icon={MagicWand02Icon} className='h-3.5 w-3.5' /> All scenes
+                      <HugeiconsIcon icon={MagicWand02Icon} className='h-3.5 w-3.5' />{" "}<LocalizedText text={"All scenes"} />
                     </button>
                     <button
                       onClick={exportUrl ? downloadExport : exportVideo}
@@ -1656,7 +1657,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   ))}
                   {chatBusy && (
                     <div className='flex items-center gap-2 text-xs text-zinc-500'>
-                      <LoadingFileLoader size={20} /> Agent is working…
+                      <LoadingFileLoader size={20} />{" "}<LocalizedText text={"Agent is working…"} />
                     </div>
                   )}
                 </div>
@@ -1675,7 +1676,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   void sendChatMessage();
                 }
               }}
-              placeholder='Ask the agent to edit, generate, reorder, or export…'
+              placeholder={tUI("Ask the agent to edit, generate, reorder, or export…")}
               rows={2}
               className='w-full resize-none bg-transparent px-3 pt-2 text-sm leading-5 text-white outline-none placeholder:text-zinc-600'
             />
@@ -1683,7 +1684,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
               <div className='flex min-w-0 items-center gap-2'>
                 <button
                   onClick={() => setChatSettingsOpen((current) => !current)}
-                  aria-label='Generation settings'
+                  aria-label={tUI("Generation settings")}
                   className={cn(
                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-150 active:scale-[0.94]",
                     chatSettingsOpen
@@ -1700,7 +1701,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                 <span className='flex h-9 min-w-0 items-center gap-1.5 rounded-full bg-white/[0.055] px-3 text-[11px] text-zinc-400'>
                   <HugeiconsIcon icon={BotIcon} className='h-3.5 w-3.5 shrink-0' />
                   <span className='truncate'>
-                    Scene {activeScene?.scene.number || 1} · {productionMode} ·{" "}
+                    <LocalizedText text={"Scene"} />{" "}{activeScene?.scene.number || 1} · {productionMode} ·{" "}
                     {aspectRatio}
                   </span>
                 </span>
@@ -1708,7 +1709,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
               <button
                 onClick={() => void sendChatMessage()}
                 disabled={!chatInput.trim() || chatBusy}
-                aria-label='Send command'
+                aria-label={tUI("Send command")}
                 className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.94] disabled:bg-white/5 disabled:text-zinc-700'
               >
                 <HugeiconsIcon icon={ArrowUp02Icon} className='h-4 w-4' />

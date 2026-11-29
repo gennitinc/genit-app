@@ -2,8 +2,10 @@
 
 import { LoadingFileLoader } from "@/utils/Loading";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function MarketingRobot3D() {
+  const { t } = useLanguage();
   const [isLoaded, setIsLoaded] = useState(false);
   const fallbackTimer = useRef<number | null>(null);
 
@@ -32,7 +34,7 @@ export function MarketingRobot3D() {
         <LoadingFileLoader size={20} />
       </div>
       <iframe
-        title='Interactive 3D robot'
+        title={t("Interactive 3D robot")}
         src='/api/spline-robot'
         loading='eager'
         allow='fullscreen'

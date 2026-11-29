@@ -14,6 +14,8 @@ import { communityApi } from "@/utils/inspire-api";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowExpand01Icon, Video01Icon, PlayIcon, RefreshIcon, Copy01Icon, Download01Icon, Share08Icon, Upload01Icon, ComputerIcon, Clock01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface GeneratedVideo {
   id: string;
@@ -54,6 +56,7 @@ export function VideoPreviewTab({
   onTabChange,
   onDrawerClose,
 }: VideoPreviewTabProps) {
+  const { t: tUI } = useLanguage();
   const [publishing, setPublishing] = useState(false);
   const [publishedVideoIds, setPublishedVideoIds] = useState<Set<string>>(
     new Set()
@@ -120,14 +123,14 @@ export function VideoPreviewTab({
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
       toast({
-        title: "Download started",
-        description: "Your video is being downloaded",
+        title: translateUI("Download started"),
+        description: translateUI("Your video is being downloaded"),
       });
     } catch (error) {
       console.error("Error downloading video:", error);
       toast({
-        title: "Download failed",
-        description: "Failed to download video. Please try again.",
+        title: translateUI("Download failed"),
+        description: translateUI("Failed to download video. Please try again."),
         variant: "destructive",
       });
     }
@@ -144,15 +147,15 @@ export function VideoPreviewTab({
           url: currentVideo.url,
         });
         toast({
-          title: "Shared",
-          description: "Video shared successfully",
+          title: translateUI("Shared"),
+          description: translateUI("Video shared successfully"),
         });
       } else {
         // Fallback: Copy URL to clipboard
         await navigator.clipboard.writeText(currentVideo.url);
         toast({
-          title: "Link copied",
-          description: "Video URL copied to clipboard",
+          title: translateUI("Link copied"),
+          description: translateUI("Video URL copied to clipboard"),
         });
       }
     } catch (error: any) {
@@ -160,8 +163,8 @@ export function VideoPreviewTab({
         // Fallback: Copy URL to clipboard
         await navigator.clipboard.writeText(currentVideo.url);
         toast({
-          title: "Link copied",
-          description: "Video URL copied to clipboard",
+          title: translateUI("Link copied"),
+          description: translateUI("Video URL copied to clipboard"),
         });
       }
     }
@@ -193,13 +196,13 @@ export function VideoPreviewTab({
             return newMap;
           });
           toast({
-            title: "Unpublished",
-            description: "Video has been removed from the community",
+            title: translateUI("Unpublished"),
+            description: translateUI("Video has been removed from the community"),
           });
         } catch (error: any) {
           console.error("Error unpublishing video:", error);
           toast({
-            title: "Unpublish failed",
+            title: translateUI("Unpublish failed"),
             description:
               error?.response?.data?.message ||
               error?.message ||
@@ -245,13 +248,13 @@ export function VideoPreviewTab({
       }
 
       toast({
-        title: "Post published",
-        description: "Your video has been published to the community",
+        title: translateUI("Post published"),
+        description: translateUI("Your video has been published to the community"),
       });
     } catch (error: any) {
       console.error("Error publishing video:", error);
       toast({
-        title: "Publish failed",
+        title: translateUI("Publish failed"),
         description:
           error?.response?.data?.message ||
           error?.message ||
@@ -321,8 +324,8 @@ export function VideoPreviewTab({
                 onError={(e) => {
                   console.error("Video playback error:", e);
                   toast({
-                    title: "Video playback error",
-                    description: "The video URL may be invalid or inaccessible",
+                    title: translateUI("Video playback error"),
+                    description: translateUI("The video URL may be invalid or inaccessible"),
                     variant: "destructive",
                   });
                 }}
@@ -332,7 +335,7 @@ export function VideoPreviewTab({
                   type='button'
                   onClick={handleFullscreen}
                   className='flex h-8 w-8 items-center justify-center rounded-lg bg-black/50 text-white transition-colors hover:bg-black/70'
-                  title='Fullscreen'
+                  title={tUI("Fullscreen")}
                 >
                   <HugeiconsIcon icon={ArrowExpand01Icon} className='h-4 w-4' />
                 </button>
@@ -430,8 +433,8 @@ export function VideoPreviewTab({
                       onPromptRestore(currentVideo.prompt);
                       onDrawerClose?.(); // Close drawer on mobile
                       toast({
-                        title: "Prompt restored",
-                        description: "Click Generate to recreate",
+                        title: translateUI("Prompt restored"),
+                        description: translateUI("Click Generate to recreate"),
                       });
                     }
                   }}
@@ -454,8 +457,8 @@ export function VideoPreviewTab({
                     if (currentVideo) {
                       navigator.clipboard.writeText(currentVideo.prompt);
                       toast({
-                        title: "Prompt copied",
-                        description: "Prompt copied to clipboard",
+                        title: translateUI("Prompt copied"),
+                        description: translateUI("Prompt copied to clipboard"),
                       });
                     }
                   }}

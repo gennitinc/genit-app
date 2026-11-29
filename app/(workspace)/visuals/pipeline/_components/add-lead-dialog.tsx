@@ -20,6 +20,8 @@ import { createPipelineLead } from "@/lib/pipeline-api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { type FormEvent, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { translateUI } from "@/lib/i18n";
 
 const EMPTY = { name: "", email: "", phone: "", dealValue: "", notes: "", startFollowUp: false };
 
@@ -47,7 +49,7 @@ export function AddLeadDialog({
       }),
     onSuccess: ({ lead, created }) => {
       void queryClient.invalidateQueries({ queryKey: pipelineKeys.all(orgId) });
-      toast.success(created ? "Lead added" : "This contact was already in your pipeline");
+      toast.success(created ? translateUI("Lead added") : translateUI("This contact was already in your pipeline"));
       setForm(EMPTY);
       onOpenChange(false);
       onCreated(lead._id);
@@ -58,7 +60,7 @@ export function AddLeadDialog({
   function submit(event: FormEvent) {
     event.preventDefault();
     if (!form.email.trim() && !form.phone.trim()) {
-      toast.error("Add an email address or phone number");
+      toast.error(translateUI("Add an email address or phone number"));
       return;
     }
     create.mutate();
@@ -74,29 +76,29 @@ export function AddLeadDialog({
       <DialogContent className='sm:max-w-md'>
         <form onSubmit={submit} className='space-y-4'>
           <DialogHeader>
-            <DialogTitle>Add lead</DialogTitle>
-            <DialogDescription>For enquiries that came in by phone, in person or anywhere Genit isn’t connected.</DialogDescription>
+            <DialogTitle><LocalizedText text={"Add lead"} /></DialogTitle>
+            <DialogDescription><LocalizedText text={"For enquiries that came in by phone, in person or anywhere Genit isn’t connected."} /></DialogDescription>
           </DialogHeader>
           <div className='space-y-1'>
-            <Label htmlFor='lead-name'>Name</Label>
+            <Label htmlFor='lead-name'><LocalizedText text={"Name"} /></Label>
             <Input id='lead-name' required {...field("name")} />
           </div>
           <div className='grid grid-cols-2 gap-3'>
             <div className='space-y-1'>
-              <Label htmlFor='lead-email'>Email</Label>
+              <Label htmlFor='lead-email'><LocalizedText text={"Email"} /></Label>
               <Input id='lead-email' type='email' {...field("email")} />
             </div>
             <div className='space-y-1'>
-              <Label htmlFor='lead-phone'>Phone</Label>
+              <Label htmlFor='lead-phone'><LocalizedText text={"Phone"} /></Label>
               <Input id='lead-phone' type='tel' {...field("phone")} />
             </div>
           </div>
           <div className='space-y-1'>
-            <Label htmlFor='lead-value'>Deal value (optional)</Label>
+            <Label htmlFor='lead-value'><LocalizedText text={"Deal value (optional)"} /></Label>
             <Input id='lead-value' inputMode='decimal' {...field("dealValue")} />
           </div>
           <div className='space-y-1'>
-            <Label htmlFor='lead-notes-new'>What do they want?</Label>
+            <Label htmlFor='lead-notes-new'><LocalizedText text={"What do they want?"} /></Label>
             <Textarea id='lead-notes-new' rows={3} {...field("notes")} />
           </div>
           <label className='flex items-start gap-2 text-sm'>
@@ -106,13 +108,13 @@ export function AddLeadDialog({
               className='mt-0.5'
             />
             <span>
-              Email them now and follow up automatically
-              <span className='text-muted-foreground block text-xs'>Uses your connected Gmail or Brevo sender.</span>
+              <LocalizedText text={"Email them now and follow up automatically"} />
+              <span className='text-muted-foreground block text-xs'><LocalizedText text={"Uses your connected Gmail or Brevo sender."} /></span>
             </span>
           </label>
           <DialogFooter>
             <Button type='button' variant='ghost' onClick={() => onOpenChange(false)}>
-              Cancel
+              <LocalizedText text={"Cancel"} />
             </Button>
             <Button type='submit' disabled={create.isPending || !form.name.trim()}>
               {create.isPending ? "Adding…" : "Add lead"}

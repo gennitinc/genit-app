@@ -22,6 +22,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 const STEP_ORDER: OnboardingStep[] = ["import", "dna", "questions"];
 
@@ -154,7 +155,7 @@ export default function OnboardingPage() {
       setStep("questions");
     } catch (err) {
       console.error("persist DNA failed", err);
-      toast.error("Could not save brand DNA. Try again.");
+      toast.error(translateUI("Could not save brand DNA. Try again."));
     }
   }, [brand, persist]);
 
@@ -168,11 +169,11 @@ export default function OnboardingPage() {
         spread: 80,
         origin: { y: 0.6 },
       });
-      toast.success("You can complete this later from settings.");
+      toast.success(translateUI("You can complete this later from settings."));
       router.replace(hostHref(redirect));
     } catch (err) {
       console.error("skip onboarding failed", err);
-      toast.error("Could not skip onboarding. Try again.");
+      toast.error(translateUI("Could not skip onboarding. Try again."));
       setIsSubmitting(false);
     }
   }, [persist, fetchCurrentUser, router, redirect]);
@@ -194,11 +195,11 @@ export default function OnboardingPage() {
           spread: 80,
           origin: { y: 0.6 },
         });
-        toast.success("You're all set!");
+        toast.success(translateUI("You're all set!"));
         router.replace(hostHref(redirect));
       } catch (err) {
         console.error("finish failed", err);
-        toast.error("Could not finish onboarding. Try again.");
+        toast.error(translateUI("Could not finish onboarding. Try again."));
         setIsSubmitting(false);
       }
     },

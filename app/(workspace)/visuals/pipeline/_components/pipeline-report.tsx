@@ -9,10 +9,13 @@ import { SOURCE_LABEL, STAGE_LABEL, getPipelineReport } from "@/lib/pipeline-api
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 const RANGES = [7, 30, 90] as const;
 
 export function PipelineReportView({ onOpen }: { onOpen: (id: string) => void }) {
+  const { t } = useLanguage();
   const { orgId } = useIntegrations();
   const [days, setDays] = useState<number>(30);
   const report = useQuery({
@@ -45,12 +48,12 @@ export function PipelineReportView({ onOpen }: { onOpen: (id: string) => void })
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
-            Last {range} days
+            <LocalizedText text={"Last"} />{" "}{range} days
           </button>
         ))}
       </div>
 
-      <Section title='Funnel' meta={`Enquiries captured in the last ${days} days and how far they got`}>
+      <Section title={t("Funnel")} meta={`Enquiries captured in the last ${days} days and how far they got`}>
         <ol className='space-y-2'>
           {r.steps.map((step, index) => (
             <li key={step.stage} className='grid grid-cols-[9rem_1fr_7rem] items-center gap-3 text-sm'>
@@ -72,12 +75,12 @@ export function PipelineReportView({ onOpen }: { onOpen: (id: string) => void })
           ))}
         </ol>
         <p className='text-muted-foreground mt-3 text-xs'>
-          Percentages are the share that moved on from the step above. {r.totals.lost} lost in this period.
+          <LocalizedText text={"Percentages are the share that moved on from the step above."} />{" "}{r.totals.lost}{" "}<LocalizedText text={"lost in this period."} />
         </p>
       </Section>
 
-      <Section title='Daily enquiries' meta='Bars are enquiries; the highlighted part reached a booking'>
-        <div className='flex h-28 items-end gap-[2px]' role='img' aria-label='Enquiries per day'>
+      <Section title={t("Daily enquiries")} meta='Bars are enquiries; the highlighted part reached a booking'>
+        <div className='flex h-28 items-end gap-[2px]' role='img' aria-label={t("Enquiries per day")}>
           {r.daily.map((day) => (
             <div
               key={day.date}
@@ -97,41 +100,41 @@ export function PipelineReportView({ onOpen }: { onOpen: (id: string) => void })
       </Section>
 
       <Section
-        title='Speed to lead'
+        title={t("Speed to lead")}
         meta='How fast each enquiry got its first reply, from the AI or a teammate'
       >
         <dl className='grid grid-cols-2 gap-4 text-sm sm:grid-cols-4'>
           <div>
-            <dt className='text-muted-foreground text-xs'>Median first reply</dt>
+            <dt className='text-muted-foreground text-xs'><LocalizedText text={"Median first reply"} /></dt>
             <dd className='text-lg font-semibold tabular-nums'>{formatMinutes(r.speedToLead.medianMinutes)}</dd>
           </div>
           <div>
-            <dt className='text-muted-foreground text-xs'>Answered within 5 min</dt>
+            <dt className='text-muted-foreground text-xs'><LocalizedText text={"Answered within 5 min"} /></dt>
             <dd className='text-lg font-semibold tabular-nums'>{r.speedToLead.within5MinutesPct}%</dd>
           </div>
           <div>
-            <dt className='text-muted-foreground text-xs'>Answered</dt>
+            <dt className='text-muted-foreground text-xs'><LocalizedText text={"Answered"} /></dt>
             <dd className='text-lg font-semibold tabular-nums'>{r.speedToLead.responded}</dd>
           </div>
           <div>
-            <dt className='text-muted-foreground text-xs'>Never answered</dt>
+            <dt className='text-muted-foreground text-xs'><LocalizedText text={"Never answered"} /></dt>
             <dd className='text-lg font-semibold tabular-nums'>{r.speedToLead.unanswered}</dd>
           </div>
         </dl>
       </Section>
 
-      <Section title='By source'>
+      <Section title={t("By source")}>
         {r.bySource.length ? (
           <div className='overflow-x-auto'>
             <table className={cn(tableClass, "min-w-[560px]")}>
               <thead className={theadClass}>
                 <tr>
-                  <th>Source</th>
-                  <th className='w-24 text-right'>Enquiries</th>
-                  <th className='w-24 text-right'>Qualified</th>
-                  <th className='w-24 text-right'>Booked</th>
-                  <th className='w-24 text-right'>Won</th>
-                  <th className='w-28 text-right'>Revenue</th>
+                  <th><LocalizedText text={"Source"} /></th>
+                  <th className='w-24 text-right'><LocalizedText text={"Enquiries"} /></th>
+                  <th className='w-24 text-right'><LocalizedText text={"Qualified"} /></th>
+                  <th className='w-24 text-right'><LocalizedText text={"Booked"} /></th>
+                  <th className='w-24 text-right'><LocalizedText text={"Won"} /></th>
+                  <th className='w-28 text-right'><LocalizedText text={"Revenue"} /></th>
                 </tr>
               </thead>
               <tbody>
@@ -151,11 +154,11 @@ export function PipelineReportView({ onOpen }: { onOpen: (id: string) => void })
             </table>
           </div>
         ) : (
-          <p className='text-muted-foreground text-sm'>No enquiries in this period.</p>
+          <p className='text-muted-foreground text-sm'><LocalizedText text={"No enquiries in this period."} /></p>
         )}
       </Section>
 
-      <Section title='Open pipeline' meta='All leads, not only this period'>
+      <Section title={t("Open pipeline")} meta='All leads, not only this period'>
         <dl className='grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6'>
           {(["new", "engaged", "qualified", "booked", "won", "lost"] as const).map((stage) => (
             <div key={stage}>
@@ -172,7 +175,7 @@ export function PipelineReportView({ onOpen }: { onOpen: (id: string) => void })
         </dl>
       </Section>
 
-      <Section title='Upcoming bookings'>
+      <Section title={t("Upcoming bookings")}>
         {r.upcomingBookings.length ? (
           <ul className='divide-y border-y text-sm'>
             {r.upcomingBookings.map((lead) => (
@@ -191,7 +194,7 @@ export function PipelineReportView({ onOpen }: { onOpen: (id: string) => void })
             ))}
           </ul>
         ) : (
-          <p className='text-muted-foreground text-sm'>Nothing booked yet.</p>
+          <p className='text-muted-foreground text-sm'><LocalizedText text={"Nothing booked yet."} /></p>
         )}
       </Section>
     </div>

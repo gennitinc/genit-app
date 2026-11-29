@@ -18,6 +18,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 type MarkdownAnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   node?: unknown;
@@ -103,7 +104,7 @@ function PluginConnectionControl({
       return (
         <Button className='my-2 w-fit' size='sm' disabled>
           <Loading size={12} />
-          Checking connection…
+          <LocalizedText text={"Checking connection…"} />
         </Button>
       );
     }

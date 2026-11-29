@@ -25,8 +25,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 export const LoginComp = () => {
+  const { t: tUI } = useLanguage();
   const { fetchCurrentUser } = useUserContext();
   const [formData, setFormdata] = React.useState<AuthTypes>({
     email: "",
@@ -86,7 +89,7 @@ export const LoginComp = () => {
       });
 
       if (response.status === 200) {
-        toast.success("Logged in Successfully");
+        toast.success(translateUI("Logged in Successfully"));
 
         const longerEXP = 1000 * 60 * 60 * 24 * 30;
 
@@ -157,7 +160,7 @@ export const LoginComp = () => {
           response.data.message?.includes("Account created");
 
         toast.success(
-          isNewUser ? "Account Created Successfully!" : "Logged in Successfully"
+          isNewUser ? translateUI("Account Created Successfully!") : translateUI("Logged in Successfully")
         );
 
         const longerEXP = 1000 * 60 * 60 * 24 * 30;
@@ -1103,7 +1106,7 @@ export const LoginComp = () => {
                   </div>
                 }
                 onIdToken={handleGoogleSignIn}
-                onError={() => toast.error("Google sign in was cancelled or failed")}
+                onError={() => toast.error(translateUI("Google sign in was cancelled or failed"))}
               />
             </div>
 
@@ -1140,7 +1143,7 @@ export const LoginComp = () => {
                         SignupValidate(regexprops);
                       }}
                       className='w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 pl-11 text-sm text-gray-900 transition-colors focus:border-transparent focus:ring-2 focus:ring-cyan-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100'
-                      placeholder='Enter email'
+                      placeholder={tUI("Enter email")}
                     />
                     <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4'>
                       <svg
@@ -1187,7 +1190,7 @@ export const LoginComp = () => {
                         SignupValidate(regexProps);
                       }}
                       className='w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 pr-11 pl-11 text-sm text-gray-900 transition-colors focus:border-transparent focus:ring-2 focus:ring-cyan-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100'
-                      placeholder='Enter password'
+                      placeholder={tUI("Enter password")}
                     />
                     <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4'>
                       <svg

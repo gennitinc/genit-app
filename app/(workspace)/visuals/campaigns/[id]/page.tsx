@@ -34,6 +34,8 @@ import {
 } from "next/navigation";
 import { toast } from "sonner";
 import { useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 const TABS = ["overview", "content", "performance", "outreach"] as const;
 type Tab = (typeof TABS)[number];
@@ -99,7 +101,7 @@ export default function CampaignDetailPage() {
         <Empty
           action={
             <Button asChild variant='outline' size='sm'>
-              <Link href='/visuals/campaigns'>All campaigns</Link>
+              <Link href='/visuals/campaigns'><LocalizedText text={"All campaigns"} /></Link>
             </Button>
           }
         >
@@ -149,7 +151,7 @@ export default function CampaignDetailPage() {
               disabled={exporting}
             >
               {exporting ? <HugeiconsIcon icon={Loading03Icon} className='animate-spin' /> : <HugeiconsIcon icon={FileDownloadIcon} />}
-              Export PDF
+              <LocalizedText text={"Export PDF"} />
             </Button>
             <Button asChild variant='outline' size='sm'>
               <Link
@@ -172,10 +174,10 @@ export default function CampaignDetailPage() {
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className={tabListClass}>
           <TabsTrigger value='overview' className={tabTriggerClass}>
-            Overview
+            <LocalizedText text={"Overview"} />
           </TabsTrigger>
           <TabsTrigger value='content' className={tabTriggerClass}>
-            Content
+            <LocalizedText text={"Content"} />
             {linkedPosts > 0 && (
               <span className='ml-1.5 text-xs font-normal tabular-nums opacity-60'>
                 {linkedPosts}
@@ -183,10 +185,10 @@ export default function CampaignDetailPage() {
             )}
           </TabsTrigger>
           <TabsTrigger value='performance' className={tabTriggerClass}>
-            Performance
+            <LocalizedText text={"Performance"} />
           </TabsTrigger>
           <TabsTrigger value='outreach' className={tabTriggerClass}>
-            Outreach
+            <LocalizedText text={"Outreach"} />
           </TabsTrigger>
         </TabsList>
 
@@ -231,13 +233,14 @@ export default function CampaignDetailPage() {
 }
 
 function Breadcrumb({ name }: { name?: string }) {
+  const { t } = useLanguage();
   return (
     <nav
-      aria-label='Breadcrumb'
+      aria-label={t("Breadcrumb")}
       className='text-muted-foreground flex items-center gap-1 text-xs'
     >
       <Link href='/visuals/campaigns' className='hover:text-foreground'>
-        Campaigns
+        <LocalizedText text={"Campaigns"} />
       </Link>
       {name && (
         <>

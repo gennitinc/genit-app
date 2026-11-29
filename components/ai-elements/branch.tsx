@@ -8,6 +8,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type BranchContextType = {
   currentBranch: number;
@@ -142,11 +143,12 @@ export const BranchPrevious = ({
   children,
   ...props
 }: BranchPreviousProps) => {
+  const { t } = useLanguage();
   const { goToPrevious, totalBranches } = useBranch();
 
   return (
     <Button
-      aria-label='Previous branch'
+      aria-label={t("Previous branch")}
       className={cn(
         "text-muted-foreground size-7 shrink-0 rounded-full transition-colors",
         "hover:bg-accent hover:text-foreground",
@@ -172,11 +174,12 @@ export const BranchNext = ({
   children,
   ...props
 }: BranchNextProps) => {
+  const { t } = useLanguage();
   const { goToNext, totalBranches } = useBranch();
 
   return (
     <Button
-      aria-label='Next branch'
+      aria-label={t("Next branch")}
       className={cn(
         "text-muted-foreground size-7 shrink-0 rounded-full transition-colors",
         "hover:bg-accent hover:text-foreground",

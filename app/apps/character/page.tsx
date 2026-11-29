@@ -29,6 +29,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Upload01Icon, SparklesIcon, FloppyDiskIcon, Download01Icon, Delete02Icon, UserIcon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import React, { useCallback, useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -46,6 +48,7 @@ interface Presenter {
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 const PresenterPage = () => {
+  const { t: tUI } = useLanguage();
   const [presenters, setPresenters] = useState<Presenter[]>([]);
   const [loadingPresenters, setLoadingPresenters] = useState(false);
   const [activeTab, setActiveTab] = useState<"upload" | "ai">("upload");
@@ -89,7 +92,7 @@ const PresenterPage = () => {
         setPresenters([]);
       }
     } catch (e) {
-      toast.error("Failed to load presenters");
+      toast.error(translateUI("Failed to load presenters"));
     } finally {
       setLoadingPresenters(false);
     }
@@ -109,7 +112,7 @@ const PresenterPage = () => {
 
   const handleCreatePresenter = async () => {
     if (!name || !gender || (!file && !generatedImgUrl)) {
-      toast.error("Please provide name, gender and an image");
+      toast.error(translateUI("Please provide name, gender and an image"));
       return;
     }
 
@@ -135,7 +138,7 @@ const PresenterPage = () => {
       });
 
       if (res.data.success) {
-        toast.success("Presenter added successfully!");
+        toast.success(translateUI("Presenter added successfully!"));
         setName("");
         setFile(null);
         setPreviewUrl(null);
@@ -144,7 +147,7 @@ const PresenterPage = () => {
         setRightActiveTab("list");
       }
     } catch (e: any) {
-      toast.error(e.response?.data?.message || "Failed to add presenter");
+      toast.error(e.response?.data?.message || translateUI("Failed to add presenter"));
     } finally {
       setIsCreating(false);
     }
@@ -152,7 +155,7 @@ const PresenterPage = () => {
 
   const handleAIGenerate = async () => {
     if (!prompt.trim() || !selectedModel) {
-      toast.error("Please provide a prompt and select a model");
+      toast.error(translateUI("Please provide a prompt and select a model"));
       return;
     }
 
@@ -171,7 +174,7 @@ const PresenterPage = () => {
         setRightActiveTab("preview");
       }
     } catch (e) {
-      toast.error("AI Generation failed");
+      toast.error(translateUI("AI Generation failed"));
     } finally {
       setIsGenerating(false);
     }
@@ -183,10 +186,10 @@ const PresenterPage = () => {
       await apiResponse.delete(`/inspire/presenters/${id}`, {
         withCredentials: true,
       });
-      toast.success("Deleted");
+      toast.success(translateUI("Deleted"));
       setPresenters((prev) => prev.filter((p) => p._id !== id));
     } catch (e) {
-      toast.error("Delete failed");
+      toast.error(translateUI("Delete failed"));
     }
   };
 
@@ -235,7 +238,7 @@ const PresenterPage = () => {
                         type='text'
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder='e.g. Sarah J.'
+                        placeholder={tUI("e.g. Sarah J.")}
                         className='focus:ring-primary/20 w-full rounded-lg border-none bg-black/5 px-4 py-2 text-sm transition-all outline-none focus:ring-2 dark:bg-white/5'
                       />
                     </div>
@@ -246,7 +249,7 @@ const PresenterPage = () => {
                       </label>
                       <Select value={gender} onValueChange={setGender}>
                         <SelectTrigger className='h-9 w-full rounded-lg border-none bg-black/5 px-4 dark:bg-white/5'>
-                          <SelectValue placeholder='Select Gender' />
+                          <SelectValue placeholder={tUI("Select Gender")} />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value='unisex'>
@@ -321,7 +324,7 @@ const PresenterPage = () => {
                           onChange={setPrompt}
                           onSubmit={handleAIGenerate}
                           isGenerating={isGenerating}
-                          placeholder="Describe the person's look, ethnicity, clothing..."
+                          placeholder={tUI("Describe the person's look, ethnicity, clothing...")}
                           minHeight='50px'
                         />
                       </div>
@@ -425,14 +428,14 @@ const PresenterPage = () => {
                               <button
                                 // onClick={() => handleDeletePresenter(p._id)}
                                 className='flex h-6 w-6 items-center justify-center rounded bg-white/90 text-neutral-600 opacity-0 backdrop-blur-sm transition-colors group-hover:opacity-100 hover:text-green-600 dark:bg-neutral-800/90 dark:text-neutral-400 dark:hover:text-green-400'
-                                title='Download avatar'
+                                title={tUI("Download avatar")}
                               >
                                 <HugeiconsIcon icon={Download01Icon} className='h-3 w-3' />
                               </button>
                               <button
                                 onClick={() => handleDeletePresenter(p._id)}
                                 className='flex h-6 w-6 items-center justify-center rounded bg-white/90 text-neutral-600 opacity-0 backdrop-blur-sm transition-colors group-hover:opacity-100 hover:text-red-600 dark:bg-neutral-800/90 dark:text-neutral-400 dark:hover:text-red-400'
-                                title='Delete avatar'
+                                title={tUI("Delete avatar")}
                               >
                                 <HugeiconsIcon icon={Delete02Icon} className='h-3 w-3' />
                               </button>
@@ -459,7 +462,7 @@ const PresenterPage = () => {
                         <img
                           src={generatedImgUrl || previewUrl || ""}
                           className='h-full w-full object-cover'
-                          alt='Preview'
+                          alt={tUI("Preview")}
                         />
                         {isGenerating && (
                           <div className='absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm'>

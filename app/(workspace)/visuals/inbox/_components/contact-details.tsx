@@ -11,6 +11,7 @@ import type {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon, PencilIcon, Tag01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function ContactDetails({
   conversation,
@@ -23,6 +24,7 @@ export function ContactDetails({
   onSave: (input: UpdateConversationInput) => void;
   onCancel?: () => void;
 }) {
+  const { t: tUI } = useLanguage();
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(conversation.customerName);
   const [subject, setSubject] = useState(conversation.subject || "");
@@ -108,19 +110,19 @@ export function ContactDetails({
         </div>
 
         <Detail
-          label='Contact'
+          label={tUI("Contact")}
           editing={editing}
           value={conversation.customerHandle || conversation.customerId || ""}
-          placeholder='Email, username, or phone'
+          placeholder={tUI("Email, username, or phone")}
           disabled
           hint={`Managed by ${conversation.platform}`}
         />
         <Detail
-          label='Subject'
+          label={tUI("Subject")}
           editing={editing}
           value={subject}
           onChange={setSubject}
-          placeholder='Conversation subject'
+          placeholder={tUI("Conversation subject")}
         />
 
         <section className='border-t pt-5'>
@@ -131,7 +133,7 @@ export function ContactDetails({
             <Input
               value={labels}
               onChange={(event) => setLabels(event.target.value)}
-              placeholder='Lead, VIP, Support'
+              placeholder={tUI("Lead, VIP, Support")}
             />
           ) : conversation.labels?.length ? (
             <div className='flex flex-wrap gap-1.5'>
@@ -160,7 +162,7 @@ export function ContactDetails({
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
               className='min-h-28 w-full resize-y rounded-lg border bg-transparent p-3 outline-none focus:border-indigo-500'
-              placeholder='Add private notes about this contact'
+              placeholder={tUI("Add private notes about this contact")}
             />
           ) : (
             <p className='text-muted-foreground text-xs leading-5 whitespace-pre-wrap'>

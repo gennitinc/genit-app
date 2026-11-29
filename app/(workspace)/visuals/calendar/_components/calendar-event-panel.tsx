@@ -30,6 +30,7 @@ import { GradientFrame } from "@/utils/gradient-frame";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Calendar03Icon, Clock01Icon, MapPinIcon, UserGroupIcon, PencilIcon, Delete02Icon } from "@hugeicons/core-free-icons";
 import React, { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const ALLOWED_DESCRIPTION_TAGS = new Set([
   "A",
@@ -156,6 +157,7 @@ export function CalendarEventPanel({
   onSave,
   onDelete,
 }: CalendarEventPanelProps) {
+  const { t: tUI } = useLanguage();
   const isLaptop = useMediaQuery("(min-width: 1024px)");
   const [editing, setEditing] = useState(!event);
   const [values, setValues] = useState(() =>
@@ -325,7 +327,7 @@ export function CalendarEventPanel({
                   onChange={(e) =>
                     setValues({ ...values, summary: e.target.value })
                   }
-                  placeholder='Campaign review'
+                  placeholder={tUI("Campaign review")}
                   className='h-11 rounded-xl border-black/5 bg-black/[0.02] focus-visible:border-violet-500 focus-visible:ring-violet-500/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white'
                 />
               </div>
@@ -428,7 +430,7 @@ export function CalendarEventPanel({
                   onChange={(e) =>
                     setValues({ ...values, location: e.target.value })
                   }
-                  placeholder='Add a location or meeting link'
+                  placeholder={tUI("Add a location or meeting link")}
                   className='h-11 rounded-xl border-black/5 bg-black/[0.02] focus-visible:border-violet-500 focus-visible:ring-violet-500/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white'
                 />
               </div>
@@ -446,7 +448,7 @@ export function CalendarEventPanel({
                   onChange={(e) =>
                     setValues({ ...values, attendeeEmails: e.target.value })
                   }
-                  placeholder='name@company.com, teammate@company.com'
+                  placeholder={tUI("name@company.com, teammate@company.com")}
                   className='h-11 rounded-xl border-black/5 bg-black/[0.02] focus-visible:border-violet-500 focus-visible:ring-violet-500/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white'
                 />
                 <p className='text-muted-foreground text-xs dark:text-white/50'>
@@ -468,7 +470,7 @@ export function CalendarEventPanel({
                   onChange={(e) =>
                     setValues({ ...values, description: e.target.value })
                   }
-                  placeholder='Add an agenda or a helpful note'
+                  placeholder={tUI("Add an agenda or a helpful note")}
                   className='min-h-24 rounded-xl border-black/5 bg-black/[0.02] p-3 focus-visible:border-violet-500 focus-visible:ring-violet-500/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white'
                 />
               </div>

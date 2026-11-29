@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { GlobeIcon, Delete02Icon, PlusSignIcon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { Handle, type NodeProps, Position } from "reactflow";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface HttpHeader {
   key: string;
@@ -35,6 +36,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function HttpRequestNode({ id, data }: NodeProps<HttpRequestNodeData>) {
+  const { t } = useLanguage();
   const isEdit = data.isEditMode;
   const headers: HttpHeader[] = data.headers || [];
 
@@ -113,7 +115,7 @@ export function HttpRequestNode({ id, data }: NodeProps<HttpRequestNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className={inputCls}
-                placeholder='HTTP Request'
+                placeholder={t("HTTP Request")}
               />
             </div>
 
@@ -178,7 +180,7 @@ export function HttpRequestNode({ id, data }: NodeProps<HttpRequestNodeData>) {
                         value={h.key}
                         onChange={(e) => updateHeader(i, "key", e.target.value)}
                         className='dark:border-neutral-850 flex-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-1 font-mono text-[10px] text-zinc-800 transition-colors outline-none focus:border-indigo-500/50 dark:bg-neutral-950 dark:text-neutral-200'
-                        placeholder='Header'
+                        placeholder={t("Header")}
                       />
                       <span className='text-[10px] font-bold text-zinc-400 dark:text-neutral-500'>
                         :
@@ -190,7 +192,7 @@ export function HttpRequestNode({ id, data }: NodeProps<HttpRequestNodeData>) {
                           updateHeader(i, "value", e.target.value)
                         }
                         className='dark:border-neutral-850 flex-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-1 font-mono text-[10px] text-zinc-800 transition-colors outline-none focus:border-indigo-500/50 dark:bg-neutral-950 dark:text-neutral-200'
-                        placeholder='Value'
+                        placeholder={t("Value")}
                       />
                       <button
                         onClick={() => removeHeader(i)}
@@ -219,7 +221,7 @@ export function HttpRequestNode({ id, data }: NodeProps<HttpRequestNodeData>) {
                     inputCls,
                     "min-h-[40px] resize-none font-mono text-[10px]"
                   )}
-                  placeholder='{ "key": "value" }'
+                  placeholder={t("{ \"key\": \"value\" }")}
                 />
               </div>
             )}
@@ -227,7 +229,7 @@ export function HttpRequestNode({ id, data }: NodeProps<HttpRequestNodeData>) {
         ) : (
           <div className='space-y-1.5'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
             <div className='space-y-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] text-zinc-600 dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <div className='flex items-center gap-1.5'>

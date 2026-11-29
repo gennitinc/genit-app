@@ -21,6 +21,7 @@ import { ArrowLeft02Icon, ArrowDown01Icon, Cursor01Icon, PenTool01Icon, PlusSign
 import { IconSourceView } from "@/components/ui/icon-source";
 import Link from "next/link";
 import React, { Suspense, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 // --- 3D Components ---
 
@@ -149,6 +150,7 @@ const NavButton = ({
 );
 
 const DesignerV2 = () => {
+  const { t } = useLanguage();
   const [activeTool, setActiveTool] = useState("select");
   const [showColorPanel, setShowColorPanel] = useState(true);
   const [activeColor, setActiveColor] = useState("#f97316");
@@ -224,19 +226,19 @@ const DesignerV2 = () => {
           <FloatingSegment>
             <NavButton
               icon={Cursor01Icon}
-              label='Select'
+              label={t("Select")}
               active={activeTool === "select"}
               onClick={() => setActiveTool("select")}
             />
             <NavButton
               icon={PenTool01Icon}
-              label='Draw'
+              label={t("Draw")}
               active={activeTool === "draw"}
               onClick={() => setActiveTool("draw")}
             />
             <NavButton
               icon={PlusSignIcon}
-              label='Add'
+              label={t("Add")}
               active={activeTool === "add"}
               onClick={() => setActiveTool("add")}
             />
@@ -246,9 +248,9 @@ const DesignerV2 = () => {
         {/* Right Actions */}
         <div className='pointer-events-auto'>
           <FloatingSegment>
-            <NavButton icon={AddSquareIcon} label='New' />
-            <NavButton icon={Share01Icon} label='Share' />
-            <NavButton icon={FloppyDiskIcon} label='Save' />
+            <NavButton icon={AddSquareIcon} label={t("New")} />
+            <NavButton icon={Share01Icon} label={t("Share")} />
+            <NavButton icon={FloppyDiskIcon} label={t("Save")} />
           </FloatingSegment>
         </div>
       </div>
@@ -396,13 +398,13 @@ const DesignerV2 = () => {
         {/* Main Actions Bar */}
         <div className='pointer-events-auto flex flex-col items-center gap-2'>
           <FloatingSegment className='px-2'>
-            <NavButton icon={Copy01Icon} label='Duplicate' />
-            <NavButton icon={Layers01Icon} label='Boolean' />
-            <NavButton icon={GridIcon} label='Loose' />
-            <NavButton icon={AddSquareIcon} label='Group' />
-            <NavButton icon={AddSquareIcon} label='Studs' />
-            <NavButton icon={ViewOffIcon} label='Hide' />
-            <NavButton icon={Delete02Icon} label='Delete' />
+            <NavButton icon={Copy01Icon} label={t("Duplicate")} />
+            <NavButton icon={Layers01Icon} label={t("Boolean")} />
+            <NavButton icon={GridIcon} label={t("Loose")} />
+            <NavButton icon={AddSquareIcon} label={t("Group")} />
+            <NavButton icon={AddSquareIcon} label={t("Studs")} />
+            <NavButton icon={ViewOffIcon} label={t("Hide")} />
+            <NavButton icon={Delete02Icon} label={t("Delete")} />
           </FloatingSegment>
           <div className='flex gap-8 text-[10px] font-bold tracking-widest text-white/40 uppercase' />
         </div>

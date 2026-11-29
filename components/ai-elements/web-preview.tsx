@@ -19,6 +19,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import type { ComponentProps, ReactNode } from "react";
 import { createContext, useContext, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export type WebPreviewContextValue = {
   url: string;
@@ -134,6 +135,7 @@ export const WebPreviewUrl = ({
   onKeyDown,
   ...props
 }: WebPreviewUrlProps) => {
+  const { t } = useLanguage();
   const { url, setUrl } = useWebPreview();
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -149,7 +151,7 @@ export const WebPreviewUrl = ({
       className='h-8 flex-1 text-sm'
       onChange={onChange}
       onKeyDown={handleKeyDown}
-      placeholder='Enter URL...'
+      placeholder={t("Enter URL...")}
       value={value ?? url}
       {...props}
     />
@@ -168,6 +170,7 @@ export const WebPreviewBody = ({
   src,
   ...props
 }: WebPreviewBodyProps) => {
+  const { t } = useLanguage();
   const { url } = useWebPreview();
 
   return (
@@ -176,7 +179,7 @@ export const WebPreviewBody = ({
         className={cn("block size-full border-0", className)}
         sandbox={sandbox === false ? undefined : sandbox}
         src={(src ?? url) || undefined}
-        title='Preview'
+        title={t("Preview")}
         {...props}
       />
       {loading}

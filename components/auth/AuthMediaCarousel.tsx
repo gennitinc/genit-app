@@ -3,6 +3,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PauseIcon, PlayIcon, VolumeMute02Icon, VolumeHighIcon } from "@hugeicons/core-free-icons";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 interface TestimonialContent {
   title: string;

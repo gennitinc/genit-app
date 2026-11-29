@@ -1,5 +1,6 @@
 import { marketingCapabilities } from "@/lib/marketing-capabilities";
 import Link from "next/link";
+import { LocalizedText } from "@/components/localized-text";
 
 const featured = marketingCapabilities.slice(0, 6);
 const faq = [
@@ -43,19 +44,16 @@ export function LandingPlatformOverview() {
     >
       <div className='max-w-3xl'>
         <p className='text-sm font-semibold tracking-widest text-indigo-600 uppercase'>
-          One connected marketing system
+          <LocalizedText text={"One connected marketing system"} />
         </p>
         <h2
           id='complete-marketing-platform'
           className='mt-4 text-4xl font-semibold tracking-tight md:text-6xl'
         >
-          Genit does more than generate. It executes.
+          <LocalizedText text={"Genit does more than generate. It executes."} />
         </h2>
         <p className='text-muted-foreground mt-6 text-lg leading-8'>
-          Start with a goal, not a blank canvas. Genit’s autonomous marketing
-          agents can understand your brand, research and plan the work, create
-          every required format, and take approved action through connected
-          channels and workflows.
+          <LocalizedText text={"Start with a goal, not a blank canvas. Genit’s autonomous marketing agents can understand your brand, research and plan the work, create every required format, and take approved action through connected channels and workflows."} />
         </p>
       </div>
 
@@ -67,13 +65,13 @@ export function LandingPlatformOverview() {
             className='group rounded-2xl border border-zinc-200 p-6 transition hover:border-indigo-500 dark:border-zinc-800'
           >
             <p className='text-xs font-semibold tracking-widest text-indigo-600 uppercase'>
-              {capability.eyebrow}
+              <LocalizedText text={capability.eyebrow} />
             </p>
             <h3 className='mt-3 text-xl font-semibold group-hover:text-indigo-600'>
               {capability.name}
             </h3>
             <p className='text-muted-foreground mt-3 text-sm leading-6'>
-              {capability.description}
+              <LocalizedText text={capability.description} />
             </p>
           </Link>
         ))}
@@ -82,7 +80,7 @@ export function LandingPlatformOverview() {
         href='/platform'
         className='mt-8 inline-flex rounded-xl bg-zinc-950 px-5 py-3 font-semibold text-white dark:bg-white dark:text-zinc-950'
       >
-        Explore the full Genit platform →
+        <LocalizedText text={"Explore the full Genit platform →"} />
       </Link>
 
       <div
@@ -94,11 +92,10 @@ export function LandingPlatformOverview() {
             id='genit-faq'
             className='text-3xl font-semibold tracking-tight md:text-4xl'
           >
-            Genit, clearly explained
+            <LocalizedText text={"Genit, clearly explained"} />
           </h2>
           <p className='text-muted-foreground mt-3'>
-            Straight answers for people—and search engines—evaluating the
-            platform.
+            <LocalizedText text={"Straight answers for people—and search engines—evaluating the platform."} />
           </p>
         </div>
         <div className='divide-y divide-zinc-200 dark:divide-zinc-800'>

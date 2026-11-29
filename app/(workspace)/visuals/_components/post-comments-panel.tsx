@@ -15,6 +15,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { SentIcon, FavouriteIcon, RefreshIcon, BubbleChatIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const MAX_LENGTH = 2_000;
 
@@ -51,6 +53,7 @@ function Composer({
   onSubmit: (text: string) => Promise<unknown>;
   autoFocus?: boolean;
 }) {
+  const { t } = useLanguage();
   const [text, setText] = useState("");
   const trimmed = text.trim();
   return (
@@ -85,7 +88,7 @@ function Composer({
         size='icon'
         disabled={!trimmed || pending}
         className='h-9 w-9 shrink-0 rounded-lg'
-        aria-label='Send comment'
+        aria-label={t("Send comment")}
       >
         {pending ? <LoadingFileLoader size={14} /> : <HugeiconsIcon icon={SentIcon} className='h-4 w-4' />}
       </Button>
@@ -187,6 +190,7 @@ export function PostCommentsPanel({
   integrationId: string;
   postId: string;
 }) {
+  const { t } = useLanguage();
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const [replyTo, setReplyTo] = useState<string | null>(null);
@@ -205,11 +209,11 @@ export function PostCommentsPanel({
     mutationFn: (text: string) => createPostComment(integrationId, postId, text),
     onSuccess: () => {
       refresh();
-      toast({ title: "Comment posted" });
+      toast({ title: translateUI("Comment posted") });
     },
     onError: (error) =>
       toast({
-        title: "Could not post comment",
+        title: translateUI("Could not post comment"),
         description: errorText(error),
         variant: "destructive",
       }),
@@ -220,11 +224,11 @@ export function PostCommentsPanel({
     onSuccess: () => {
       setReplyTo(null);
       refresh();
-      toast({ title: "Reply posted" });
+      toast({ title: translateUI("Reply posted") });
     },
     onError: (error) =>
       toast({
-        title: "Could not post reply",
+        title: translateUI("Could not post reply"),
         description: errorText(error),
         variant: "destructive",
       }),
@@ -242,7 +246,7 @@ export function PostCommentsPanel({
           type='button'
           onClick={() => comments.refetch()}
           className='text-muted-foreground hover:text-foreground'
-          aria-label='Refresh comments'
+          aria-label={t("Refresh comments")}
         >
           <HugeiconsIcon icon={RefreshIcon}
             className={`h-3.5 w-3.5 ${comments.isFetching ? "animate-spin" : ""}`}
@@ -252,7 +256,7 @@ export function PostCommentsPanel({
 
       {comments.data?.canComment && (
         <Composer
-          placeholder='Write a comment…'
+          placeholder={t("Write a comment…")}
           pending={create.isPending}
           onSubmit={(text) => create.mutateAsync(text)}
         />

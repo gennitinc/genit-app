@@ -9,6 +9,7 @@ import { Search01Icon, CodeIcon, ArrowRight02Icon, PlusSignIcon } from "@hugeico
 import { useRouter } from "next/navigation";
 import { Toaster } from "sonner";
 import React, { useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const AppCard = ({
   app,
@@ -39,7 +40,7 @@ const AppCard = ({
         <div className='flex min-w-0 flex-1 flex-col justify-center pr-3 pl-4'>
           <div className='flex items-center gap-1.5'>
             <h3 className='truncate text-sm font-semibold tracking-tight text-zinc-900 sm:text-base dark:text-zinc-100'>
-              {app.title}
+              <LocalizedText text={app.title} />
             </h3>
             {app.badge && (
               <span
@@ -50,12 +51,12 @@ const AppCard = ({
                   color: app.badge.textColor,
                 }}
               >
-                <span>{app.badge.text}</span>
+                <span><LocalizedText text={app.badge.text} /></span>
               </span>
             )}
           </div>
           <p className='mt-0.5 line-clamp-2 text-xs leading-snug text-zinc-500 sm:text-sm dark:text-zinc-400'>
-            {app.description}
+            <LocalizedText text={app.description} />
           </p>
         </div>
       </div>
@@ -85,6 +86,7 @@ const AppCard = ({
 };
 
 const Apps = () => {
+  const { t: tUI } = useLanguage();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const router = useRouter();
@@ -160,7 +162,7 @@ const Apps = () => {
                   type='search'
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder='Search apps...'
+                  placeholder={tUI("Search apps...")}
                   className='w-full rounded-full border border-zinc-200 bg-zinc-50/50 py-2.5 pr-4 pl-10 text-sm text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:border-zinc-300 focus:outline-none dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-700/80'
                 />
               </div>
@@ -171,7 +173,7 @@ const Apps = () => {
                   setSelectedCategory("All");
                 }}
                 className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50/50 text-zinc-500 shadow-xs transition-all hover:bg-zinc-100 hover:text-zinc-800 active:scale-95 dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200'
-                title='Clear search and filters'
+                title={tUI("Clear search and filters")}
               >
                 <svg
                   xmlns='http://www.w3.org/2000/svg'
@@ -231,7 +233,7 @@ const Apps = () => {
                   <section key={section.title}>
                     <div className='mb-2 border-b border-zinc-100/80 pb-3 dark:border-zinc-900/80'>
                       <h3 className='text-sm font-semibold tracking-tight tracking-wider text-zinc-900 uppercase dark:text-zinc-100'>
-                        {section.title}
+                        <LocalizedText text={section.title} />
                       </h3>
                     </div>
                     <div className='grid grid-cols-1 gap-x-12 gap-y-1 md:grid-cols-2'>

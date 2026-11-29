@@ -3,6 +3,7 @@
 import { LocalizedText } from "@/components/localized-text";
 import Image from "next/image";
 import React, { useEffect, useRef } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface VideoCard {
   id: string;
@@ -97,6 +98,7 @@ const videos: VideoCard[] = [
 ];
 
 const VideoCard = ({ video }: { video: VideoCard }) => {
+  const { t: tUI } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -237,7 +239,7 @@ const VideoCard = ({ video }: { video: VideoCard }) => {
         {video.verified && (
           <Image
             src='https://ext.same-assets.com/3322540528/871220803.png'
-            alt='Verified'
+            alt={tUI("Verified")}
             width={14}
             height={14}
             className='flex-shrink-0'

@@ -5,6 +5,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Copy01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface ShareButtonsProps {
   title: string;
@@ -12,11 +14,12 @@ interface ShareButtonsProps {
 }
 
 export function ShareButtons({ title, slug }: ShareButtonsProps) {
+  const { t } = useLanguage();
   const url = `${clientUrl || "https://trygenit.com"}/blog/${slug}`;
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(url);
-    toast.success("Link copied to clipboard!");
+    toast.success(translateUI("Link copied to clipboard!"));
   };
 
   return (
@@ -26,7 +29,7 @@ export function ShareButtons({ title, slug }: ShareButtonsProps) {
         target='_blank'
         rel='noopener noreferrer'
         className='cursor-pointer rounded-xl border border-zinc-200 bg-white p-3 text-zinc-700 transition-all hover:border-zinc-300 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-cyan-400'
-        aria-label='Share on Discord'
+        aria-label={t("Share on Discord")}
       >
         <svg
           xmlns='http://www.w3.org/2000/svg'
@@ -52,7 +55,7 @@ export function ShareButtons({ title, slug }: ShareButtonsProps) {
         target='_blank'
         rel='noopener noreferrer'
         className='cursor-pointer rounded-xl border border-zinc-200 bg-white p-3 text-zinc-700 transition-all hover:border-zinc-300 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-cyan-400'
-        aria-label='Share on X'
+        aria-label={t("Share on X")}
       >
         <svg
           xmlns='http://www.w3.org/2000/svg'
@@ -73,7 +76,7 @@ export function ShareButtons({ title, slug }: ShareButtonsProps) {
         type='button'
         onClick={handleCopyLink}
         className='cursor-pointer rounded-xl border border-zinc-200 bg-white p-3 text-zinc-700 transition-all hover:border-zinc-300 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-cyan-400'
-        aria-label='Copy Link'
+        aria-label={t("Copy Link")}
       >
         <HugeiconsIcon icon={Copy01Icon} className='h-5 w-5' />
       </button>

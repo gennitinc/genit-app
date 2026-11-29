@@ -18,6 +18,7 @@ import { stripClientTimeContext } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { File01Icon, Image01Icon, File02Icon, ViewIcon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface UserMessageProps {
   message: any;
@@ -46,6 +47,7 @@ export function UserMessage({
   onCopy,
   className,
 }: UserMessageProps) {
+  const { t } = useLanguage();
   const [isHovered, setIsHovered] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -157,7 +159,7 @@ export function UserMessage({
           )}
           onSave={handleSave}
           onCancel={handleCancel}
-          placeholder='Edit your message...'
+          placeholder={t("Edit your message...")}
         />
       </MessageContainer>
     );
@@ -214,7 +216,7 @@ export function UserMessage({
                     <div className='bg-muted-foreground/5 h-12 w-12 overflow-hidden rounded-md border'>
                       <img
                         src={imageAttachment || "/placeholder.svg"}
-                        alt='Attachment thumbnail'
+                        alt={t("Attachment thumbnail")}
                         className='h-full w-full object-cover transition-transform duration-200 group-hover:scale-105'
                       />
                     </div>
@@ -289,6 +291,7 @@ export function UserMessage({
 
 // AttachedFilePreview Component
 function AttachedFilePreview({ file }: { file: any }) {
+  const { t } = useLanguage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const isImage = file.type?.startsWith("image/");
@@ -371,7 +374,7 @@ function AttachedFilePreview({ file }: { file: any }) {
                   variant='ghost'
                   size='sm'
                   className='h-8 w-8 p-0'
-                  title='View file'
+                  title={t("View file")}
                 >
                   <HugeiconsIcon icon={ViewIcon} className='h-4 w-4' />
                 </Button>

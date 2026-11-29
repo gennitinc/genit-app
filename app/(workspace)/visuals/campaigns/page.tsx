@@ -32,6 +32,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useCallback, useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type CampaignStatus = GtmCampaign["status"];
 const PAGE_SIZE = 12;
@@ -63,6 +64,7 @@ function shortDate(value: string) {
 }
 
 export default function CampaignsPage() {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const { orgId } = useIntegrations();
   const [campaigns, setCampaigns] = useState<GtmCampaign[]>([]);
@@ -165,14 +167,14 @@ export default function CampaignsPage() {
             size='icon'
             onClick={() => void loadCampaigns()}
             disabled={loading}
-            aria-label='Refresh campaigns'
-            title='Refresh'
+            aria-label={tUI("Refresh campaigns")}
+            title={tUI("Refresh")}
           >
             <HugeiconsIcon icon={RefreshIcon} className={cn(loading && "animate-spin")} />
           </Button>
           <Button asChild>
             <Link href={campaignChatHref(NEW_CAMPAIGN_PROMPT)}>
-              <HugeiconsIcon icon={PlusSignIcon} /> New campaign
+              <HugeiconsIcon icon={PlusSignIcon} />{" "}<LocalizedText text={"New campaign"} />
             </Link>
           </Button>
         </div>
@@ -199,7 +201,7 @@ export default function CampaignsPage() {
       <section className='space-y-3'>
         <div className='flex flex-wrap items-center justify-between gap-3'>
           <nav
-            aria-label='Filter by status'
+            aria-label={tUI("Filter by status")}
             className='flex gap-1 overflow-x-auto'
           >
             {FILTERS.map((filter) => (
@@ -218,7 +220,7 @@ export default function CampaignsPage() {
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                {filter.label}
+                <LocalizedText text={filter.label} />
               </button>
             ))}
           </nav>
@@ -230,8 +232,8 @@ export default function CampaignsPage() {
                 setQuery(event.target.value);
                 setPage(1);
               }}
-              placeholder='Search'
-              aria-label='Search campaigns'
+              placeholder={tUI("Search")}
+              aria-label={tUI("Search campaigns")}
               className='h-8 pl-8 text-sm'
             />
           </div>
@@ -253,12 +255,12 @@ export default function CampaignsPage() {
             <table className={cn(tableClass, "min-w-[760px]")}>
               <thead className={theadClass}>
                 <tr>
-                  <th>Campaign</th>
-                  <th className='w-28'>Status</th>
-                  <th className='w-44'>Channels</th>
-                  <th className='w-24 text-right'>Revenue</th>
-                  <th className='w-24 text-right'>Conversions</th>
-                  <th className='w-24 text-right'>Created</th>
+                  <th><LocalizedText text={"Campaign"} /></th>
+                  <th className='w-28'><LocalizedText text={"Status"} /></th>
+                  <th className='w-44'><LocalizedText text={"Channels"} /></th>
+                  <th className='w-24 text-right'><LocalizedText text={"Revenue"} /></th>
+                  <th className='w-24 text-right'><LocalizedText text={"Conversions"} /></th>
+                  <th className='w-24 text-right'><LocalizedText text={"Created"} /></th>
                   <th className='w-20' />
                 </tr>
               </thead>
@@ -316,7 +318,7 @@ export default function CampaignsPage() {
                                 href={`/chat/${campaign.chatId}`}
                                 onClick={(event) => event.stopPropagation()}
                                 aria-label={`Open chat for ${campaign.name}`}
-                                title='Open chat'
+                                title={tUI("Open chat")}
                               >
                                 <HugeiconsIcon icon={Message02Icon} />
                               </Link>
@@ -331,7 +333,7 @@ export default function CampaignsPage() {
                               setCampaignToDelete(campaign);
                             }}
                             aria-label={`Delete ${campaign.name}`}
-                            title='Delete'
+                            title={tUI("Delete")}
                           >
                             <HugeiconsIcon icon={Delete02Icon} />
                           </Button>
@@ -344,17 +346,16 @@ export default function CampaignsPage() {
             </table>
           </div>
         ) : summary.totalCampaigns ? (
-          <Empty>No campaigns match this filter.</Empty>
+          <Empty><LocalizedText text={"No campaigns match this filter."} /></Empty>
         ) : (
           <div className='border-t py-16'>
-            <h2 className='text-base font-semibold'>No campaigns yet</h2>
+            <h2 className='text-base font-semibold'><LocalizedText text={"No campaigns yet"} /></h2>
             <p className='text-muted-foreground mt-1 max-w-md text-sm'>
-              Describe what you want to sell and to whom. Genit researches the
-              market, drafts the plan, and the campaign appears here.
+              <LocalizedText text={"Describe what you want to sell and to whom. Genit researches the market, drafts the plan, and the campaign appears here."} />
             </p>
             <Button asChild className='mt-5'>
               <Link href={campaignChatHref(NEW_CAMPAIGN_PROMPT)}>
-                <HugeiconsIcon icon={PlusSignIcon} /> New campaign
+                <HugeiconsIcon icon={PlusSignIcon} />{" "}<LocalizedText text={"New campaign"} />
               </Link>
             </Button>
           </div>
@@ -374,7 +375,7 @@ export default function CampaignsPage() {
                 className='size-8'
                 onClick={() => setPage(pagination.page - 1)}
                 disabled={!pagination.hasPreviousPage || loading}
-                aria-label='Previous page'
+                aria-label={tUI("Previous page")}
               >
                 <HugeiconsIcon icon={ArrowLeft01Icon} />
               </Button>
@@ -384,7 +385,7 @@ export default function CampaignsPage() {
                 className='size-8'
                 onClick={() => setPage(pagination.page + 1)}
                 disabled={!pagination.hasNextPage || loading}
-                aria-label='Next page'
+                aria-label={tUI("Next page")}
               >
                 <HugeiconsIcon icon={ArrowRight01Icon} />
               </Button>
@@ -398,9 +399,7 @@ export default function CampaignsPage() {
         onOpenChange={(open) => !open && setCampaignToDelete(null)}
         description={
           <>
-            “{campaignToDelete?.name}” and its campaign leads will be
-            permanently deleted. Pending sends and optimizations will be
-            cancelled. This action cannot be undone.
+            “{campaignToDelete?.name}<LocalizedText text={"” and its campaign leads will be permanently deleted. Pending sends and optimizations will be cancelled. This action cannot be undone."} />
           </>
         }
         onConfirm={() => void deleteCampaign()}

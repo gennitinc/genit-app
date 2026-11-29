@@ -17,6 +17,8 @@ import { apiResponse } from "@/utils/apiResponse";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Video01Icon, PlayIcon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface HistoryVideo {
   _id: string;
@@ -77,8 +79,8 @@ export function VideoHistoryTab({
     } catch (error: any) {
       console.error("Error fetching video history:", error);
       toast({
-        title: "Error",
-        description: "Failed to load video history",
+        title: translateUI("Error"),
+        description: translateUI("Failed to load video history"),
         variant: "destructive",
       });
     } finally {
@@ -102,8 +104,8 @@ export function VideoHistoryTab({
           prev.filter((vid) => vid._id !== videoToDelete._id)
         );
         toast({
-          title: "Deleted",
-          description: "Video has been deleted successfully",
+          title: translateUI("Deleted"),
+          description: translateUI("Video has been deleted successfully"),
         });
       } else {
         throw new Error("Failed to delete");
@@ -111,7 +113,7 @@ export function VideoHistoryTab({
     } catch (error: any) {
       console.error("Error deleting video:", error);
       toast({
-        title: "Error",
+        title: translateUI("Error"),
         description: error?.response?.data?.message || "Failed to delete video",
         variant: "destructive",
       });
@@ -231,6 +233,7 @@ function VideoCard({
   ) => void;
   onDelete: (e: React.MouseEvent) => void;
 }) {
+  const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isPlayingRef = useRef(false);
@@ -333,7 +336,7 @@ function VideoCard({
                 onTabChange?.("preview");
               }}
               className='flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 text-white shadow-lg transition-colors hover:bg-black/80'
-              title='Play'
+              title={t("Play")}
             >
               <HugeiconsIcon icon={PlayIcon} className='ml-1 h-6 w-6 text-white' />
             </button>
@@ -341,7 +344,7 @@ function VideoCard({
               type='button'
               onClick={onDelete}
               className='flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 text-white shadow-lg transition-colors hover:bg-black/80'
-              title='Delete'
+              title={t("Delete")}
             >
               {deletingId === video._id ? (
                 <LoadingFileLoader size={20} />

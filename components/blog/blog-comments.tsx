@@ -13,6 +13,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { Socket, io } from "socket.io-client";
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface UserInfo {
   _id: string;
@@ -39,6 +40,7 @@ interface BlogCommentsProps {
 }
 
 export function BlogComments({ postId }: BlogCommentsProps) {
+  const { t } = useLanguage();
   const { user } = useUserContext();
   const router = useRouter();
   const pathname = usePathname();
@@ -305,7 +307,7 @@ export function BlogComments({ postId }: BlogCommentsProps) {
                 <textarea
                   value={replyContent}
                   onChange={(e) => setReplyContent(e.target.value)}
-                  placeholder='Write a reply...'
+                  placeholder={t("Write a reply...")}
                   className='w-full resize-none rounded-xl border border-zinc-200 bg-white p-3 text-sm focus:border-cyan-500 focus:outline-none dark:border-zinc-800 dark:bg-black dark:text-white'
                   rows={2}
                 />

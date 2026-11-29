@@ -38,6 +38,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import React, { useEffect, useMemo, useState } from "react";
 import { useCallback, useRef } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 type TemplateItem = {
   id: string;
@@ -67,6 +69,7 @@ type ImageDesignType =
   | "facebook_cover";
 
 export default function TemplateGrid() {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const isMobile = useMediaQuery("(max-width: 768px)");
   const [viewOpen, setViewOpen] = useState<boolean>(false);
@@ -336,7 +339,7 @@ export default function TemplateGrid() {
       const creditsRemaining = user?.creditsRemaining ?? 0;
       if (creditsRemaining === 0) {
         const isBasic = String(user?.userPlan) === "Basic";
-        toast.error(`Low Credits`, {
+        toast.error(translateUI("Low Credits"), {
           description: `You have ${creditsRemaining} credits remaining.`,
           action: {
             label: isBasic ? "Upgrade" : "Buy Credits",
@@ -576,7 +579,7 @@ export default function TemplateGrid() {
                     {t.userId?.isVerified && (
                       <svg
                         viewBox='0 0 22 22'
-                        aria-label='Verified account'
+                        aria-label={tUI("Verified account")}
                         role='img'
                         className='h-3.5 w-3.5 flex-shrink-0'
                         data-testid='icon-verified'
@@ -596,7 +599,7 @@ export default function TemplateGrid() {
                   variant='secondary'
                   onClick={() => onView(t)}
                   className='pointer-events-auto h-9 w-9 rounded-full p-0'
-                  aria-label='View template'
+                  aria-label={tUI("View template")}
                 >
                   <HugeiconsIcon icon={ViewIcon} className='h-4 w-4' />
                 </Button>
@@ -604,7 +607,7 @@ export default function TemplateGrid() {
                   size='icon'
                   onClick={() => onEdit(t)}
                   className='pointer-events-auto h-9 w-9 rounded-full p-0'
-                  aria-label='Edit template'
+                  aria-label={tUI("Edit template")}
                 >
                   <HugeiconsIcon icon={PencilIcon} className='h-4 w-4' />
                 </Button>
@@ -839,7 +842,7 @@ export default function TemplateGrid() {
                               minHeight: "60px",
                             }}
                             className='scrollbar-thumb-rounded w-full resize-none scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent overflow-y-auto rounded-lg border-none bg-transparent p-2 font-sans text-base font-normal text-gray-800 outline-none placeholder:text-gray-500 placeholder:transition-all placeholder:duration-300 hover:scrollbar-thumb-gray-400 focus:placeholder:text-gray-400 md:p-4 dark:scrollbar-thumb-[#888] dark:text-white dark:placeholder:text-gray-400 dark:hover:scrollbar-thumb-[#555] dark:focus:placeholder:text-[#363636]'
-                            aria-label='Enter your prompt'
+                            aria-label={tUI("Enter your prompt")}
                             aria-describedby={
                               inputError ? "input-error" : undefined
                             }
@@ -853,7 +856,7 @@ export default function TemplateGrid() {
                               className='border-border flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border bg-transparent text-gray-500 transition-all duration-200 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-400 dark:hover:bg-white/10'
                               onClick={() => fileInputRef.current?.click()}
                               disabled={isGenerating || isSubmitting}
-                              aria-label='Attach files'
+                              aria-label={tUI("Attach files")}
                             >
                               <HugeiconsIcon icon={Attachment01Icon} className='h-4 w-4' />
                             </button>
@@ -866,7 +869,7 @@ export default function TemplateGrid() {
                               className='hidden'
                               id='file-upload'
                               accept='image/*,.pdf,.txt,.md,.js,.jsx,.ts,.tsx,.css,.html,.json,.xml,.yaml,.yml'
-                              aria-label='Select files to upload'
+                              aria-label={tUI("Select files to upload")}
                             />
                           </div>
                           <button
@@ -1110,7 +1113,7 @@ export default function TemplateGrid() {
                               minHeight: "60px",
                             }}
                             className='scrollbar-thumb-rounded w-full resize-none scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent overflow-y-auto rounded-lg border-none bg-transparent p-2 font-sans text-base font-normal text-gray-800 outline-none placeholder:text-gray-500 placeholder:transition-all placeholder:duration-300 hover:scrollbar-thumb-gray-400 focus:placeholder:text-gray-400 md:p-4 dark:scrollbar-thumb-[#888] dark:text-white dark:placeholder:text-gray-400 dark:hover:scrollbar-thumb-[#555] dark:focus:placeholder:text-[#363636]'
-                            aria-label='Enter your prompt'
+                            aria-label={tUI("Enter your prompt")}
                             aria-describedby={
                               inputError ? "input-error" : undefined
                             }
@@ -1124,7 +1127,7 @@ export default function TemplateGrid() {
                               className='border-border flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border bg-transparent text-gray-500 transition-all duration-200 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-400 dark:hover:bg-white/10'
                               onClick={() => fileInputRef.current?.click()}
                               disabled={isGenerating || isSubmitting}
-                              aria-label='Attach files'
+                              aria-label={tUI("Attach files")}
                             >
                               <HugeiconsIcon icon={Attachment01Icon} className='h-4 w-4' />
                             </button>
@@ -1137,7 +1140,7 @@ export default function TemplateGrid() {
                               className='hidden'
                               id='file-upload'
                               accept='image/*,.pdf,.txt,.md,.js,.jsx,.ts,.tsx,.css,.html,.json,.xml,.yaml,.yml'
-                              aria-label='Select files to upload'
+                              aria-label={tUI("Select files to upload")}
                             />
                           </div>
                           <button
@@ -1379,7 +1382,7 @@ export default function TemplateGrid() {
                               minHeight: "60px",
                             }}
                             className='scrollbar-thumb-rounded w-full resize-none scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent overflow-y-auto rounded-lg border-none bg-transparent p-2 font-sans text-base font-normal text-gray-800 outline-none placeholder:text-gray-500 placeholder:transition-all placeholder:duration-300 hover:scrollbar-thumb-gray-400 focus:placeholder:text-gray-400 md:p-4 dark:scrollbar-thumb-[#888] dark:text-white dark:placeholder:text-gray-400 dark:hover:scrollbar-thumb-[#555] dark:focus:placeholder:text-[#363636]'
-                            aria-label='Enter your prompt'
+                            aria-label={tUI("Enter your prompt")}
                             aria-describedby={
                               inputError ? "input-error" : undefined
                             }
@@ -1393,7 +1396,7 @@ export default function TemplateGrid() {
                               className='border-border flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border bg-transparent text-gray-500 transition-all duration-200 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-400 dark:hover:bg-white/10'
                               onClick={() => fileInputRef.current?.click()}
                               disabled={isGenerating || isSubmitting}
-                              aria-label='Attach files'
+                              aria-label={tUI("Attach files")}
                             >
                               <HugeiconsIcon icon={Attachment01Icon} className='h-4 w-4' />
                             </button>
@@ -1406,7 +1409,7 @@ export default function TemplateGrid() {
                               className='hidden'
                               id='file-upload'
                               accept='image/*,.pdf,.txt,.md,.js,.jsx,.ts,.tsx,.css,.html,.json,.xml,.yaml,.yml'
-                              aria-label='Select files to upload'
+                              aria-label={tUI("Select files to upload")}
                             />
                           </div>
                           <button

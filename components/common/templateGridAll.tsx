@@ -44,6 +44,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import React, { useEffect, useMemo, useState } from "react";
 import { useCallback, useRef } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 type TemplateItem = {
   id: string;
@@ -97,6 +99,7 @@ const keepPendingPublished = (
 };
 
 export default function TemplateGridAll() {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const isMobile = useMediaQuery("(max-width: 768px)");
   const [viewOpen, setViewOpen] = useState<boolean>(false);
@@ -495,7 +498,7 @@ export default function TemplateGridAll() {
       const creditsRemaining = user?.creditsRemaining ?? 0;
       if (creditsRemaining === 0) {
         const isBasic = String(user?.userPlan) === "Basic";
-        toast.error(`Low Credits`, {
+        toast.error(translateUI("Low Credits"), {
           description: `You have ${creditsRemaining} credits remaining.`,
           action: {
             label: isBasic ? "Upgrade" : "Buy Credits",
@@ -715,7 +718,7 @@ export default function TemplateGridAll() {
                       {t.userId?.isVerified && (
                         <svg
                           viewBox='0 0 22 22'
-                          aria-label='Verified account'
+                          aria-label={tUI("Verified account")}
                           role='img'
                           className='h-3.5 w-3.5 flex-shrink-0'
                           data-testid='icon-verified'
@@ -735,7 +738,7 @@ export default function TemplateGridAll() {
                     variant='secondary'
                     onClick={() => onView(t)}
                     className='pointer-events-auto h-9 w-9 rounded-full bg-white/90 p-0 opacity-90 backdrop-blur-sm dark:bg-black/20'
-                    aria-label='View template'
+                    aria-label={tUI("View template")}
                   >
                     <HugeiconsIcon icon={ViewIcon} className='h-4 w-4 text-black dark:text-white' />
                   </Button>
@@ -743,7 +746,7 @@ export default function TemplateGridAll() {
                     size='icon'
                     onClick={() => onEdit(t)}
                     className='pointer-events-auto h-9 w-9 rounded-full bg-white/90 p-0 opacity-50 backdrop-blur-sm dark:bg-black/20'
-                    aria-label='Edit template'
+                    aria-label={tUI("Edit template")}
                   >
                     <HugeiconsIcon icon={PencilIcon} className='h-4 w-4 text-black dark:text-white' />
                   </Button>
@@ -997,7 +1000,7 @@ export default function TemplateGridAll() {
                             style={{
                               minHeight: "60px",
                             }}
-                            aria-label='Enter your prompt'
+                            aria-label={tUI("Enter your prompt")}
                             aria-describedby={
                               inputError ? "input-error" : undefined
                             }
@@ -1011,7 +1014,7 @@ export default function TemplateGridAll() {
                           className='bg-secondary text-primary relative box-border inline-flex h-8 w-8 min-w-fit flex-shrink-0 items-center justify-center gap-2 rounded-full !p-0 px-4 py-2 text-sm font-normal whitespace-nowrap shadow-sm brightness-100 transition-[background-color,opacity,color,filter] duration-150 ease-in-out'
                           onClick={() => fileInputRef.current?.click()}
                           disabled={isGenerating || isSubmitting}
-                          aria-label='Attach files'
+                          aria-label={tUI("Attach files")}
                         >
                           <HugeiconsIcon icon={PlusSignIcon} className='size-5 shrink-0' />
                         </button>
@@ -1038,7 +1041,7 @@ export default function TemplateGridAll() {
                             onClick={() =>
                               setIsBrandSettingsOpen(!isBrandSettingsOpen)
                             }
-                            title='Brand settings'
+                            title={tUI("Brand settings")}
                           >
                             <HugeiconsIcon icon={PaintBoardIcon} className='size-4 shrink-0' />
                           </button>
@@ -1368,7 +1371,7 @@ export default function TemplateGridAll() {
                             style={{
                               minHeight: "60px",
                             }}
-                            aria-label='Enter your prompt'
+                            aria-label={tUI("Enter your prompt")}
                           />
                         </div>
                       </div>
@@ -1379,7 +1382,7 @@ export default function TemplateGridAll() {
                           className='bg-secondary text-primary relative box-border inline-flex h-8 w-8 min-w-fit flex-shrink-0 items-center justify-center gap-2 rounded-full !p-0 px-4 py-2 text-sm font-normal whitespace-nowrap shadow-sm brightness-100 transition-[background-color,opacity,color,filter] duration-150 ease-in-out'
                           onClick={() => fileInputRef.current?.click()}
                           disabled={isGenerating || isSubmitting}
-                          aria-label='Attach files'
+                          aria-label={tUI("Attach files")}
                         >
                           <HugeiconsIcon icon={PlusSignIcon} className='size-5 shrink-0' />
                         </button>
@@ -1406,7 +1409,7 @@ export default function TemplateGridAll() {
                             onClick={() =>
                               setIsBrandSettingsOpen(!isBrandSettingsOpen)
                             }
-                            title='Brand settings'
+                            title={tUI("Brand settings")}
                           >
                             <HugeiconsIcon icon={PaintBoardIcon} className='size-4 shrink-0' />
                           </button>

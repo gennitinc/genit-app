@@ -2,6 +2,7 @@
 
 import { AvatarDisplay } from "@/components/ui/avatar-display";
 import ShinyText from "@/components/ui/shiny-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 // import ShinyText from "@/components/ui/shiny-text";
 
@@ -14,12 +15,13 @@ export function AIThinkingContent({
   className,
   status,
 }: AIThinkingContentProps) {
+  const { t } = useLanguage();
   return (
     <div className={`space-y-2 ${className ?? ""}`}>
       <div className='flex items-center gap-2'>
         <AvatarDisplay
           variant='ai'
-          alt='AI Logo'
+          alt={t("AI Logo")}
           src='../../resources/images/genit2.png'
           fallback='../../resources/images/genit2.png'
         />

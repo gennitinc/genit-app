@@ -19,6 +19,7 @@ import { ZapIcon, Clock01Icon, WebhookIcon, PlayIcon, Mail01Icon, Task01Icon, Po
 import { IconSourceView } from "@/components/ui/icon-source";
 import { Handle, type NodeProps, Position } from "reactflow";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export const TRIGGER_ICONS: Record<TriggerSubtype, any> = {
   composio_event: ZapIcon,
@@ -87,6 +88,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
+  const { t: tUI } = useLanguage();
   const isEdit = data.isEditMode;
   const subtype = TRIGGER_SUBTYPES.find((t) => t.id === data.triggerType);
   const Icon = TRIGGER_ICONS[data.triggerType] ?? ZapIcon;
@@ -142,7 +144,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
             data.triggerType === "composio_event" &&
             data.composioStatus === "active" && (
               <span className='rounded bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-emerald-500 uppercase'>
-                Live
+                <LocalizedText text={"Live"} />
               </span>
             )}
         </div>
@@ -163,7 +165,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className={inputCls}
-                placeholder='Node name'
+                placeholder={tUI("Node name")}
               />
             </div>
 
@@ -346,7 +348,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                     data.onNodeDataChange(id, { filterValue: e.target.value })
                   }
                   className={inputCls}
-                  placeholder='Leave empty to match all'
+                  placeholder={tUI("Leave empty to match all")}
                 />
               </div>
             )}
@@ -367,7 +369,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                       })
                     }
                     className={inputCls}
-                    placeholder='sender@example.com'
+                    placeholder={tUI("sender@example.com")}
                   />
                 </div>
                 <div>
@@ -381,7 +383,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                       data.onNodeDataChange(id, { filterValue: e.target.value })
                     }
                     className={inputCls}
-                    placeholder='e.g. invoice'
+                    placeholder={tUI("e.g. invoice")}
                   />
                 </div>
               </>
@@ -399,7 +401,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                     data.onNodeDataChange(id, { filterValue: e.target.value })
                   }
                   className={inputCls}
-                  placeholder='List name'
+                  placeholder={tUI("List name")}
                 />
               </div>
             )}
@@ -463,7 +465,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                 <button
                   onClick={() => data.onTestRun!(id)}
                   disabled={data.isTesting}
-                  title='Simulate the complete workflow without generating, publishing, or using credits'
+                  title={tUI("Simulate the complete workflow without generating, publishing, or using credits")}
                   className={cn(
                     "flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-[background-color,border-color,transform] duration-150 active:scale-[0.97]",
                     "border-blue-200 bg-blue-50 text-blue-600 hover:bg-blue-100 dark:border-blue-800/50 dark:bg-blue-900/20 dark:text-blue-400 dark:hover:bg-blue-900/40",
@@ -483,7 +485,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
         ) : (
           <div className='space-y-1.5'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
             <div className='space-y-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] text-zinc-600 dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <div className='flex items-center gap-1.5'>

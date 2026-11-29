@@ -26,6 +26,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Settings02Icon, CalendarCheckIn01Icon, Clock01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function PipelineBoard({
   leads,
@@ -72,13 +74,12 @@ export function PipelineBoard({
   if (!leads.length && !searching)
     return (
       <div className='border-t py-16'>
-        <h2 className='text-base font-semibold'>No leads yet</h2>
+        <h2 className='text-base font-semibold'><LocalizedText text={"No leads yet"} /></h2>
         <p className='text-muted-foreground mt-1 max-w-lg text-sm'>
-          New conversations in your inbox, website form submissions and Meta lead ads land here automatically.
-          Pick your industry and connect a calendar so Genit can qualify enquiries and book them in.
+          <LocalizedText text={"New conversations in your inbox, website form submissions and Meta lead ads land here automatically. Pick your industry and connect a calendar so Genit can qualify enquiries and book them in."} />
         </p>
         <Button className='mt-5' onClick={onSetup}>
-          <HugeiconsIcon icon={Settings02Icon} /> Set up the sales agent
+          <HugeiconsIcon icon={Settings02Icon} />{" "}<LocalizedText text={"Set up the sales agent"} />
         </Button>
       </div>
     );
@@ -147,6 +148,7 @@ export function PipelineBoard({
 }
 
 function LeadCard({ lead, onOpen }: { lead: PipelineLead; onOpen: () => void }) {
+  const { t } = useLanguage();
   const stage = leadStage(lead);
   const answered = Object.keys(lead.qualification?.answers || {}).length;
   const missing = lead.qualification?.missing?.length || 0;
@@ -166,7 +168,7 @@ function LeadCard({ lead, onOpen }: { lead: PipelineLead; onOpen: () => void }) 
         {lead.score > 0 && (
           <span
             className='text-muted-foreground shrink-0 text-[11px] tabular-nums'
-            title='Lead score from qualification answers and intent'
+            title={t("Lead score from qualification answers and intent")}
           >
             {lead.score}
           </span>
@@ -185,21 +187,21 @@ function LeadCard({ lead, onOpen }: { lead: PipelineLead; onOpen: () => void }) 
         ) : (
           (answered > 0 || missing > 0) &&
           !["won", "lost"].includes(stage) && (
-            <span title='Qualifying questions answered'>
+            <span title={t("Qualifying questions answered")}>
               {answered}/{answered + missing} answered
             </span>
           )
         )}
         {lead.followUp?.nextAt && (
-          <span className='inline-flex items-center gap-1' title='Next automatic follow-up'>
+          <span className='inline-flex items-center gap-1' title={t("Next automatic follow-up")}>
             <HugeiconsIcon icon={Clock01Icon} className='size-3' />
             {relativeTime(lead.followUp.nextAt)}
           </span>
         )}
         {lead.dealValue ? <span className='tabular-nums'>{formatMoney(lead.dealValue, lead.currency)}</span> : null}
         {lead.agentSkippedReason === "plan_limit" && (
-          <span className='text-red-600 dark:text-red-400' title='Over this month’s AI lead limit for your plan'>
-            Not worked by AI
+          <span className='text-red-600 dark:text-red-400' title={t("Over this month’s AI lead limit for your plan")}>
+            <LocalizedText text={"Not worked by AI"} />
           </span>
         )}
       </div>

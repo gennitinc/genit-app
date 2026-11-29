@@ -25,6 +25,8 @@ import { presenterApi } from "@/utils/inspire-api";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon, Delete02Icon, PlusSignIcon, Upload01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface PresenterSelectorProps {
   selectedPresenter: Presenter | null;
@@ -45,6 +47,7 @@ function PresenterCard({
   onDelete?: () => void;
   showDelete?: boolean;
 }) {
+  const { t } = useLanguage();
   const imageUrl = presenter.imageUrl || presenter.image;
   return (
     <div className='group relative'>
@@ -82,7 +85,7 @@ function PresenterCard({
             onDelete();
           }}
           className='absolute top-1.5 left-1.5 flex h-6 w-6 items-center justify-center rounded bg-white/90 text-neutral-600 opacity-0 backdrop-blur-sm transition-colors group-hover:opacity-100 hover:text-red-600 dark:bg-neutral-800/90 dark:text-neutral-400 dark:hover:text-red-400'
-          title='Delete avatar'
+          title={t("Delete avatar")}
         >
           <HugeiconsIcon icon={Delete02Icon} className='h-3 w-3' />
         </button>
@@ -144,6 +147,7 @@ export function PresenterSelector({
   onSelectPresenter,
   onDrawerClose,
 }: PresenterSelectorProps) {
+  const { t: tUI } = useLanguage();
   const { user } = useUserContext();
   const isAuthenticated = !!user;
   const [activeTab, setActiveTab] = useState<
@@ -180,8 +184,8 @@ export function PresenterSelector({
       } catch (error) {
         console.error("Error fetching presenters:", error);
         toast({
-          title: "Error",
-          description: "Failed to load presenters. Please try again.",
+          title: translateUI("Error"),
+          description: translateUI("Failed to load presenters. Please try again."),
           variant: "destructive",
         });
       } finally {
@@ -234,8 +238,8 @@ export function PresenterSelector({
           }
 
           toast({
-            title: "Error",
-            description: "Failed to load your avatars. Please try again.",
+            title: translateUI("Error"),
+            description: translateUI("Failed to load your avatars. Please try again."),
             variant: "destructive",
           });
 
@@ -294,20 +298,20 @@ export function PresenterSelector({
         }
 
         toast({
-          title: "Success",
-          description: "Avatar deleted successfully",
+          title: translateUI("Success"),
+          description: translateUI("Avatar deleted successfully"),
         });
       } else {
         toast({
-          title: "Error",
-          description: "Failed to delete avatar",
+          title: translateUI("Error"),
+          description: translateUI("Failed to delete avatar"),
           variant: "destructive",
         });
       }
     } catch (error: any) {
       console.error("Error deleting presenter:", error);
       toast({
-        title: "Error",
+        title: translateUI("Error"),
         description:
           error?.response?.data?.message ||
           "Failed to delete avatar. Please try again.",
@@ -321,8 +325,8 @@ export function PresenterSelector({
 
     if (!isAuthenticated) {
       toast({
-        title: "Authentication required",
-        description: "Please sign in to upload avatars",
+        title: translateUI("Authentication required"),
+        description: translateUI("Please sign in to upload avatars"),
         variant: "destructive",
       });
       return;
@@ -346,8 +350,8 @@ export function PresenterSelector({
 
     if (!avatarName.trim()) {
       toast({
-        title: "Validation error",
-        description: "Please provide a name for your avatar",
+        title: translateUI("Validation error"),
+        description: translateUI("Please provide a name for your avatar"),
         variant: "destructive",
       });
       return;
@@ -379,8 +383,8 @@ export function PresenterSelector({
 
         onSelectPresenter(newPresenter);
         toast({
-          title: "Success",
-          description: "Avatar uploaded successfully",
+          title: translateUI("Success"),
+          description: translateUI("Avatar uploaded successfully"),
         });
 
         // Reset form
@@ -395,7 +399,7 @@ export function PresenterSelector({
     } catch (error: any) {
       console.error("Error uploading avatar:", error);
       toast({
-        title: "Upload failed",
+        title: translateUI("Upload failed"),
         description:
           error?.response?.data?.message || "Failed to upload avatar",
         variant: "destructive",
@@ -876,7 +880,7 @@ export function PresenterSelector({
                     <div className='h-16 w-16 overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-800'>
                       <img
                         src={filePreview}
-                        alt='Preview'
+                        alt={tUI("Preview")}
                         className='h-full max-h-full w-full max-w-full object-cover'
                       />
                     </div>
@@ -889,7 +893,7 @@ export function PresenterSelector({
                         type='text'
                         value={avatarName}
                         onChange={(e) => setAvatarName(e.target.value)}
-                        placeholder='e.g., John, Sarah'
+                        placeholder={tUI("e.g., John, Sarah")}
                         className='w-full rounded-lg border border-neutral-300 bg-neutral-100 px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-500 focus:border-transparent focus:ring-2 focus:ring-cyan-500 focus:outline-none dark:border-neutral-600 dark:bg-neutral-800 dark:text-white'
                         disabled={uploading}
                       />

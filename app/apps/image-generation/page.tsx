@@ -44,6 +44,8 @@ import { IconSourceView, type IconSource } from "@/components/ui/icon-source";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 export type ImageStyle =
   | "realistic"
@@ -53,6 +55,7 @@ export type ImageStyle =
   | "watercolor"
   | "threeDRrender";
 function ImageGenerationPage() {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const { user } = useUserContext();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -151,7 +154,7 @@ function ImageGenerationPage() {
         }
       } catch (error: any) {
         console.error("Error fetching project:", error);
-        toast("Could not load project data");
+        toast(translateUI("Could not load project data"));
       } finally {
         setLoadingProject(false);
       }
@@ -203,12 +206,12 @@ function ImageGenerationPage() {
 
   const handleGenerate = async () => {
     if (!prompt.trim()) {
-      toast("Please enter a prompt");
+      toast(translateUI("Please enter a prompt"));
       return;
     }
 
     if (!selectedImageModel) {
-      toast("Please select an image model");
+      toast(translateUI("Please select an image model"));
       return;
     }
 
@@ -274,7 +277,7 @@ function ImageGenerationPage() {
       const creditsRemaining = user?.creditsRemaining ?? 0;
       if (String(error?.message || "").toLowerCase().includes("insufficient credits")) {
         const isBasic = String(user?.userPlan) === "Basic";
-        toast.error(`Low Credits`, {
+        toast.error(translateUI("Low Credits"), {
           description: `You have ${creditsRemaining} credits remaining.`,
           action: {
             label: isBasic ? "Upgrade" : "Buy Credits",
@@ -283,7 +286,7 @@ function ImageGenerationPage() {
           },
         });
       } else {
-        toast.error(error.message || "Generation failed");
+        toast.error(error.message || translateUI("Generation failed"));
       }
     } finally {
       setIsGenerating(false);
@@ -361,7 +364,7 @@ function ImageGenerationPage() {
                           )}
                         >
                           <IconSourceView icon={t.icon} size={14} />
-                          {t.label}
+                          <LocalizedText text={t.label} />
                         </button>
                       ))}
                     </div>
@@ -423,7 +426,7 @@ function ImageGenerationPage() {
                       onChange={setPrompt}
                       onSubmit={handleGenerate}
                       isGenerating={isGenerating}
-                      placeholder='Describe your image...'
+                      placeholder={tUI("Describe your image...")}
                       minHeight='50px'
                       modelSelector={
                         <ModelSelector
@@ -602,7 +605,7 @@ function ImageGenerationPage() {
                             )}
                           >
                             <span className='text-xs font-medium text-white'>
-                              {style.label}
+                              <LocalizedText text={style.label} />
                             </span>
                           </div>
                         </button>
@@ -713,7 +716,7 @@ function ImageGenerationPage() {
                       )}
                     >
                       <IconSourceView icon={t.icon} size={14} />
-                      {t.label}
+                      <LocalizedText text={t.label} />
                     </button>
                   ))}
                 </div>

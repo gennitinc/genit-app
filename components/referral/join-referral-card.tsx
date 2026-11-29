@@ -11,6 +11,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface JoinReferralCardProps {
   onJoinSuccess: () => void;
@@ -21,6 +24,7 @@ export function JoinReferralCard({
   onJoinSuccess,
   headingLevel = "h2",
 }: JoinReferralCardProps) {
+  const { t: tUI } = useLanguage();
   const Heading = headingLevel;
   const [joining, setJoining] = useState(false);
   const { user } = useUserContext();
@@ -28,8 +32,8 @@ export function JoinReferralCard({
 
   const handleJoinReferralProgram = async () => {
     if (!user) {
-      toast.info("Please sign in to join the referral program", {
-        description: "Redirecting to sign in...",
+      toast.info(translateUI("Please sign in to join the referral program"), {
+        description: translateUI("Redirecting to sign in..."),
       });
       router.push(hostHref("/signin"));
       return;
@@ -46,9 +50,9 @@ export function JoinReferralCard({
       );
 
       if (response.status === 200 || response.status === 201) {
-        toast.success("Welcome to the Creators Program!", {
+        toast.success(translateUI("Welcome to the Creators Program!"), {
           description:
-            "You've successfully joined. Start earning by sharing your unique link!",
+            translateUI("You've successfully joined. Start earning by sharing your unique link!"),
         });
         onJoinSuccess();
       }
@@ -56,8 +60,8 @@ export function JoinReferralCard({
       console.error("Failed to join referral program:", error);
 
       if (error?.response?.status === 401 || error?.response?.status === 403) {
-        toast.error("Please sign in to join the referral program", {
-          description: "Redirecting to sign in...",
+        toast.error(translateUI("Please sign in to join the referral program"), {
+          description: translateUI("Redirecting to sign in..."),
         });
         router.push(hostHref("/signin"));
         return;
@@ -65,7 +69,7 @@ export function JoinReferralCard({
 
       toast.error(
         error?.response?.data?.message ||
-          "Failed to join referral program. Please try again."
+          translateUI("Failed to join referral program. Please try again.")
       );
     } finally {
       setJoining(false);
@@ -95,13 +99,11 @@ export function JoinReferralCard({
       <div className='mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24'>
         <div className='max-w-3xl space-y-6'>
           <Heading className='text-3xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-white'>
-            Genit Creators Program
+            <LocalizedText text={"Genit Creators Program"} />
           </Heading>
 
           <p className='text-base leading-8 text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400'>
-            If you make content for founders, marketers, or small businesses, or
-            you recommend tools to clients, you can earn a recurring share of
-            the subscriptions you refer.
+            <LocalizedText text={"If you make content for founders, marketers, or small businesses, or you recommend tools to clients, you can earn a recurring share of the subscriptions you refer."} />
           </p>
 
           <div className='flex flex-wrap items-center gap-4 pt-2'>
@@ -114,11 +116,11 @@ export function JoinReferralCard({
               {joining ? (
                 <div className='flex items-center gap-2'>
                   <Loading size={18} />
-                  <span>Joining...</span>
+                  <span><LocalizedText text={"Joining..."} /></span>
                 </div>
               ) : (
                 <div className='flex items-center gap-2'>
-                  <span>Join the program</span>
+                  <span><LocalizedText text={"Join the program"} /></span>
                   <HugeiconsIcon icon={ArrowRight02Icon} className='size-4' />
                 </div>
               )}
@@ -128,7 +130,7 @@ export function JoinReferralCard({
               href={hostHref("/legal/terms-of-service")}
               className='inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white'
             >
-              <span>Read the terms</span>
+              <span><LocalizedText text={"Read the terms"} /></span>
               <span>→</span>
             </Link>
           </div>
@@ -138,13 +140,13 @@ export function JoinReferralCard({
           <img
             className='h-auto max-h-[520px] w-full object-cover'
             src='https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'
-            alt='Creator filming content in a studio'
+            alt={tUI("Creator filming content in a studio")}
           />
         </figure>
 
         <div className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white'>
-            How it works
+            <LocalizedText text={"How it works"} />
           </h2>
 
           <ol className='mt-8 grid grid-cols-1 gap-8 md:grid-cols-3'>
@@ -154,10 +156,10 @@ export function JoinReferralCard({
                   {index + 1}
                 </span>
                 <h3 className='mt-4 font-semibold text-neutral-950 dark:text-white'>
-                  {step.title}
+                  <LocalizedText text={step.title} />
                 </h3>
                 <p className='mt-2 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                  {step.description}
+                  <LocalizedText text={step.description} />
                 </p>
               </li>
             ))}
@@ -168,24 +170,23 @@ export function JoinReferralCard({
           <img
             className='h-auto max-h-[460px] w-full object-cover'
             src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'
-            alt='Group of people collaborating around a laptop'
+            alt={tUI("Group of people collaborating around a laptop")}
           />
         </figure>
 
         <div className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white'>
-            Who it&apos;s for
+            <LocalizedText text={"Who it&apos;s for"} />
           </h2>
           <ul className='mt-6 space-y-3 text-sm leading-7 text-neutral-700 dark:text-neutral-300'>
             <li className='border-l border-neutral-300 ps-4 dark:border-neutral-700'>
-              YouTubers, newsletter writers, and educators who cover marketing
-              or AI tools
+              <LocalizedText text={"YouTubers, newsletter writers, and educators who cover marketing or AI tools"} />
             </li>
             <li className='border-l border-neutral-300 ps-4 dark:border-neutral-700'>
-              Agencies and freelancers who set up tools for clients
+              <LocalizedText text={"Agencies and freelancers who set up tools for clients"} />
             </li>
             <li className='border-l border-neutral-300 ps-4 dark:border-neutral-700'>
-              Existing Genit users who want to recommend it to people they know
+              <LocalizedText text={"Existing Genit users who want to recommend it to people they know"} />
             </li>
           </ul>
         </div>

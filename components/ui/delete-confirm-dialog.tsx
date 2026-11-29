@@ -11,6 +11,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Alert02Icon, Loading03Icon } from "@hugeicons/core-free-icons";
 import type { ReactNode } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 export function DeleteConfirmDialog({
   open,
@@ -42,7 +43,7 @@ export function DeleteConfirmDialog({
           </div>
           <div className='text-center md:text-left'>
             <AlertDialogTitle className='text-base font-bold text-zinc-950 dark:text-white'>
-              Warning!
+              <LocalizedText text={"Warning!"} />
             </AlertDialogTitle>
             <AlertDialogDescription className='mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400'>
               {description}
@@ -66,7 +67,7 @@ export function DeleteConfirmDialog({
             disabled={loading}
             className='mt-0 h-11 w-full rounded-xl border-0 bg-zinc-100 px-4 font-semibold text-zinc-800 transition-transform duration-150 hover:bg-zinc-200 active:scale-[0.97] md:h-9 md:w-auto dark:bg-white/10 dark:text-zinc-200 dark:hover:bg-white/15'
           >
-            Cancel
+            <LocalizedText text={"Cancel"} />
           </AlertDialogCancel>
         </div>
       </AlertDialogContent>

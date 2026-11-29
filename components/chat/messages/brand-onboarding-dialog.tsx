@@ -17,6 +17,7 @@ import { apiResponse } from "@/utils/apiResponse";
 import { GradientFrame } from "@/utils/gradient-frame";
 import { toast } from "sonner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 const STEP_ORDER: OnboardingStep[] = ["import", "dna", "questions"];
 
@@ -275,7 +276,7 @@ export function BrandOnboardingDialog({
       setStep("questions");
     } catch (err) {
       console.error("persist DNA failed", err);
-      toast.error("Could not save brand DNA. Try again.");
+      toast.error(translateUI("Could not save brand DNA. Try again."));
     }
   }, [brand, persist, isCreateOrg, isEditOrg]);
 
@@ -294,7 +295,7 @@ export function BrandOnboardingDialog({
           // Caller owns the success toast/close — they know if creation succeeded.
         } else if (isEditOrg) {
           await persistOrg(finalBrand);
-          toast.success("Brand identity saved!");
+          toast.success(translateUI("Brand identity saved!"));
           onOpenChange(false);
         } else {
           await persist({
@@ -303,7 +304,7 @@ export function BrandOnboardingDialog({
             onboardingCompleted: true,
           });
           await fetchCurrentUser();
-          toast.success("Brand identity saved!");
+          toast.success(translateUI("Brand identity saved!"));
           onOpenChange(false);
         }
       } catch (err: any) {
@@ -312,10 +313,10 @@ export function BrandOnboardingDialog({
           toast.error(
             err?.response?.data?.message ||
               err?.message ||
-              "Could not create organization. Try again."
+              translateUI("Could not create organization. Try again.")
           );
         } else {
-          toast.error("Could not save brand. Try again.");
+          toast.error(translateUI("Could not save brand. Try again."));
         }
       } finally {
         setIsSubmitting(false);

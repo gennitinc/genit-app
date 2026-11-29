@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Search01Icon, PlusSignIcon, ZapIcon, TranslateIcon, Delete02Icon, PlayIcon, PauseIcon, SquareIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 // --- Types ---
 interface TTSSection {
@@ -142,6 +144,7 @@ const MOCK_SECTIONS: TTSSection[] = [
 ];
 
 function TextToSpeechPage() {
+  const { t: tUI } = useLanguage();
   const [sections, setSections] = useState<TTSSection[]>(MOCK_SECTIONS);
   const [activeSectionId, setActiveSectionId] = useState<string>("s3");
 
@@ -169,7 +172,7 @@ function TextToSpeechPage() {
           <div className='relative'>
             <HugeiconsIcon icon={Search01Icon} className='absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]' />
             <Input
-              placeholder='Search all projects'
+              placeholder={tUI("Search all projects")}
               className='h-10 border-none bg-[#F3F4F6] pl-10 text-sm placeholder:text-[#9CA3AF] dark:bg-[#1F2937]'
             />
           </div>
@@ -178,7 +181,7 @@ function TextToSpeechPage() {
             variant='outline'
             className='h-10 w-full justify-between border-[#E5E7EB] bg-white text-sm font-medium hover:bg-[#F9FAFB] dark:border-[#1F2937] dark:bg-[#111318] dark:hover:bg-[#1F2937]'
           >
-            Create New Project
+            <LocalizedText text={"Create New Project"} />
             <HugeiconsIcon icon={PlusSignIcon} className='h-4 w-4' />
           </Button>
 
@@ -199,7 +202,7 @@ function TextToSpeechPage() {
                   {project.description}
                 </p>
                 <div className='flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#9CA3AF]'>
-                  <span>{project.sections} Sections</span>
+                  <span>{project.sections}{" "}<LocalizedText text={"Sections"} /></span>
                   <span>{project.size}</span>
                   <span>{project.duration}</span>
                 </div>
@@ -212,20 +215,19 @@ function TextToSpeechPage() {
             <div className='rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-4 shadow-sm dark:border-[#2D3139] dark:bg-[#1C1F26]'>
               <div className='mb-3 flex items-center justify-between'>
                 <h4 className='flex items-center gap-1 text-sm font-bold text-[#1F2937] dark:text-white'>
-                  Running on Fumes! ⚡
+                  <LocalizedText text={"Running on Fumes! ⚡"} />
                 </h4>
                 <div className='flex items-center gap-1 rounded border border-[#9D4EDD]/20 bg-[#9D4EDD]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#9D4EDD]'>
                   <HugeiconsIcon icon={ZapIcon} className='h-3 w-3 fill-current' />
-                  Starter Plan
+                  <LocalizedText text={"Starter Plan"} />
                 </div>
               </div>
               <p className='mb-4 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]'>
-                Just{" "}
+                <LocalizedText text={"Just"} />{" "}
                 <span className='font-bold text-[#1F2937] dark:text-white'>
-                  3000 points
+                  <LocalizedText text={"3000 points"} />
                 </span>{" "}
-                left from your <span className='font-bold'>5000 limit</span>.
-                Boost with Pro to keep things rolling!
+                <LocalizedText text={"left from your"} />{" "}<span className='font-bold'><LocalizedText text={"5000 limit"} /></span><LocalizedText text={". Boost with Pro to keep things rolling!"} />
               </p>
 
               <div className='mb-4 flex h-3 gap-1'>
@@ -243,7 +245,7 @@ function TextToSpeechPage() {
               </div>
 
               <Button className='h-10 w-full rounded-lg border border-[#E5E7EB] bg-white text-sm text-[#1F2937] shadow-none hover:bg-[#F9FAFB] dark:border-[#2D3139] dark:bg-[#111318] dark:text-white dark:hover:bg-[#1F2937]'>
-                See Pricing Plans
+                <LocalizedText text={"See Pricing Plans"} />
               </Button>
             </div>
           </div>
@@ -256,7 +258,7 @@ function TextToSpeechPage() {
               <div key={section.id} className='group flex flex-col gap-3'>
                 <div className='flex items-center justify-between px-2'>
                   <span className='text-[12px] font-medium tracking-wider text-[#9CA3AF] uppercase'>
-                    {section.label}
+                    <LocalizedText text={section.label} />
                   </span>
                   <div className='flex items-center gap-4'>
                     <div className='flex items-center gap-2 rounded-full bg-[#F3F4F6] px-3 py-1.5 dark:bg-[#1C1F26]'>
@@ -304,7 +306,7 @@ function TextToSpeechPage() {
                         )
                       );
                     }}
-                    placeholder='Type or paste your text here...'
+                    placeholder={tUI("Type or paste your text here...")}
                   />
 
                   {activeSectionId === section.id && (
@@ -329,7 +331,7 @@ function TextToSpeechPage() {
                 className='flex h-11 gap-2 rounded-full border-[#E5E7EB] bg-white px-6 font-semibold shadow-sm transition-all hover:scale-105 hover:bg-[#F9FAFB] active:scale-95 dark:border-[#1F2937] dark:bg-[#111318] dark:hover:bg-[#1F2937]'
               >
                 <HugeiconsIcon icon={PlusSignIcon} className='h-4 w-4' />
-                Add New Section
+                <LocalizedText text={"Add New Section"} />
               </Button>
             </div>
           </div>
@@ -359,19 +361,19 @@ function TextToSpeechPage() {
                 className='flex h-10 flex-1 gap-2 rounded-lg border-[#E5E7EB] bg-white text-xs font-semibold dark:border-[#1F2937] dark:bg-[#111318]'
               >
                 <HugeiconsIcon icon={PlayIcon} className='h-4 w-4 fill-current text-[#1F2937] dark:text-white' />{" "}
-                Play
+                <LocalizedText text={"Play"} />
               </Button>
               <Button
                 variant='outline'
                 className='flex h-10 flex-1 gap-2 rounded-lg border-[#E5E7EB] bg-white text-xs font-semibold text-[#6B7280] dark:border-[#1F2937] dark:bg-[#111318]'
               >
-                <HugeiconsIcon icon={PauseIcon} className='h-4 w-4' /> Pause
+                <HugeiconsIcon icon={PauseIcon} className='h-4 w-4' />{" "}<LocalizedText text={"Pause"} />
               </Button>
               <Button
                 variant='outline'
                 className='flex h-10 flex-1 gap-2 rounded-lg border-[#E5E7EB] bg-white text-xs font-semibold text-[#6B7280] dark:border-[#1F2937] dark:bg-[#111318]'
               >
-                <HugeiconsIcon icon={SquareIcon} className='h-4 w-4 fill-current' /> Stop
+                <HugeiconsIcon icon={SquareIcon} className='h-4 w-4 fill-current' />{" "}<LocalizedText text={"Stop"} />
               </Button>
             </div>
           </div>
@@ -379,7 +381,7 @@ function TextToSpeechPage() {
           <div className='flex flex-col gap-6 border-t border-[#F3F4F6] pt-6 font-sans dark:border-[#1F2937]'>
             <div className='space-y-4'>
               <label className='text-[12px] font-bold tracking-wider text-[#6B7280] uppercase'>
-                Voice Settings
+                <LocalizedText text={"Voice Settings"} />
               </label>
 
               <div className='grid grid-cols-2 gap-3'>
@@ -387,12 +389,12 @@ function TextToSpeechPage() {
                   <SelectTrigger className='h-11 rounded-xl border-none bg-[#F9FAFB] px-4 text-[13px] font-medium text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
                     <div className='flex items-center gap-2'>
                       <div className='h-5 w-5 rounded-full bg-gradient-to-tr from-pink-500 to-orange-400' />
-                      <SelectValue placeholder='Voice' />
+                      <SelectValue placeholder={tUI("Voice")} />
                     </div>
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='chris'>Chris (Male)</SelectItem>
-                    <SelectItem value='jamie'>Jamie (Male)</SelectItem>
+                    <SelectItem value='chris'><LocalizedText text={"Chris (Male)"} /></SelectItem>
+                    <SelectItem value='jamie'><LocalizedText text={"Jamie (Male)"} /></SelectItem>
                   </SelectContent>
                 </Select>
 
@@ -400,19 +402,19 @@ function TextToSpeechPage() {
                   <SelectTrigger className='h-11 rounded-xl border-none bg-[#F9FAFB] px-4 text-center text-[13px] font-medium text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
                     <div className='flex items-center gap-2'>
                       <span className='text-base'>🧐</span>
-                      <SelectValue placeholder='Style' />
+                      <SelectValue placeholder={tUI("Style")} />
                     </div>
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='thoughtful'>Thoughtful</SelectItem>
-                    <SelectItem value='casual'>Casual</SelectItem>
+                    <SelectItem value='thoughtful'><LocalizedText text={"Thoughtful"} /></SelectItem>
+                    <SelectItem value='casual'><LocalizedText text={"Casual"} /></SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className='space-y-4 pt-2'>
                 <div className='flex items-center justify-between text-[12px] font-medium'>
-                  <span>Voice Pitch</span>
+                  <span><LocalizedText text={"Voice Pitch"} /></span>
                   <span className='rounded bg-[#F3F4F6] px-1.5 py-0.5 text-[#6B7280] dark:bg-[#1C1F26]'>
                     75%
                   </span>
@@ -425,7 +427,7 @@ function TextToSpeechPage() {
                 />
 
                 <div className='flex items-center justify-between pt-2 text-[12px] font-medium'>
-                  <span>Voice Speed</span>
+                  <span><LocalizedText text={"Voice Speed"} /></span>
                   <Select defaultValue='0.75'>
                     <SelectTrigger className='h-8 w-20 rounded-lg border-none bg-[#F9FAFB] px-2 py-0 text-[12px] font-bold text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
                       <SelectValue placeholder='1.0X' />
@@ -442,25 +444,25 @@ function TextToSpeechPage() {
 
             <div className='space-y-4 pt-2'>
               <label className='text-[12px] font-bold tracking-wider text-[#6B7280] uppercase'>
-                Language and Translations
+                <LocalizedText text={"Language and Translations"} />
               </label>
               <div className='grid grid-cols-2 gap-3'>
                 <Select defaultValue='en'>
                   <SelectTrigger className='h-11 rounded-xl border-none bg-[#F9FAFB] text-[13px] font-medium text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
-                    <SelectValue placeholder='Language' />
+                    <SelectValue placeholder={tUI("Language")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='en'>English</SelectItem>
-                    <SelectItem value='fr'>French</SelectItem>
+                    <SelectItem value='en'><LocalizedText text={"English"} /></SelectItem>
+                    <SelectItem value='fr'><LocalizedText text={"French"} /></SelectItem>
                   </SelectContent>
                 </Select>
                 <Select defaultValue='us'>
                   <SelectTrigger className='h-11 rounded-xl border-none bg-[#F9FAFB] text-[13px] font-medium text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
-                    <SelectValue placeholder='Accent' />
+                    <SelectValue placeholder={tUI("Accent")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='us'>American</SelectItem>
-                    <SelectItem value='uk'>British</SelectItem>
+                    <SelectItem value='us'><LocalizedText text={"American"} /></SelectItem>
+                    <SelectItem value='uk'><LocalizedText text={"British"} /></SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -473,14 +475,14 @@ function TextToSpeechPage() {
                   htmlFor='translate'
                   className='cursor-pointer text-[12px] font-medium text-[#6B7280]'
                 >
-                  Translate section
+                  <LocalizedText text={"Translate section"} />
                 </label>
               </div>
             </div>
 
             <div className='space-y-4 pt-2'>
               <div className='flex items-center justify-between text-[12px] font-bold tracking-wider text-[#6B7280] uppercase'>
-                <span>Audio Volume</span>
+                <span><LocalizedText text={"Audio Volume"} /></span>
                 <span className='text-[11px] font-medium normal-case opacity-70'>
                   47%
                 </span>
@@ -502,20 +504,20 @@ function TextToSpeechPage() {
               <div className='grid grid-cols-2 gap-3'>
                 <Select defaultValue='none'>
                   <SelectTrigger className='h-11 rounded-xl border-none bg-[#F9FAFB] text-[13px] font-medium text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
-                    <SelectValue placeholder='Music Backdrop' />
+                    <SelectValue placeholder={tUI("Music Backdrop")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='none'>Music Backdrop</SelectItem>
-                    <SelectItem value='lofi'>Lofi Chill</SelectItem>
+                    <SelectItem value='none'><LocalizedText text={"Music Backdrop"} /></SelectItem>
+                    <SelectItem value='lofi'><LocalizedText text={"Lofi Chill"} /></SelectItem>
                   </SelectContent>
                 </Select>
                 <Select defaultValue='mp3'>
                   <SelectTrigger className='h-11 rounded-xl border-none bg-[#F9FAFB] text-[13px] font-medium text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
-                    <SelectValue placeholder='Format' />
+                    <SelectValue placeholder={tUI("Format")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='mp3'>Audio Format</SelectItem>
-                    <SelectItem value='wav'>WAV</SelectItem>
+                    <SelectItem value='mp3'><LocalizedText text={"Audio Format"} /></SelectItem>
+                    <SelectItem value='wav'><LocalizedText text={"WAV"} /></SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -523,37 +525,37 @@ function TextToSpeechPage() {
 
             <div className='mt-2 space-y-4 pt-6'>
               <label className='text-[12px] font-bold tracking-wider text-[#6B7280] uppercase'>
-                Export Audio
+                <LocalizedText text={"Export Audio"} />
               </label>
               <div className='grid grid-cols-2 gap-3'>
                 <Select defaultValue='medium'>
                   <SelectTrigger className='h-11 rounded-xl border-none bg-[#F9FAFB] text-[13px] font-medium text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
-                    <SelectValue placeholder='Quality' />
+                    <SelectValue placeholder={tUI("Quality")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='medium'>Medium (360Kps)</SelectItem>
-                    <SelectItem value='high'>High (480Kps)</SelectItem>
+                    <SelectItem value='medium'><LocalizedText text={"Medium (360Kps)"} /></SelectItem>
+                    <SelectItem value='high'><LocalizedText text={"High (480Kps)"} /></SelectItem>
                   </SelectContent>
                 </Select>
                 <Select defaultValue='mp3'>
                   <SelectTrigger className='h-11 rounded-xl border-none bg-[#F9FAFB] text-[13px] font-medium text-[#1F2937] dark:bg-[#1C1F26] dark:text-white'>
-                    <SelectValue placeholder='MP3' />
+                    <SelectValue placeholder={tUI("MP3")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value='mp3'>MP3</SelectItem>
-                    <SelectItem value='wav'>WAV</SelectItem>
+                    <SelectItem value='mp3'><LocalizedText text={"MP3"} /></SelectItem>
+                    <SelectItem value='wav'><LocalizedText text={"WAV"} /></SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <Button className='flex h-12 w-full gap-2 rounded-xl border border-[#E5E7EB] bg-white font-semibold text-[#1F2937] shadow-sm hover:bg-[#F9FAFB] dark:border-[#2D3139] dark:bg-[#1C1F26] dark:text-white dark:hover:bg-[#32363F]'>
-                Export The Future of AI in Everyday Life
+                <LocalizedText text={"Export The Future of AI in Everyday Life"} />
               </Button>
               <div className='flex items-center justify-center'>
                 <Button
                   variant='link'
                   className='flex gap-1.5 text-[12px] text-[#9CA3AF] no-underline transition-colors hover:text-[#1F2937] dark:hover:text-white'
                 >
-                  <HugeiconsIcon icon={PlayIcon} className='h-3 w-3 fill-current' /> Preview Audio
+                  <HugeiconsIcon icon={PlayIcon} className='h-3 w-3 fill-current' />{" "}<LocalizedText text={"Preview Audio"} />
                 </Button>
               </div>
             </div>

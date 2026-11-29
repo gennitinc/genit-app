@@ -60,6 +60,7 @@ import { toast } from "sonner";
 import { div } from "three/src/nodes/math/OperatorNode.js";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 interface TypewriterEffectProps {
   words: string[];
@@ -352,7 +353,7 @@ const IdeaItem = ({ item }: { item: IdeaItemData }) => {
       {item.badge && (
         <div className='absolute -top-1 -right-1 z-30'>
           <Badge className='border-none bg-[#FFCB0F] px-1.5 py-0 text-[9px] text-black shadow-sm'>
-            {item.badge}
+            <LocalizedText text={item.badge} />
           </Badge>
         </div>
       )}
@@ -367,6 +368,7 @@ const BrandIdentityDialog = ({
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
 }) => {
+  const { t } = useLanguage();
   const isMobileOrTablet = useMediaQuery("(max-width: 1023px)");
 
   const content = (
@@ -396,7 +398,7 @@ const BrandIdentityDialog = ({
           type='button'
           onClick={() => onOpenChange(false)}
           className='text-muted-foreground hover:text-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-black/5 dark:hover:bg-white/10'
-          aria-label='Close brand identity'
+          aria-label={t("Close brand identity")}
         >
           <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />
         </button>
@@ -501,7 +503,7 @@ export function IdeaSection() {
       setIsAutoModeDialogOpen(false);
     } catch (error) {
       console.error("Failed to enable auto mode", error);
-      toast.error("Could not turn on Genit Auto");
+      toast.error(translateUI("Could not turn on Genit Auto"));
     } finally {
       setIsEnablingAuto(false);
     }
@@ -604,7 +606,7 @@ export function IdeaSection() {
       });
       requestAnimationFrame(() => textareaRef.current?.focus());
     } catch (error: any) {
-      toast.error("Could not enhance prompt", {
+      toast.error(translateUI("Could not enhance prompt"), {
         description:
           error?.response?.data?.message ||
           error?.message ||
@@ -700,7 +702,7 @@ export function IdeaSection() {
           credits_remaining: creditsRemaining,
           user_plan: user?.userPlan,
         });
-        toast.error(`Low Credits`, {
+        toast.error(translateUI("Low Credits"), {
           description: `You have ${creditsRemaining} credits remaining.`,
           action: {
             label: isBasic ? "Upgrade" : "Buy Credits",
@@ -1037,7 +1039,7 @@ export function IdeaSection() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={referenceDesign}
-                    alt='Reference design'
+                    alt={t("Reference design")}
                     className='h-10 w-8 shrink-0 rounded object-cover'
                   />
                   <p className='min-w-0 flex-1 text-xs text-muted-foreground'>
@@ -1046,7 +1048,7 @@ export function IdeaSection() {
                   <button
                     type='button'
                     onClick={() => setSelectedFiles([])}
-                    aria-label='Remove reference design'
+                    aria-label={t("Remove reference design")}
                     className='rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
                   >
                     <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />
@@ -1309,7 +1311,7 @@ export function IdeaSection() {
                           <TooltipTrigger asChild>
                             <button
                               type='button'
-                              aria-label='Enhance with AI'
+                              aria-label={t("Enhance with AI")}
                               className='text-muted-foreground hover:text-foreground absolute top-1.5 right-1.5 z-10 inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-indigo-600/10 disabled:cursor-not-allowed disabled:opacity-50'
                               onClick={handleEnhancePrompt}
                               disabled={
@@ -1336,7 +1338,7 @@ export function IdeaSection() {
                       <button
                         className='focus-visible:ring-ring bg-secondary text-primary relative box-border inline-flex h-8 w-8 min-w-fit items-center justify-center gap-2 rounded-full !p-0 px-4 py-2 text-sm font-normal whitespace-nowrap shadow-[inset_0_0.5px_0_0_rgba(255,255,255,0.2),inset_0_0_0_0.5px_rgba(0,0,0,0.2),0_1px_2px_0_rgba(0,0,0,0.05)] brightness-100 transition-[background-color,opacity,color,filter] duration-150 ease-in-out focus-visible:ring-1 focus-visible:outline-none active:brightness-[0.65] disabled:cursor-not-allowed disabled:opacity-50 disabled:brightness-100 dark:shadow-[inset_0_0.5px_0_0_rgba(255,255,255,0.2),inset_0_0_0_0.5px_rgba(255,255,255,0.1),0_1px_2px_0_rgba(0,0,0,0.05)]'
                         type='button'
-                        aria-label='Attach files'
+                        aria-label={t("Attach files")}
                         onClick={() => fileInputRef.current?.click()}
                         disabled={isGenerating || isSubmitting}
                       >
@@ -1382,7 +1384,7 @@ export function IdeaSection() {
                               : "text-muted-foreground hover:text-foreground hover:bg-indigo-600 hover:bg-indigo-700/5 dark:hover:bg-white/5"
                           )}
                           type='button'
-                          aria-label='Brand settings'
+                          aria-label={t("Brand settings")}
                           onClick={() => {
                             setIsBrandSettingsOpen(!isBrandSettingsOpen);
                             trackFeatureUsed("idea_brand_settings_toggled", {

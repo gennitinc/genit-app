@@ -67,6 +67,8 @@ import "reactflow/dist/style.css";
 import { io } from "socket.io-client";
 import { toast } from "sonner";
 import React, { useCallback, useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 // Import edge types
 const nodeTypes: NodeTypes = {
@@ -128,6 +130,7 @@ const GenittWorkflow = ({
   slug?: string;
   embedMode?: boolean;
 }) => {
+  const { t: tUI } = useLanguage();
   const { focusedGenerationId, messages } = useProjectDesign();
   const router = useRouter();
   const [projectId, setProjectId] = useState<string | null>(null);
@@ -276,7 +279,7 @@ const GenittWorkflow = ({
           (e) => e.target === connection.target
         );
         if (incomingEdges.length >= 3) {
-          toast.error("Maximum of 3 inputs reached");
+          toast.error(translateUI("Maximum of 3 inputs reached"));
           return prevEdges;
         }
 
@@ -689,11 +692,11 @@ const GenittWorkflow = ({
 
       const dbId = node.data.dbId;
       if (!dbId) {
-        toast.error("Item must be saved to the brain before analysis");
+        toast.error(translateUI("Item must be saved to the brain before analysis"));
         return;
       }
 
-      toast.loading("Analyzing content...", { id: "analyze" });
+      toast.loading(translateUI("Analyzing content..."), { id: "analyze" });
       try {
         const res = await apiResponse.post(
           `/apps/workflow/items/${dbId}/analyze`,
@@ -701,7 +704,7 @@ const GenittWorkflow = ({
           { withCredentials: true }
         );
         if (res.data.success) {
-          toast.success("Analysis complete", { id: "analyze" });
+          toast.success(translateUI("Analysis complete"), { id: "analyze" });
           updateNodeData(nodeId, {
             analyzed: true,
             analysis: res.data.data,
@@ -709,7 +712,7 @@ const GenittWorkflow = ({
         }
       } catch (error: any) {
         console.error("Analysis failed:", error);
-        toast.error(error.response?.data?.message || "Analysis failed", {
+        toast.error(error.response?.data?.message || translateUI("Analysis failed"), {
           id: "analyze",
         });
       }
@@ -1208,7 +1211,7 @@ const GenittWorkflow = ({
                 onClick={memoizedHandleUndo}
                 disabled={historyIndex <= 0}
                 className='hover:bg-accent h-8 w-8 rounded-sm p-0 disabled:cursor-not-allowed disabled:opacity-50'
-                title='Undo (Ctrl+Z)'
+                title={tUI("Undo (Ctrl+Z)")}
               >
                 <HugeiconsIcon icon={Undo02Icon} className='h-4 w-4' />
               </Button>
@@ -1218,7 +1221,7 @@ const GenittWorkflow = ({
                 onClick={memoizedHandleRedo}
                 disabled={historyIndex >= history.length - 1}
                 className='hover:bg-accent h-8 w-8 rounded-sm p-0 disabled:cursor-not-allowed disabled:opacity-50'
-                title='Redo (Ctrl+Y)'
+                title={tUI("Redo (Ctrl+Y)")}
               >
                 <HugeiconsIcon icon={Redo02Icon} className='h-4 w-4' />
               </Button>
@@ -1228,7 +1231,7 @@ const GenittWorkflow = ({
                 size='sm'
                 onClick={() => reactFlowInstance?.zoomIn({ duration: 200 })}
                 className='hover:bg-accent h-8 w-8 rounded-sm p-0'
-                title='Zoom In'
+                title={tUI("Zoom In")}
               >
                 <HugeiconsIcon icon={PlusSignIcon} className='h-4 w-4' />
               </Button>
@@ -1237,7 +1240,7 @@ const GenittWorkflow = ({
                 size='sm'
                 onClick={() => reactFlowInstance?.zoomOut({ duration: 200 })}
                 className='hover:bg-accent h-8 w-8 rounded-sm p-0'
-                title='Zoom Out'
+                title={tUI("Zoom Out")}
               >
                 <HugeiconsIcon icon={MinusSignIcon} className='h-4 w-4' />
               </Button>
@@ -1248,7 +1251,7 @@ const GenittWorkflow = ({
                   reactFlowInstance?.fitView({ padding: 0.1, duration: 200 })
                 }
                 className='hover:bg-accent h-8 w-8 rounded-sm p-0'
-                title='Fit View'
+                title={tUI("Fit View")}
               >
                 <HugeiconsIcon icon={ArrowExpand01Icon} className='h-4 w-4' />
               </Button>
@@ -1341,7 +1344,7 @@ const GenittWorkflow = ({
                   onClick={memoizedHandleUndo}
                   disabled={historyIndex <= 0}
                   className='hover:bg-accent h-8 w-8 rounded-sm p-0 disabled:cursor-not-allowed disabled:opacity-50'
-                  title='Undo (Ctrl+Z)'
+                  title={tUI("Undo (Ctrl+Z)")}
                 >
                   <HugeiconsIcon icon={Undo02Icon} className='h-4 w-4' />
                 </Button>
@@ -1351,7 +1354,7 @@ const GenittWorkflow = ({
                   onClick={memoizedHandleRedo}
                   disabled={historyIndex >= history.length - 1}
                   className='hover:bg-accent h-8 w-8 rounded-sm p-0 disabled:cursor-not-allowed disabled:opacity-50'
-                  title='Redo (Ctrl+Y)'
+                  title={tUI("Redo (Ctrl+Y)")}
                 >
                   <HugeiconsIcon icon={Redo02Icon} className='h-4 w-4' />
                 </Button>
@@ -1361,7 +1364,7 @@ const GenittWorkflow = ({
                   size='sm'
                   onClick={() => reactFlowInstance?.zoomIn({ duration: 200 })}
                   className='hover:bg-accent h-8 w-8 rounded-sm p-0'
-                  title='Zoom In'
+                  title={tUI("Zoom In")}
                 >
                   <HugeiconsIcon icon={PlusSignIcon} className='h-4 w-4' />
                 </Button>
@@ -1370,7 +1373,7 @@ const GenittWorkflow = ({
                   size='sm'
                   onClick={() => reactFlowInstance?.zoomOut({ duration: 200 })}
                   className='hover:bg-accent h-8 w-8 rounded-sm p-0'
-                  title='Zoom Out'
+                  title={tUI("Zoom Out")}
                 >
                   <HugeiconsIcon icon={MinusSignIcon} className='h-4 w-4' />
                 </Button>
@@ -1381,7 +1384,7 @@ const GenittWorkflow = ({
                     reactFlowInstance?.fitView({ padding: 0.1, duration: 200 })
                   }
                   className='hover:bg-accent h-8 w-8 rounded-sm p-0'
-                  title='Fit View'
+                  title={tUI("Fit View")}
                 >
                   <HugeiconsIcon icon={ArrowExpand01Icon} className='h-4 w-4' />
                 </Button>
@@ -1498,7 +1501,7 @@ const GenittWorkflow = ({
               </label>
               <div className='flex space-x-2'>
                 <Input
-                  placeholder='e.g. My Awesome Workflow'
+                  placeholder={tUI("e.g. My Awesome Workflow")}
                   value={projectName}
                   onChange={(e) => setProjectName(e.target.value)}
                   className='bg-muted/50 border-border'

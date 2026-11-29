@@ -56,6 +56,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Socket, io } from "socket.io-client";
 import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 export type { Presenter, Voice, Model } from "@/types/inspire";
 
@@ -159,6 +161,7 @@ function PresetSlider({
 }
 
 function VideoGenerationPage() {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
   const { user } = useUserContext();
@@ -345,7 +348,7 @@ function VideoGenerationPage() {
 
           updateContentTab("preview");
           localStorage.removeItem("recreateData");
-          toast("Generation parameters loaded.");
+          toast(translateUI("Generation parameters loaded."));
         }
       } catch (e) {
         localStorage.removeItem("recreateData");
@@ -401,7 +404,7 @@ function VideoGenerationPage() {
               `${window.location.pathname}?${params.toString()}`
             );
           }
-          toast("Your design has been loaded for animation.");
+          toast(translateUI("Your design has been loaded for animation."));
         }
       } catch (e) {
         localStorage.removeItem("animateDesignData");
@@ -468,7 +471,7 @@ function VideoGenerationPage() {
         }
       } catch (error: any) {
         console.error("Error fetching project:", error);
-        toast("Could not load project data");
+        toast(translateUI("Could not load project data"));
       } finally {
         setLoadingProject(false);
       }
@@ -594,13 +597,13 @@ function VideoGenerationPage() {
 
   const handleGenerate = async () => {
     if (!prompt.trim()) {
-      toast("Please enter a prompt");
+      toast(translateUI("Please enter a prompt"));
       return;
     }
 
     if (generationMode === "image") {
       if (!selectedImageModel) {
-        toast("Please select an image model");
+        toast(translateUI("Please select an image model"));
         return;
       }
       setIsGenerating(true);
@@ -652,7 +655,7 @@ function VideoGenerationPage() {
           reason: error?.message || "unknown",
           model_id: selectedImageModel?._id,
         });
-        toast.error(error.message || "Image generation failed");
+        toast.error(error.message || translateUI("Image generation failed"));
       } finally {
         setIsGenerating(false);
       }
@@ -660,7 +663,7 @@ function VideoGenerationPage() {
     }
 
     if (!selectedVideoModel) {
-      toast("Please select a video model");
+      toast(translateUI("Please select a video model"));
       return;
     }
 
@@ -744,7 +747,7 @@ function VideoGenerationPage() {
           .includes("insufficient credits")
       ) {
         const isBasic = String(user?.userPlan) === "Basic";
-        toast.error(`Low Credits`, {
+        toast.error(translateUI("Low Credits"), {
           description: `You have ${creditsRemaining} credits remaining.`,
           action: {
             label: isBasic ? "Upgrade" : "Buy Credits",
@@ -753,7 +756,7 @@ function VideoGenerationPage() {
           },
         });
       } else {
-        toast.error(error.message || "Video generation failed");
+        toast.error(error.message || translateUI("Video generation failed"));
       }
     } finally {
       setIsGenerating(false);
@@ -898,7 +901,7 @@ function VideoGenerationPage() {
                               )}
                             >
                               <IconSourceView icon={t.icon} size={14} />
-                              {t.label}
+                              <LocalizedText text={t.label} />
                             </button>
                           ))}
                         </div>
@@ -1282,7 +1285,7 @@ function VideoGenerationPage() {
                                 )}
                               >
                                 <span className='text-xs font-medium text-white'>
-                                  {style.label}
+                                  <LocalizedText text={style.label} />
                                 </span>
                               </div>
                             </button>
@@ -1685,7 +1688,7 @@ function VideoGenerationPage() {
                                     type='button'
                                     role='switch'
                                     aria-checked={fixedLens}
-                                    aria-label='Fixed Lens'
+                                    aria-label={tUI("Fixed Lens")}
                                     onClick={() => setFixedLens(!fixedLens)}
                                     className={cn(
                                       "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full ring-0 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent dark:focus-visible:ring-neutral-100",
@@ -1736,7 +1739,7 @@ function VideoGenerationPage() {
                                     type='button'
                                     role='switch'
                                     aria-checked={audioEnabled}
-                                    aria-label='Audio'
+                                    aria-label={tUI("Audio")}
                                     onClick={() =>
                                       setAudioEnabled(!audioEnabled)
                                     }
@@ -1815,7 +1818,7 @@ function VideoGenerationPage() {
                       )}
                     >
                       <IconSourceView icon={t.icon} size={14} />
-                      {t.label}
+                      <LocalizedText text={t.label} />
                     </button>
                   ))}
                 </div>

@@ -19,6 +19,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { RefreshIcon, PlusSignIcon, Search01Icon } from "@hugeicons/core-free-icons";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const TABS = [
   { value: "board", label: "Board" },
@@ -28,6 +29,7 @@ const TABS = [
 type Tab = (typeof TABS)[number]["value"];
 
 function PipelinePageInner() {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const params = useSearchParams();
   const { orgId } = useIntegrations();
@@ -73,7 +75,7 @@ function PipelinePageInner() {
             <LocalizedText text='Pipeline' />
           </h1>
           <p className='text-muted-foreground mt-1 text-sm'>
-            Every enquiry from your inbox, forms and lead ads — qualified, followed up and booked by Genit.
+            <LocalizedText text={"Every enquiry from your inbox, forms and lead ads — qualified, followed up and booked by Genit."} />
           </p>
         </div>
         <div className='flex gap-2'>
@@ -85,13 +87,13 @@ function PipelinePageInner() {
               void report.refetch();
             }}
             disabled={refreshing}
-            aria-label='Refresh pipeline'
-            title='Refresh'
+            aria-label={tUI("Refresh pipeline")}
+            title={tUI("Refresh")}
           >
             <HugeiconsIcon icon={RefreshIcon} className={cn(refreshing && "animate-spin")} />
           </Button>
           <Button onClick={() => setAdding(true)}>
-            <HugeiconsIcon icon={PlusSignIcon} /> Add lead
+            <HugeiconsIcon icon={PlusSignIcon} />{" "}<LocalizedText text={"Add lead"} />
           </Button>
         </div>
       </header>
@@ -119,7 +121,7 @@ function PipelinePageInner() {
       />
 
       <div className='flex flex-wrap items-center justify-between gap-3'>
-        <nav aria-label='Pipeline views' className='flex gap-1'>
+        <nav aria-label={tUI("Pipeline views")} className='flex gap-1'>
           {TABS.map((item) => (
             <button
               key={item.value}
@@ -133,7 +135,7 @@ function PipelinePageInner() {
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              {item.label}
+              <LocalizedText text={item.label} />
             </button>
           ))}
         </nav>
@@ -143,8 +145,8 @@ function PipelinePageInner() {
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder='Search name, email, phone'
-              aria-label='Search leads'
+              placeholder={tUI("Search name, email, phone")}
+              aria-label={tUI("Search leads")}
               className='h-8 pl-8 text-sm'
             />
           </div>

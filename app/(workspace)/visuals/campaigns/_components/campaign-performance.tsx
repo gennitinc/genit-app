@@ -20,6 +20,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Loading03Icon, Copy01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { type FormEvent, type ReactNode, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 type Props = {
   campaign: GtmCampaign;
@@ -39,7 +42,7 @@ async function copy(value: string, label: string) {
     await navigator.clipboard.writeText(value);
     toast.success(`${label} copied`);
   } catch {
-    toast.error("Copy failed. Select the text and copy it manually.");
+    toast.error(translateUI("Copy failed. Select the text and copy it manually."));
   }
 }
 
@@ -49,6 +52,7 @@ export function CampaignPerformance({
   loading,
   onChanged,
 }: Props) {
+  const { t } = useLanguage();
   const [optimizing, setOptimizing] = useState(false);
   const [scheduling, setScheduling] = useState(false);
   const [conversionValue, setConversionValue] = useState("");
@@ -111,7 +115,7 @@ export function CampaignPerformance({
       toast.success(
         result.recommendations.length
           ? `${result.recommendations.length} new recommendation${result.recommendations.length === 1 ? "" : "s"}`
-          : "No new recommendations. The campaign is on track."
+          : translateUI("No new recommendations. The campaign is on track.")
       );
       await onChanged();
     } catch (error) {
@@ -125,7 +129,7 @@ export function CampaignPerformance({
     setScheduling(true);
     try {
       await scheduleGtmOptimizer(campaign._id, 7);
-      toast.success("Weekly optimization scheduled");
+      toast.success(translateUI("Weekly optimization scheduled"));
       await onChanged();
     } catch (error) {
       toast.error(campaignError(error, "Optimization could not be scheduled"));
@@ -138,7 +142,7 @@ export function CampaignPerformance({
     event.preventDefault();
     const value = Number(conversionValue);
     if (!Number.isFinite(value) || value < 0) {
-      toast.error("Enter a conversion value of 0 or more");
+      toast.error(translateUI("Enter a conversion value of 0 or more"));
       return;
     }
     setRecording(true);
@@ -149,7 +153,7 @@ export function CampaignPerformance({
       });
       setConversionValue("");
       setConversionSource("");
-      toast.success("Conversion recorded");
+      toast.success(translateUI("Conversion recorded"));
       await onChanged();
     } catch (error) {
       toast.error(campaignError(error, "Conversion could not be recorded"));
@@ -201,7 +205,7 @@ export function CampaignPerformance({
 
       <div className='grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_320px]'>
         <Section
-          title='Recommendations'
+          title={t("Recommendations")}
           meta={
             campaign.lastOptimizedAt
               ? `Reviewed ${new Date(campaign.lastOptimizedAt).toLocaleDateString()}`
@@ -214,10 +218,10 @@ export function CampaignPerformance({
                 size='sm'
                 onClick={() => void scheduleWeekly()}
                 disabled={scheduling}
-                title='Re-run the review every 7 days'
+                title={t("Re-run the review every 7 days")}
               >
                 {scheduling && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />}
-                Review weekly
+                <LocalizedText text={"Review weekly"} />
               </Button>
               <Button
                 variant='outline'
@@ -226,7 +230,7 @@ export function CampaignPerformance({
                 disabled={optimizing}
               >
                 {optimizing && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />}
-                Review now
+                <LocalizedText text={"Review now"} />
               </Button>
             </>
           }
@@ -264,7 +268,7 @@ export function CampaignPerformance({
                         void setRecommendationStatus(index, "done")
                       }
                     >
-                      Done
+                      <LocalizedText text={"Done"} />
                     </Button>
                     <Button
                       variant='ghost'
@@ -275,7 +279,7 @@ export function CampaignPerformance({
                         void setRecommendationStatus(index, "dismissed")
                       }
                     >
-                      Dismiss
+                      <LocalizedText text={"Dismiss"} />
                     </Button>
                   </div>
                 </li>
@@ -291,7 +295,7 @@ export function CampaignPerformance({
         </Section>
 
         <aside className='space-y-10'>
-          <Section title='Record a conversion'>
+          <Section title={t("Record a conversion")}>
             <form
               onSubmit={(event) => void recordConversion(event)}
               className='space-y-2'
@@ -304,16 +308,16 @@ export function CampaignPerformance({
                   inputMode='decimal'
                   value={conversionValue}
                   onChange={(event) => setConversionValue(event.target.value)}
-                  placeholder='Value'
-                  aria-label='Conversion value'
+                  placeholder={t("Value")}
+                  aria-label={t("Conversion value")}
                   className='h-8'
                   required
                 />
                 <Input
                   value={conversionSource}
                   onChange={(event) => setConversionSource(event.target.value)}
-                  placeholder='Source'
-                  aria-label='Conversion source'
+                  placeholder={t("Source")}
+                  aria-label={t("Conversion source")}
                   className='h-8'
                 />
               </div>
@@ -324,15 +328,14 @@ export function CampaignPerformance({
                 className='w-full'
                 disabled={recording}
               >
-                {recording && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />} Record
+                {recording && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />}{" "}<LocalizedText text={"Record"} />
               </Button>
             </form>
             <CopyField
               label={
                 <>
-                  Or POST{" "}
-                  <code className='font-mono'>{"{ value, source }"}</code> from
-                  your site or CRM:
+                  <LocalizedText text={"Or POST"} />{" "}
+                  <code className='font-mono'>{"{ value, source }"}</code>{" "}<LocalizedText text={"from your site or CRM:"} />
                 </>
               }
               value={webhookUrl}
@@ -340,7 +343,7 @@ export function CampaignPerformance({
             />
           </Section>
 
-          <Section title='Tracking link'>
+          <Section title={t("Tracking link")}>
             <form
               onSubmit={(event) => void buildUtm(event)}
               className='space-y-2'
@@ -355,7 +358,7 @@ export function CampaignPerformance({
                   }))
                 }
                 placeholder='https://yoursite.com/offer'
-                aria-label='Landing page URL'
+                aria-label={t("Landing page URL")}
                 className='h-8'
                 required
               />
@@ -368,8 +371,8 @@ export function CampaignPerformance({
                       source: event.target.value,
                     }))
                   }
-                  placeholder='Source, e.g. instagram'
-                  aria-label='UTM source'
+                  placeholder={t("Source, e.g. instagram")}
+                  aria-label={t("UTM source")}
                   className='h-8'
                 />
                 <Input
@@ -380,8 +383,8 @@ export function CampaignPerformance({
                       medium: event.target.value,
                     }))
                   }
-                  placeholder='Medium, e.g. social'
-                  aria-label='UTM medium'
+                  placeholder={t("Medium, e.g. social")}
+                  aria-label={t("UTM medium")}
                   className='h-8'
                 />
               </div>
@@ -392,7 +395,7 @@ export function CampaignPerformance({
                 className='w-full'
                 disabled={building}
               >
-                {building && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />} Build link
+                {building && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />}{" "}<LocalizedText text={"Build link"} />
               </Button>
             </form>
             {utmUrl && <CopyField value={utmUrl} name='Tracking link' />}

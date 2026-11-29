@@ -24,8 +24,10 @@ import { UnfoldMoreIcon, UserIcon, CheckmarkBadge01Icon, CreditCardIcon, Sun01Ic
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function NavUser({ user }: any) {
+  const { t } = useLanguage();
   const { isMobile, state } = useSidebar();
   const { theme, setTheme } = useTheme();
   const { signOut, isSigningOut } = useAccountActions();
@@ -163,8 +165,8 @@ export function NavUser({ user }: any) {
         onClose={() => setIsSignOutModalOpen(false)}
         onConfirm={handleSignOutConfirm}
         loading={isSigningOut}
-        title='Sign out?'
-        description="You'll be signed out of your session on this device."
+        title={t("Sign out?")}
+        description={t("You'll be signed out of your session on this device.")}
         confirmLabel='Sign out'
       />
     </SidebarMenu>

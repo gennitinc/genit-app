@@ -177,7 +177,7 @@ export function LandingAvatar() {
                   />
                   <div className='absolute bottom-0 left-0 flex h-full w-full items-center justify-center bg-black/40 px-4 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100 dark:bg-black/60'>
                     <p className='text-center text-lg font-semibold text-white'>
-                      {card.title}
+                      <LocalizedText text={card.title} />
                     </p>
                   </div>
                 </div>

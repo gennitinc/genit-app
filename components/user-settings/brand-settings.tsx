@@ -36,6 +36,8 @@ import { apiResponseFileUpload } from "@/utils/apiResponseFileUpload";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { LockIcon, PaintBoardIcon, Image01Icon, PlusSignIcon, FloppyDiskIcon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 type SocialPlatform =
   "facebook" | "instagram" | "linkedin" | "youtube" | "twitter" | "tiktok";
@@ -139,6 +141,7 @@ const SOCIAL_META: Record<
 };
 
 export default function BrandSettings() {
+  const { t: tUI } = useLanguage();
   const { user, fetchCurrentUser, updateOrganization } = useUserContext();
   const { toast } = useToast();
   const logoRef = useRef<HTMLInputElement>(null);
@@ -242,16 +245,16 @@ export default function BrandSettings() {
     if (isReadOnly) return;
     if (file.size > 5 * 1024 * 1024) {
       toast({
-        title: "Logo too large",
-        description: "Pick a file under 5MB.",
+        title: translateUI("Logo too large"),
+        description: translateUI("Pick a file under 5MB."),
         variant: "destructive",
       });
       return;
     }
     if (!currentOrg?._id) {
       toast({
-        title: "No organization selected",
-        description: "Select or create an organization first.",
+        title: translateUI("No organization selected"),
+        description: translateUI("Select or create an organization first."),
         variant: "destructive",
       });
       return;
@@ -267,11 +270,11 @@ export default function BrandSettings() {
       if (data?.businessLogo) {
         update("brandLogo", data.businessLogo);
         await fetchCurrentUser();
-        toast({ title: "Logo updated" });
+        toast({ title: translateUI("Logo updated") });
       }
     } catch {
       toast({
-        title: "Could not upload logo",
+        title: translateUI("Could not upload logo"),
         variant: "destructive",
       });
     } finally {
@@ -283,8 +286,8 @@ export default function BrandSettings() {
     if (isReadOnly) return;
     if (!currentOrg?._id) {
       toast({
-        title: "No organization selected",
-        description: "Select or create an organization first.",
+        title: translateUI("No organization selected"),
+        description: translateUI("Select or create an organization first."),
         variant: "destructive",
       });
       return;
@@ -315,10 +318,10 @@ export default function BrandSettings() {
         socialMediaUrls,
       });
       setInitial(form);
-      toast({ title: "Brand updated" });
+      toast({ title: translateUI("Brand updated") });
     } catch (err: any) {
       toast({
-        title: "Could not save changes",
+        title: translateUI("Could not save changes"),
         description: err?.response?.data?.message || err?.message,
         variant: "destructive",
       });
@@ -442,7 +445,7 @@ export default function BrandSettings() {
                     id='industry'
                     value={form.industry}
                     onChange={(e) => update("industry", e.target.value)}
-                    placeholder='e.g. SaaS, Apparel, Agency'
+                    placeholder={tUI("e.g. SaaS, Apparel, Agency")}
                   />
                 </div>
               </div>
@@ -490,12 +493,12 @@ export default function BrandSettings() {
             </div>
             <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
               <FontSelect
-                label='Headline font'
+                label={tUI("Headline font")}
                 value={form.fontHeadline}
                 onChange={(v) => update("fontHeadline", v)}
               />
               <FontSelect
-                label='Body font'
+                label={tUI("Body font")}
                 value={form.fontBody}
                 onChange={(v) => update("fontBody", v)}
               />
@@ -558,7 +561,7 @@ export default function BrandSettings() {
                 id='slogan'
                 value={form.slogan}
                 onChange={(e) => update("slogan", e.target.value)}
-                placeholder='Your tagline'
+                placeholder={tUI("Your tagline")}
               />
             </div>
             <div className='space-y-2'>
@@ -568,7 +571,7 @@ export default function BrandSettings() {
               <ChipEditor
                 values={form.values}
                 onChange={(v) => update("values", v)}
-                placeholder='Add a value'
+                placeholder={tUI("Add a value")}
               />
             </div>
             <div className='space-y-2'>
@@ -578,7 +581,7 @@ export default function BrandSettings() {
               <NumberedList
                 values={form.voiceTone}
                 onChange={(v) => update("voiceTone", v)}
-                placeholder='Add a tone word'
+                placeholder={tUI("Add a tone word")}
               />
             </div>
           </CardContent>
@@ -602,7 +605,7 @@ export default function BrandSettings() {
                   <div key={key}>
                     <Label className='mb-1.5 flex items-center gap-1.5 text-xs'>
                       <Icon className='h-4 w-4' />
-                      {meta.label}
+                      <LocalizedText text={meta.label} />
                     </Label>
                     <Input
                       value={form.socials[key] || ""}
@@ -663,6 +666,7 @@ function FontSelect({
   value: string;
   onChange: (v: string) => void;
 }) {
+  const { t } = useLanguage();
   const options =
     value && !FONT_OPTIONS.includes(value)
       ? [value, ...FONT_OPTIONS]
@@ -672,7 +676,7 @@ function FontSelect({
       <Label>{label}</Label>
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger className='h-10 w-full rounded-xl border-zinc-200 bg-white dark:border-white/10 dark:bg-white/[0.04]'>
-          <SelectValue placeholder='Select font' />
+          <SelectValue placeholder={t("Select font")} />
         </SelectTrigger>
         <SelectContent>
           {options.map((font) => (

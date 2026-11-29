@@ -40,6 +40,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type AttachmentsContext = {
   files: (FileUIPart & { id: string })[];
@@ -74,6 +75,7 @@ export function PromptInputAttachment({
   className,
   ...props
 }: PromptInputAttachmentProps) {
+  const { t } = useLanguage();
   const attachments = usePromptInputAttachments();
 
   return (
@@ -96,7 +98,7 @@ export function PromptInputAttachment({
         </div>
       )}
       <Button
-        aria-label='Remove attachment'
+        aria-label={t("Remove attachment")}
         className='absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full opacity-0 group-hover:opacity-100'
         onClick={() => attachments.remove(data.id)}
         size='icon'

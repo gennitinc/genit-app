@@ -13,6 +13,8 @@ import { Editor } from "@tiptap/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { TextBoldIcon, TextItalicIcon, TextUnderlineIcon, TextAlignLeftIcon, TextAlignCenterIcon, TextAlignRightIcon, TextAlignJustifyLeftIcon, PaintBoardIcon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface TiptapToolbarProps {
   editor: Editor | null;
@@ -72,6 +74,7 @@ export function TiptapToolbar({
   className,
   containerElement,
 }: TiptapToolbarProps) {
+  const { t } = useLanguage();
   const [position, setPosition] = useState({ top: 0, left: 0 });
   const [isVisible, setIsVisible] = useState(false);
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -200,7 +203,7 @@ export function TiptapToolbar({
         }}
       >
         <SelectTrigger className='h-8 w-[120px] text-xs'>
-          <SelectValue placeholder='Font' />
+          <SelectValue placeholder={t("Font")} />
         </SelectTrigger>
         <SelectContent>
           {FONT_FAMILIES.map((font) => (
@@ -210,7 +213,7 @@ export function TiptapToolbar({
                   fontFamily: font.value === "default" ? "inherit" : font.value,
                 }}
               >
-                {font.label}
+                <LocalizedText text={font.label} />
               </span>
             </SelectItem>
           ))}
@@ -230,7 +233,7 @@ export function TiptapToolbar({
         <SelectContent>
           {FONT_SIZES.map((size) => (
             <SelectItem key={size.value} value={size.value}>
-              {size.label}
+              <LocalizedText text={size.label} />
             </SelectItem>
           ))}
         </SelectContent>

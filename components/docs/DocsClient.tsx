@@ -10,6 +10,7 @@ import { Cancel01Icon, Search01Icon, SparklesIcon, ArrowRight01Icon, Menu01Icon,
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type DocPage = {
   _id: string;
@@ -72,6 +73,7 @@ function groupDocs(docs: DocPage[]) {
 }
 
 export function DocsClient({ initialSlug }: { initialSlug?: string }) {
+  const { t } = useLanguage();
   const router = useRouter();
   const [docs, setDocs] = useState<DocPage[]>([]);
   const [activeSlug, setActiveSlug] = useState(initialSlug || "");
@@ -155,7 +157,7 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
           type='button'
           onClick={() => setMobileNavOpen(false)}
           className='ml-auto rounded-lg p-2 text-zinc-400 hover:bg-zinc-900 hover:text-white'
-          aria-label='Close docs navigation'
+          aria-label={t("Close docs navigation")}
         >
           <HugeiconsIcon icon={Cancel01Icon} className='h-5 w-5' />
         </button>
@@ -167,13 +169,13 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder='Search...'
+            placeholder={t("Search...")}
             className='h-11 w-full rounded-xl border border-zinc-800 bg-black pr-3 pl-10 text-sm text-zinc-200 transition outline-none placeholder:text-zinc-500 focus:border-zinc-600'
           />
         </div>
         <button
           type='button'
-          aria-label='Ask AI'
+          aria-label={t("Ask AI")}
           className='flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-800 bg-black text-zinc-400 transition hover:border-zinc-700 hover:text-white'
         >
           <HugeiconsIcon icon={SparklesIcon} className='h-4 w-4' />
@@ -228,7 +230,7 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
             type='button'
             onClick={() => setMobileNavOpen(true)}
             className='rounded-lg p-2 text-zinc-400 hover:bg-zinc-900 hover:text-white lg:hidden'
-            aria-label='Open docs navigation'
+            aria-label={t("Open docs navigation")}
           >
             <HugeiconsIcon icon={Menu01Icon} className='h-5 w-5' />
           </button>
@@ -342,12 +344,12 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
                 <div className='mt-12 rounded-xl border border-zinc-800 bg-black p-3'>
                   <div className='flex items-center gap-3'>
                     <input
-                      placeholder='Ask a question...'
+                      placeholder={t("Ask a question...")}
                       className='min-h-12 flex-1 bg-transparent px-2 text-sm text-zinc-200 outline-none placeholder:text-zinc-500'
                     />
                     <button
                       type='button'
-                      aria-label='Send question'
+                      aria-label={t("Send question")}
                       className='flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-900 text-zinc-300 transition hover:bg-zinc-800 hover:text-white'
                     >
                       <HugeiconsIcon icon={SentIcon} className='h-4 w-4' />
@@ -374,7 +376,7 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
                               : "text-zinc-400"
                           }`}
                         >
-                          {heading.text}
+                          <LocalizedText text={heading.text} />
                         </a>
                       ))
                     ) : (

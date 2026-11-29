@@ -11,6 +11,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { SparklesIcon, Download01Icon, DashboardSpeed01Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { useContext, useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const STORAGE_KEY = "genit:brandIdentityEnabled";
 const COST_MODE_STORAGE_KEY = "genit:chatCostMode";
@@ -87,6 +88,7 @@ type BrandView = {
 };
 
 export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
+  const { t: tUI } = useLanguage();
   const { user } = useUserContext();
   const projectContext = useContext(ProjectDesignContext);
   const [localEnabled, setLocalEnabled] = useBrandIdentityEnabled();
@@ -229,7 +231,7 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
             checked={enabled}
             onCheckedChange={setEnabled}
             disabled={disabled}
-            aria-label='Toggle brand identity'
+            aria-label={tUI("Toggle brand identity")}
           />
         </div>
 
@@ -306,7 +308,7 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
 
           {/* Brand colors */}
           {!!o.brandColors?.length && (
-            <Section label='Brand colors'>
+            <Section label={tUI("Brand colors")}>
               <div className='flex flex-wrap gap-1.5'>
                 {o.brandColors.slice(0, 8).map((hex, i) => (
                   <div
@@ -322,14 +324,14 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
 
           {/* Slogan */}
           {o.slogan && (
-            <Section label='Slogan'>
+            <Section label={tUI("Slogan")}>
               <p className='text-foreground text-xs italic'>"{o.slogan}"</p>
             </Section>
           )}
 
           {/* Voice & tone */}
           {!!o.voiceTone?.length && (
-            <Section label='Voice & tone'>
+            <Section label={tUI("Voice & tone")}>
               <div className='flex flex-wrap gap-1.5'>
                 {o.voiceTone.map((tone) => (
                   <span
@@ -345,7 +347,7 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
 
           {/* Mission */}
           {o.mission && (
-            <Section label='Mission'>
+            <Section label={tUI("Mission")}>
               <p className='text-muted-foreground line-clamp-3 text-xs leading-snug'>
                 {o.mission}
               </p>
@@ -354,7 +356,7 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
 
           {/* Vision */}
           {o.vision && (
-            <Section label='Vision'>
+            <Section label={tUI("Vision")}>
               <p className='text-muted-foreground line-clamp-3 text-xs leading-snug'>
                 {o.vision}
               </p>
@@ -363,7 +365,7 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
 
           {/* About */}
           {o.aboutUs && (
-            <Section label='About'>
+            <Section label={tUI("About")}>
               <p className='text-muted-foreground line-clamp-4 text-xs leading-snug'>
                 {o.aboutUs}
               </p>
@@ -372,7 +374,7 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
 
           {/* Values */}
           {!!o.values?.length && (
-            <Section label='Values'>
+            <Section label={tUI("Values")}>
               <div className='flex flex-wrap gap-1.5'>
                 {o.values.map((v) => (
                   <span

@@ -294,7 +294,7 @@ function LandingAgentWidget({ kind }: { kind: LandingWidgetKind }) {
             >
               {channel.icon}
               <span className='mt-1.5 max-w-full truncate text-[9px] font-medium'>
-                {channel.label}
+                <LocalizedText text={channel.label} />
               </span>
               {/* <CheckCircle2 className='absolute top-1.5 right-1.5 size-3 text-emerald-500' /> */}
             </div>
@@ -759,19 +759,18 @@ const LandingHero = () => {
               </AnimatedShinyText>
               <h1 className='text-foreground mx-auto mt-3 max-w-[700px] text-center text-5xl font-medium max-sm:px-4 sm:text-6xl lg:text-7xl/19'>
                 <span className='bg-muted/40 inline-block border border-dashed border-gray-600 px-2 py-1 text-2xl font-semibold sm:text-3xl lg:text-[44px]'>
-                  AI marketing & sales team.
+                  <LocalizedText text={"AI marketing & sales team."} />
                 </span>
               </h1>
               <p className='text-muted-foreground mx-auto mt-3 max-w-[490px] text-center text-sm/5.5 font-light max-sm:px-4'>
-                Agents that plan campaigns, create content, automate workflows,
-                publish across channels, manage, and optimize your brand growth.
+                <LocalizedText text={"Agents that plan campaigns, create content, automate workflows, publish across channels, manage, and optimize your brand growth."} />
               </p>
               <div className='mt-7.5 flex gap-5'>
                 <Link
                   href={user ? "/visuals" : "/signup"}
                   className='flex cursor-pointer items-center gap-1 rounded-md bg-indigo-600 px-5 py-2.5 text-sm text-white transition duration-300 hover:scale-105 active:scale-100'
                 >
-                  Get Started
+                  <LocalizedText text={"Get Started"} />
                   <svg
                     width={20}
                     height={20}
@@ -794,7 +793,7 @@ const LandingHero = () => {
                   className='border-border bg-background text-foreground hover:bg-muted flex cursor-pointer items-center gap-2 rounded-md border px-5 py-2.5 text-sm transition-[background-color,transform] duration-150 active:scale-[0.97]'
                 >
                   <HugeiconsIcon icon={PlayIcon} className='size-4 fill-current opacity-70' />
-                  Why AI ?
+                  <LocalizedText text={"Why AI ?"} />
                 </button>
 
                 {isMobileOrTablet ? (

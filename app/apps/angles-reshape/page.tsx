@@ -35,6 +35,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Delete01Icon, Download01Icon, ArrowLeft01Icon, ArrowRight01Icon, Delete02Icon, Clock04Icon, Image01Icon, MinusSignIcon, PlusSignIcon, SparklesIcon } from "@hugeicons/core-free-icons";
 import { Toaster } from "sonner";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface GeneratedAngle {
   id: string;
@@ -67,6 +68,7 @@ const GeneratedCarousel = ({
   onDelete: (imageId: string) => void;
   initialIndex?: number;
 }) => {
+  const { t } = useLanguage();
   const [current, setCurrent] = useState(initialIndex);
 
   useEffect(() => {
@@ -113,7 +115,7 @@ const GeneratedCarousel = ({
           onClick={() => handleDelete(img.id)}
           disabled={deletingId === img.id}
           className='absolute top-3 right-3 flex size-7 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-red-600 disabled:opacity-50'
-          title='Delete this angle'
+          title={t("Delete this angle")}
         >
           {deletingId === img.id ? (
             <Loading size={12} />
@@ -129,7 +131,7 @@ const GeneratedCarousel = ({
           target='_blank'
           rel='noopener noreferrer'
           className='absolute top-3 right-12 flex size-7 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition-colors hover:bg-blue-600'
-          title='Download'
+          title={t("Download")}
         >
           <HugeiconsIcon icon={Download01Icon} className='size-3.5' />
         </a>
@@ -442,6 +444,7 @@ const HistoryContent = ({
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 const AnglesReshapePage = () => {
+  const { t: tUI } = useLanguage();
   const [rotation, setRotation] = useState(180);
   const [tilt, setTilt] = useState(-31);
   const [zoom, setZoom] = useState(5);
@@ -713,7 +716,7 @@ const AnglesReshapePage = () => {
                               >
                                 <img
                                   src={previewUrl}
-                                  alt='Subject'
+                                  alt={tUI("Subject")}
                                   className='h-full w-full object-contain'
                                 />
                               </div>
@@ -769,7 +772,7 @@ const AnglesReshapePage = () => {
                             {previewUrl ? (
                               <img
                                 src={previewUrl}
-                                alt='Viewfinder'
+                                alt={tUI("Viewfinder")}
                                 className='h-full w-full object-cover'
                               />
                             ) : (
@@ -1076,7 +1079,7 @@ const AnglesReshapePage = () => {
                     <button
                       onClick={openHistory}
                       className='inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/5 px-3 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-black/10 hover:text-black dark:border-white/10 dark:bg-white/[0.05] dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-white'
-                      title='View history'
+                      title={tUI("View history")}
                     >
                       <HugeiconsIcon icon={Clock04Icon} className='size-3.5' />
                       <LocalizedText text={"History"} />
@@ -1138,7 +1141,7 @@ const AnglesReshapePage = () => {
                     <div className='flex flex-1 flex-col items-center justify-center gap-4 border-2 border-dashed border-gray-200 p-2 dark:border-white/10'>
                       <img
                         src={previewUrl}
-                        alt='Live preview'
+                        alt={tUI("Live preview")}
                         className='max-h-[55vh] w-full rounded-lg object-contain'
                         style={{
                           transform: `perspective(1200px) rotateY(${(rotation - 180) * 0.06}deg) rotateX(${tilt * 0.06}deg) scale(${0.88 + zoom * 0.02})`,
@@ -1163,7 +1166,7 @@ const AnglesReshapePage = () => {
                     <div className='group relative isolate max-h-[55vh] w-full border-2 border-dashed border-gray-200 dark:border-white/10'>
                       <img
                         src='https://i.pinimg.com/736x/1d/e5/29/1de52947cf871b610fb4276053dd137f.jpg'
-                        alt='Demo preview'
+                        alt={tUI("Demo preview")}
                         className='max-h-[55vh] w-full rounded-lg object-cover'
                         style={{
                           transform: `perspective(1200px) rotateY(${(rotation - 180) * 0.06}deg) rotateX(${tilt * 0.06}deg) scale(${0.88 + zoom * 0.02})`,

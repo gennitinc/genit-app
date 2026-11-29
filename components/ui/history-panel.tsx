@@ -76,10 +76,10 @@ function VersionTreeNode({
           <div className='mb-1 flex flex-row items-center gap-2'>
             <HugeiconsIcon icon={GitBranchIcon} className='h-3 w-3 text-zinc-500' />
             <span className='text-sm font-medium text-zinc-200'>
-              {node.title}
+              <LocalizedText text={node.title} />
             </span>
           </div>
-          <p className='text-xs text-zinc-400'>{node.description}</p>
+          <p className='text-xs text-zinc-400'><LocalizedText text={node.description} /></p>
           <span className='text-xs text-zinc-500'>{node.timestamp}</span>
         </div>
       </motion.div>

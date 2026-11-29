@@ -208,8 +208,8 @@ const UserPopOver = () => {
           await signOut();
         }}
         loading={isSigningOut}
-        title='Ready to sign out?'
-        description="You'll need to sign back in to continue working on your projects."
+        title={t("Ready to sign out?")}
+        description={t("You'll need to sign back in to continue working on your projects.")}
         confirmLabel={t("Sign out")}
       />
       <CreditTopUpModal

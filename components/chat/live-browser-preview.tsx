@@ -16,6 +16,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ComputerIcon, Tablet01Icon, SmartPhone01Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowDown01Icon, Rectangular01Icon, RectangularIcon, RotateRight01Icon, LinkSquare02Icon, BotIcon, HandGripIcon, CommandLineIcon, Cancel01Icon, SecurityWarningIcon, CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
 import { useTheme } from "next-themes";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type LiveTab = { id: string; url: string; title: string; active: boolean };
 type LiveState = {
@@ -70,6 +71,7 @@ export function LiveBrowserPreview({
   url: string;
   displayUrl?: string;
 }) {
+  const { t: tUI } = useLanguage();
   const iframeRef = React.useRef<HTMLIFrameElement>(null);
   const { resolvedTheme } = useTheme();
   const [state, setState] = React.useState<LiveState | null>(null);
@@ -166,7 +168,7 @@ export function LiveBrowserPreview({
             variant='ghost'
             size='sm'
             className='h-7 w-7 shrink-0 p-0'
-            title='Back'
+            title={tUI("Back")}
             disabled={disabled}
             onClick={() => command({ type: "back" })}
           >
@@ -176,7 +178,7 @@ export function LiveBrowserPreview({
             variant='ghost'
             size='sm'
             className='h-7 w-7 shrink-0 p-0'
-            title='Forward'
+            title={tUI("Forward")}
             disabled={disabled}
             onClick={() => command({ type: "forward" })}
           >
@@ -191,8 +193,8 @@ export function LiveBrowserPreview({
                 variant='ghost'
                 size='sm'
                 disabled={disabled}
-                title={`Device: ${currentDevice.label}`}
-                aria-label={`Device: ${currentDevice.label}`}
+                title={`${tUI("Device")}: ${tUI(currentDevice.label)}`}
+                aria-label={`${tUI("Device")}: ${tUI(currentDevice.label)}`}
                 className='h-7 shrink-0 gap-0.5 rounded-md px-1.5'
               >
                 <HugeiconsIcon icon={currentDevice.icon}
@@ -273,7 +275,7 @@ export function LiveBrowserPreview({
             variant='ghost'
             size='sm'
             className='h-7 w-7 shrink-0 rounded-md p-0'
-            title='Reload'
+            title={tUI("Reload")}
             disabled={disabled}
             onClick={() => command({ type: "reload" })}
           >
@@ -299,8 +301,8 @@ export function LiveBrowserPreview({
               disabled={disabled}
               spellCheck={false}
               title={currentUrl}
-              aria-label='Live browser URL'
-              placeholder='Search or enter address'
+              aria-label={tUI("Live browser URL")}
+              placeholder={tUI("Search or enter address")}
               className={cn(
                 "h-7 w-full truncate rounded-md border border-transparent bg-transparent px-2.5 text-xs outline-none disabled:opacity-60",
                 "hover:bg-background/60 focus:bg-background focus:border-blue-500",
@@ -320,7 +322,7 @@ export function LiveBrowserPreview({
                 href={currentUrl}
                 target='_blank'
                 rel='noreferrer'
-                title='Open in new tab'
+                title={tUI("Open in new tab")}
               >
                 <HugeiconsIcon icon={LinkSquare02Icon} className='h-3.5 w-3.5' />
               </a>
@@ -335,8 +337,8 @@ export function LiveBrowserPreview({
             variant='ghost'
             size='sm'
             disabled={disabled}
-            title={userInControl ? "Hand back to agent" : "Take control"}
-            aria-label={userInControl ? "Hand back to agent" : "Take control"}
+            title={tUI(userInControl ? "Hand back to agent" : "Take control")}
+            aria-label={tUI(userInControl ? "Hand back to agent" : "Take control")}
             aria-pressed={userInControl}
             className={cn(
               "h-7 w-7 shrink-0 p-0",
@@ -362,7 +364,7 @@ export function LiveBrowserPreview({
               "relative h-7 w-7 shrink-0 p-0",
               devtools.open && "bg-muted text-foreground"
             )}
-            title='Console & network'
+            title={tUI("Console & network")}
             onClick={() => post({ type: "devtools" })}
           >
             <HugeiconsIcon icon={CommandLineIcon} className='h-3.5 w-3.5' />
@@ -395,11 +397,11 @@ export function LiveBrowserPreview({
               )}
             >
               <span className='truncate'>
-                {tab.title || tab.url || "New tab"}
+                {tab.title || tab.url || tUI("New tab")}
               </span>
               <button
                 type='button'
-                title='Close tab'
+                title={tUI("Close tab")}
                 className='hover:bg-background rounded p-0.5'
                 onClick={(event) => {
                   event.stopPropagation();
@@ -493,7 +495,7 @@ export function LiveBrowserPreview({
         <iframe
           ref={iframeRef}
           src={src}
-          title='Live browser'
+          title={tUI("Live browser")}
           className='block size-full border-0'
           sandbox='allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads'
           allow='clipboard-read; clipboard-write'

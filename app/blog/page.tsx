@@ -11,6 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
+import { uiLocale } from "@/lib/i18n";
 interface Author {
   name: string;
   avatar: string;
@@ -110,7 +111,7 @@ export default function BlogIndex() {
       month: "long",
       day: "numeric",
     };
-    return new Date(dateString).toLocaleDateString("en-US", options);
+    return new Date(dateString).toLocaleDateString(uiLocale(), options);
   };
 
   return (

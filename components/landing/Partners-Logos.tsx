@@ -304,7 +304,7 @@ export default function PartnerLogos() {
                       {logo.name}
                     </span>
                     <span className='text-muted-foreground group-hover:text-primary text-sm transition-colors'>
-                      {logo.description}
+                      <LocalizedText text={logo.description} />
                     </span>
                   </div>
                   <div className='text-primary mt-1 flex items-center text-xs font-medium opacity-0 transition-opacity group-hover:opacity-100'>

@@ -238,7 +238,7 @@ export const OpenInChatGPT = (props: OpenInChatGPTProps) => {
         target='_blank'
       >
         <span className='shrink-0'>{providers.chatgpt.icon}</span>
-        <span className='flex-1'>{providers.chatgpt.title}</span>
+        <span className='flex-1'><LocalizedText text={providers.chatgpt.title} /></span>
         <HugeiconsIcon icon={LinkSquare02Icon} className='size-4 shrink-0' />
       </a>
     </DropdownMenuItem>
@@ -258,7 +258,7 @@ export const OpenInClaude = (props: OpenInClaudeProps) => {
         target='_blank'
       >
         <span className='shrink-0'>{providers.claude.icon}</span>
-        <span className='flex-1'>{providers.claude.title}</span>
+        <span className='flex-1'><LocalizedText text={providers.claude.title} /></span>
         <HugeiconsIcon icon={LinkSquare02Icon} className='size-4 shrink-0' />
       </a>
     </DropdownMenuItem>
@@ -278,7 +278,7 @@ export const OpenInT3 = (props: OpenInT3Props) => {
         target='_blank'
       >
         <span className='shrink-0'>{providers.t3.icon}</span>
-        <span className='flex-1'>{providers.t3.title}</span>
+        <span className='flex-1'><LocalizedText text={providers.t3.title} /></span>
         <HugeiconsIcon icon={LinkSquare02Icon} className='size-4 shrink-0' />
       </a>
     </DropdownMenuItem>
@@ -298,7 +298,7 @@ export const OpenInScira = (props: OpenInSciraProps) => {
         target='_blank'
       >
         <span className='shrink-0'>{providers.scira.icon}</span>
-        <span className='flex-1'>{providers.scira.title}</span>
+        <span className='flex-1'><LocalizedText text={providers.scira.title} /></span>
         <HugeiconsIcon icon={LinkSquare02Icon} className='size-4 shrink-0' />
       </a>
     </DropdownMenuItem>
@@ -318,7 +318,7 @@ export const OpenInv0 = (props: OpenInv0Props) => {
         target='_blank'
       >
         <span className='shrink-0'>{providers.v0.icon}</span>
-        <span className='flex-1'>{providers.v0.title}</span>
+        <span className='flex-1'><LocalizedText text={providers.v0.title} /></span>
         <HugeiconsIcon icon={LinkSquare02Icon} className='size-4 shrink-0' />
       </a>
     </DropdownMenuItem>

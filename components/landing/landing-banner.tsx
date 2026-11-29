@@ -3,8 +3,10 @@
 import { LocalizedText } from "@/components/localized-text";
 import React from "react";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const LandingPageBanner = () => {
+  const { t } = useLanguage();
   const [showBanner, setShowBanner] = useState<boolean>(true);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ const LandingPageBanner = () => {
           </p>
           <button
             onClick={dismissBanner}
-            aria-label='Dismiss banner'
+            aria-label={t("Dismiss banner")}
             className='absolute right-3 inline-flex h-6 w-6 items-center justify-center rounded-md hover:bg-white/10'
           >
             <svg

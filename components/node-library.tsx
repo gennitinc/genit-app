@@ -89,8 +89,8 @@ export default function NodeLibrary() {
         >
           {node.icon}
           <div className='flex flex-col items-start'>
-            <span>{node.label}</span>
-            <span className='text-xs text-gray-500'>{node.description}</span>
+            <span><LocalizedText text={node.label} /></span>
+            <span className='text-xs text-gray-500'><LocalizedText text={node.description} /></span>
           </div>
         </Button>
       ))}

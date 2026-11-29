@@ -29,6 +29,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Loading03Icon, Video01Icon, Call02Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const EMPTY_CAPABILITIES: CallCapabilities = {
   meetingLink: { available: false },
@@ -57,6 +60,7 @@ export function CallDialog({
   /** Which header button opened it: a meeting link is sent as an audio or a video call. */
   callType?: "audio" | "video";
 }) {
+  const { t } = useLanguage();
   const [capabilities, setCapabilities] = useState(EMPTY_CAPABILITIES);
   const [calls, setCalls] = useState<CallSession[]>([]);
   const [loading, setLoading] = useState(false);
@@ -127,8 +131,8 @@ export function CallDialog({
       setCalls((current) => [call, ...current]);
       toast.success(
         mode === "meeting_link"
-          ? "Call invitation sent"
-          : "WhatsApp call started"
+          ? translateUI("Call invitation sent")
+          : translateUI("WhatsApp call started")
       );
       if (call.joinUrl)
         window.open(call.joinUrl, "_blank", "noopener,noreferrer");
@@ -157,7 +161,7 @@ export function CallDialog({
             : undefined,
       });
       setCalls((current) => [call, ...current]);
-      toast.success("WhatsApp call permission request sent");
+      toast.success(translateUI("WhatsApp call permission request sent"));
       setMessage("");
       await refresh();
     } catch (error) {
@@ -191,7 +195,7 @@ export function CallDialog({
       setCalls((current) =>
         current.map((item) => (item._id === updated._id ? updated : item))
       );
-      toast.success("Call ended");
+      toast.success(translateUI("Call ended"));
     } catch (error) {
       toast.error(errorMessage(error));
     } finally {
@@ -203,11 +207,9 @@ export function CallDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='max-w-xl'>
         <DialogHeader>
-          <DialogTitle>Call {conversation.customerName}</DialogTitle>
+          <DialogTitle><LocalizedText text={"Call"} />{" "}{conversation.customerName}</DialogTitle>
           <DialogDescription>
-            Send a Google Meet or Microsoft Teams invitation on this channel, or
-            use native WhatsApp voice calling when the number and customer
-            permission allow it.
+            <LocalizedText text={"Send a Google Meet or Microsoft Teams invitation on this channel, or use native WhatsApp voice calling when the number and customer permission allow it."} />
           </DialogDescription>
         </DialogHeader>
 
@@ -220,17 +222,17 @@ export function CallDialog({
             <Input
               value={message}
               onChange={(event) => setMessage(event.target.value)}
-              placeholder='Optional invitation or permission context'
+              placeholder={t("Optional invitation or permission context")}
               maxLength={500}
             />
 
             <div className='grid gap-3 sm:grid-cols-2'>
               <div className='rounded-xl border p-4'>
                 <div className='mb-1 flex items-center gap-2 font-medium'>
-                  <HugeiconsIcon icon={Video01Icon} className='h-4 w-4' /> Meeting link
+                  <HugeiconsIcon icon={Video01Icon} className='h-4 w-4' />{" "}<LocalizedText text={"Meeting link"} />
                 </div>
                 <p className='text-muted-foreground mb-4 text-xs'>
-                  Creates a meeting and sends its link through{" "}
+                  <LocalizedText text={"Creates a meeting and sends its link through"} />{" "}
                   {conversation.platform}.
                 </p>
                 <div className='flex gap-2'>
@@ -244,7 +246,7 @@ export function CallDialog({
                         void create("meeting_link", callType, "google_meet")
                       }
                     >
-                      Google Meet
+                      <LocalizedText text={"Google Meet"} />
                     </Button>
                   )}
                   {capabilities.meetingLink.providers?.includes(
@@ -258,25 +260,23 @@ export function CallDialog({
                         void create("meeting_link", callType, "microsoft_teams")
                       }
                     >
-                      Teams
+                      <LocalizedText text={"Teams"} />
                     </Button>
                   )}
                 </div>
                 {!capabilities.meetingLink.available && (
                   <p className='mt-2 text-xs text-amber-600'>
-                    Connect Google Meet or reconnect Outlook with Teams meeting
-                    permission.
+                    <LocalizedText text={"Connect Google Meet or reconnect Outlook with Teams meeting permission."} />
                   </p>
                 )}
               </div>
 
               <div className='rounded-xl border p-4'>
                 <div className='mb-1 flex items-center gap-2 font-medium'>
-                  <HugeiconsIcon icon={Call02Icon} className='h-4 w-4' /> WhatsApp native
+                  <HugeiconsIcon icon={Call02Icon} className='h-4 w-4' />{" "}<LocalizedText text={"WhatsApp native"} />
                 </div>
                 <p className='text-muted-foreground mb-4 text-xs'>
-                  Voice calling through WhatsApp Business Calling. Customer
-                  permission is mandatory.
+                  <LocalizedText text={"Voice calling through WhatsApp Business Calling. Customer permission is mandatory."} />
                 </p>
                 {!capabilities.whatsappNative.available ? (
                   <p className='text-xs text-amber-600'>
@@ -307,13 +307,11 @@ export function CallDialog({
                       }
                       onClick={() => void requestPermission()}
                     >
-                      Request permission
+                      <LocalizedText text={"Request permission"} />
                     </Button>
                     {replyWindowClosed && permissionTemplates.length === 0 && (
                       <p className='text-xs text-amber-600'>
-                        The 24-hour window is closed. Create an approved
-                        WhatsApp template with a call permission request
-                        component first.
+                        <LocalizedText text={"The 24-hour window is closed. Create an approved WhatsApp template with a call permission request component first."} />
                       </p>
                     )}
                   </div>
@@ -323,13 +321,12 @@ export function CallDialog({
                     disabled={busy || !browserCanCall()}
                     onClick={() => void startVoiceCall()}
                   >
-                    Start voice call
+                    <LocalizedText text={"Start voice call"} />
                   </Button>
                 )}
                 {capabilities.whatsappNative.available && !browserCanCall() && (
                   <p className='mt-2 text-xs text-amber-600'>
-                    This browser cannot place calls. Use a current Chrome, Edge,
-                    Safari or Firefox over HTTPS.
+                    <LocalizedText text={"This browser cannot place calls. Use a current Chrome, Edge, Safari or Firefox over HTTPS."} />
                   </p>
                 )}
               </div>
@@ -337,7 +334,7 @@ export function CallDialog({
 
             {calls.length > 0 && (
               <div>
-                <p className='mb-2 text-sm font-medium'>Recent calls</p>
+                <p className='mb-2 text-sm font-medium'><LocalizedText text={"Recent calls"} /></p>
                 <div className='max-h-40 space-y-2 overflow-y-auto'>
                   {calls.map((call) => (
                     <div
@@ -386,7 +383,7 @@ export function CallDialog({
                                 target='_blank'
                                 rel='noreferrer'
                               >
-                                Join
+                                <LocalizedText text={"Join"} />
                               </a>
                             </Button>
                           )}
@@ -400,7 +397,7 @@ export function CallDialog({
                             disabled={busy}
                             onClick={() => void end(call)}
                           >
-                            End
+                            <LocalizedText text={"End"} />
                           </Button>
                         )}
                       </div>
@@ -414,7 +411,7 @@ export function CallDialog({
 
         <DialogFooter>
           <Button variant='outline' onClick={() => onOpenChange(false)}>
-            Close
+            <LocalizedText text={"Close"} />
           </Button>
         </DialogFooter>
       </DialogContent>

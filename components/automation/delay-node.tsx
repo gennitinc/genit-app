@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Clock01Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { Handle, type NodeProps, Position } from "reactflow";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface DelayNodeData {
   title: string;
@@ -28,6 +29,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function DelayNode({ id, data }: NodeProps<DelayNodeData>) {
+  const { t } = useLanguage();
   const isEdit = data.isEditMode;
   const unitLabel =
     DELAY_UNITS.find((u) => u.id === data.unit)?.label || data.unit;
@@ -81,7 +83,7 @@ export function DelayNode({ id, data }: NodeProps<DelayNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className={inputCls}
-                placeholder='Wait Step'
+                placeholder={t("Wait Step")}
               />
             </div>
 
@@ -129,7 +131,7 @@ export function DelayNode({ id, data }: NodeProps<DelayNodeData>) {
         ) : (
           <div className='space-y-1.5'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
             <div className='text-zinc-655 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-center text-[10px] dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <LocalizedText text={"Wait for"} />{" "}

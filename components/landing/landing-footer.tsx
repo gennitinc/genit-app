@@ -23,6 +23,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import type React from "react";
 import { useEffect, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 export function LandingFooter() {
   const [email, setEmail] = useState("");
@@ -333,7 +334,7 @@ export function LandingFooter() {
                         {t("Download on the")}
                       </div>
                       <div className='-mt-0.5 font-sans text-base leading-tight font-semibold'>
-                        App Store
+                        <LocalizedText text={"App Store"} />
                       </div>
                     </div>
                   </button>
@@ -372,7 +373,7 @@ export function LandingFooter() {
                         {t("GET IT ON")}
                       </div>
                       <div className='-mt-0.5 font-sans text-base leading-tight font-semibold'>
-                        Google Play
+                        <LocalizedText text={"Google Play"} />
                       </div>
                     </div>
                   </button>
@@ -383,7 +384,7 @@ export function LandingFooter() {
                 <a
                   href='https://www.linkedin.com/company/genit-ai/'
                   className='text-muted-foreground hover:text-foreground transition-colors'
-                  aria-label='LinkedIn'
+                  aria-label={t("LinkedIn")}
                 >
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -420,7 +421,7 @@ export function LandingFooter() {
                 <a
                   href='https://instagram.com/genitai'
                   className='text-muted-foreground hover:text-foreground transition-colors'
-                  aria-label='Instagram'
+                  aria-label={t("Instagram")}
                 >
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -442,7 +443,7 @@ export function LandingFooter() {
                 <a
                   href='https://www.youtube.com/@genitai'
                   className='text-muted-foreground hover:text-foreground transition-colors'
-                  aria-label='YouTube'
+                  aria-label={t("YouTube")}
                 >
                   <svg
                     xmlns='http://www.w3.org/2000/svg'

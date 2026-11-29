@@ -175,7 +175,7 @@ export function ChartBlock({
     <div className={cn("h-full min-h-[300px] w-full p-4", className)}>
       {config?.title && (
         <h3 className='mb-4 text-center text-lg font-semibold'>
-          {config.title}
+          <LocalizedText text={config.title} />
         </h3>
       )}
       <div className='h-[250px] w-full'>{renderChart()}</div>

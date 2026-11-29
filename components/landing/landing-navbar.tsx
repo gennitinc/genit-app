@@ -52,6 +52,7 @@ import { ArrowDown01Icon, ArrowRight02Icon, PanelRightIcon } from "@hugeicons/co
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 const featuredPlugins = [
   {
@@ -288,7 +289,7 @@ export function LandingNavbar() {
                               {plugin.name}
                             </span>
                             <span className='text-muted-foreground mt-0.5 block truncate text-xs'>
-                              {plugin.description}
+                              <LocalizedText text={plugin.description} />
                             </span>
                           </span>
                         </Link>

@@ -16,6 +16,8 @@ import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PlusSignIcon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Props = {
   campaignId: string;
@@ -45,11 +47,12 @@ function isVideo(post: SocialPost) {
 }
 
 export function CampaignContent({ campaignId, posts, total, loading }: Props) {
+  const { t } = useLanguage();
   const composeHref = `/visuals/posts?compose=1&campaignId=${campaignId}`;
 
   return (
     <Section
-      title='Posts'
+      title={t("Posts")}
       meta={
         total
           ? `${total} linked · reach and clicks count toward Performance`
@@ -58,7 +61,7 @@ export function CampaignContent({ campaignId, posts, total, loading }: Props) {
       action={
         <Button asChild size='sm' variant='outline'>
           <Link href={composeHref}>
-            <HugeiconsIcon icon={PlusSignIcon} /> New post
+            <HugeiconsIcon icon={PlusSignIcon} />{" "}<LocalizedText text={"New post"} />
           </Link>
         </Button>
       }
@@ -74,12 +77,12 @@ export function CampaignContent({ campaignId, posts, total, loading }: Props) {
           <table className={cn(tableClass, "min-w-[680px]")}>
             <thead className={theadClass}>
               <tr>
-                <th>Post</th>
-                <th className='w-28'>Platform</th>
-                <th className='w-28'>Status</th>
-                <th className='w-36'>Date</th>
-                <th className='w-20 text-right'>Reach</th>
-                <th className='w-20 text-right'>Clicks</th>
+                <th><LocalizedText text={"Post"} /></th>
+                <th className='w-28'><LocalizedText text={"Platform"} /></th>
+                <th className='w-28'><LocalizedText text={"Status"} /></th>
+                <th className='w-36'><LocalizedText text={"Date"} /></th>
+                <th className='w-20 text-right'><LocalizedText text={"Reach"} /></th>
+                <th className='w-20 text-right'><LocalizedText text={"Clicks"} /></th>
                 <th className='w-8' />
               </tr>
             </thead>
@@ -141,7 +144,7 @@ export function CampaignContent({ campaignId, posts, total, loading }: Props) {
                           href={post.permalink}
                           target='_blank'
                           rel='noreferrer'
-                          aria-label='Open published post'
+                          aria-label={t("Open published post")}
                           className='text-muted-foreground hover:text-foreground inline-flex'
                         >
                           <HugeiconsIcon icon={ArrowUpRight01Icon} className='size-4' />
@@ -155,7 +158,7 @@ export function CampaignContent({ campaignId, posts, total, loading }: Props) {
           </table>
           {total > posts.length && (
             <p className='text-muted-foreground mt-3 text-xs'>
-              Showing the latest {posts.length} of {total}.
+              <LocalizedText text={"Showing the latest"} />{" "}{posts.length} of {total}.
             </p>
           )}
         </div>
@@ -164,13 +167,12 @@ export function CampaignContent({ campaignId, posts, total, loading }: Props) {
           action={
             <Button asChild size='sm'>
               <Link href={composeHref}>
-                <HugeiconsIcon icon={PlusSignIcon} /> New post
+                <HugeiconsIcon icon={PlusSignIcon} />{" "}<LocalizedText text={"New post"} />
               </Link>
             </Button>
           }
         >
-          No posts yet. Create one here, or choose this campaign in any post’s
-          Campaign field.
+          <LocalizedText text={"No posts yet. Create one here, or choose this campaign in any post’s Campaign field."} />
         </Empty>
       )}
     </Section>

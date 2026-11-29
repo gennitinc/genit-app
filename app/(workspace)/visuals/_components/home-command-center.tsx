@@ -38,6 +38,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { PlusSignIcon, ArrowRight02Icon, SparklesIcon, PencilEdit01Icon, Delete02Icon, File02Icon, Clock01Icon, Calendar04Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 function formatDate(value?: string) {
   if (!value) return "Not scheduled";
@@ -170,7 +171,7 @@ export function HomeCommandCenter({
     },
     onError: (error) =>
       toast({
-        title: "Could not save post",
+        title: translateUI("Could not save post"),
         description: errorMessage(error),
         variant: "destructive",
       }),
@@ -185,11 +186,11 @@ export function HomeCommandCenter({
         ...current,
         [variables.field === "title" ? "title" : "content"]: text,
       }));
-      toast({ title: "AI enhancement added" });
+      toast({ title: translateUI("AI enhancement added") });
     },
     onError: (error) =>
       toast({
-        title: "Could not generate text",
+        title: translateUI("Could not generate text"),
         description: errorMessage(error),
         variant: "destructive",
       }),
@@ -213,7 +214,7 @@ export function HomeCommandCenter({
         (current = []) => current.filter((post) => post._id !== deletedId)
       );
       setDeleteTarget(null);
-      toast({ title: "Post deleted" });
+      toast({ title: translateUI("Post deleted") });
     },
     onError: (error, _deletedId, context) => {
       if (context?.previous) {
@@ -223,7 +224,7 @@ export function HomeCommandCenter({
         );
       }
       toast({
-        title: "Could not delete post",
+        title: translateUI("Could not delete post"),
         description: errorMessage(error),
         variant: "destructive",
       });

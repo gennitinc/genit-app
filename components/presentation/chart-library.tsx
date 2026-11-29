@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ChartColumnIcon, PieChartIcon, ChartLineData01Icon, ChartIncreaseIcon, Cancel01Icon, Settings01Icon, Download01Icon } from "@hugeicons/core-free-icons";
 import { useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface ChartData {
   labels: string[];
@@ -51,6 +52,7 @@ export function ChartLibrary({
   onClose,
   showHeader = true,
 }: ChartLibraryProps) {
+  const { t: tUI } = useLanguage();
   const [chartType, setChartType] = useState<ChartType>("bar");
   const [chartTitle, setChartTitle] = useState("");
   const [labels, setLabels] = useState("Q1, Q2, Q3, Q4");
@@ -184,7 +186,7 @@ export function ChartLibrary({
                 id='chart-title'
                 value={chartTitle}
                 onChange={(e) => setChartTitle(e.target.value)}
-                placeholder='e.g., Sales Overview'
+                placeholder={tUI("e.g., Sales Overview")}
                 className='h-9 text-sm'
               />
             </div>
@@ -233,7 +235,7 @@ export function ChartLibrary({
                 id='data-label'
                 value={dataLabel}
                 onChange={(e) => setDataLabel(e.target.value)}
-                placeholder='Sales, Revenue, etc.'
+                placeholder={tUI("Sales, Revenue, etc.")}
                 className='h-9 text-sm'
               />
             </div>

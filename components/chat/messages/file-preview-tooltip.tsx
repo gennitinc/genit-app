@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { File02Icon, PlayIcon, VolumeHighIcon, AlertCircleIcon } from "@hugeicons/core-free-icons";
 import type React from "react";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface FilePreviewTooltipProps {
   file: File;
@@ -19,6 +20,7 @@ export function FilePreviewTooltip({
   children,
   className = "",
 }: FilePreviewTooltipProps) {
+  const { t: tUI } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
   const [hasGenerated, setHasGenerated] = useState(false);
   const { previewData, isLoading, generatePreview, clearPreview } =
@@ -63,7 +65,7 @@ export function FilePreviewTooltip({
           <div className='p-2'>
             <img
               src={previewData.url || "/placeholder.svg"}
-              alt='File preview'
+              alt={tUI("File preview")}
               className='max-h-[200px] max-w-[300px] rounded border object-contain'
               onError={() => console.error("Failed to load image preview")}
             />

@@ -34,8 +34,12 @@ import { Message02Icon, CalendarCheckIn01Icon, LinkSquare02Icon, BotIcon, UserIc
 import Link from "next/link";
 import { toast } from "sonner";
 import { type ReactNode, useEffect, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => void }) {
+  const { t } = useLanguage();
   const { orgId } = useIntegrations();
   const queryClient = useQueryClient();
   const detail = useQuery({
@@ -75,7 +79,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
   function saveDetails() {
     const value = draft.dealValue.trim();
     if (value && (!Number.isFinite(Number(value)) || Number(value) < 0)) {
-      toast.error("Deal value must be a positive number");
+      toast.error(translateUI("Deal value must be a positive number"));
       return;
     }
     save.mutate(
@@ -85,7 +89,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
         lostReason: draft.lostReason,
         answers: draft.answers,
       },
-      { onSuccess: () => toast.success("Lead saved") }
+      { onSuccess: () => toast.success(translateUI("Lead saved")) }
     );
   }
 
@@ -95,7 +99,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
         {!lead ? (
           <div className='space-y-3 p-6'>
             <SheetHeader>
-              <SheetTitle className='sr-only'>Lead</SheetTitle>
+              <SheetTitle className='sr-only'><LocalizedText text={"Lead"} /></SheetTitle>
             </SheetHeader>
             {detail.isError ? (
               <p className='text-sm text-red-600'>{campaignError(detail.error, "Lead could not be loaded")}</p>
@@ -119,7 +123,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                   onValueChange={(value) => save.mutate({ stage: value as LeadStage })}
                   disabled={save.isPending}
                 >
-                  <SelectTrigger className='h-8 w-44 text-xs' aria-label='Stage'>
+                  <SelectTrigger className='h-8 w-44 text-xs' aria-label={t("Stage")}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -136,12 +140,12 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                 {lead.conversation && (
                   <Button asChild variant='outline' size='sm' className='h-8 text-xs'>
                     <Link href={`/visuals/inbox?conversation=${lead.conversation}`}>
-                      <HugeiconsIcon icon={Message02Icon} /> Open in inbox
+                      <HugeiconsIcon icon={Message02Icon} />{" "}<LocalizedText text={"Open in inbox"} />
                     </Link>
                   </Button>
                 )}
                 {lead.score > 0 && (
-                  <span className='text-muted-foreground text-xs'>Score {lead.score}/100</span>
+                  <span className='text-muted-foreground text-xs'><LocalizedText text={"Score"} />{" "}{lead.score}/100</span>
                 )}
               </div>
             </SheetHeader>
@@ -152,7 +156,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                   <HugeiconsIcon icon={CalendarCheckIn01Icon} className='mt-0.5 size-4 text-amber-600' />
                   <div className='min-w-0 flex-1'>
                     <p className='font-medium'>{formatSlot(lead.booking.start, lead.booking.timezone)}</p>
-                    <p className='text-muted-foreground text-xs'>Booked by the AI assistant · invite sent if email known</p>
+                    <p className='text-muted-foreground text-xs'><LocalizedText text={"Booked by the AI assistant · invite sent if email known"} /></p>
                   </div>
                   {lead.booking.eventLink && (
                     <a
@@ -160,7 +164,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                       target='_blank'
                       rel='noreferrer'
                       className='text-muted-foreground hover:text-foreground'
-                      aria-label='Open calendar event'
+                      aria-label={t("Open calendar event")}
                     >
                       <HugeiconsIcon icon={LinkSquare02Icon} className='size-4' />
                     </a>
@@ -168,17 +172,17 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                 </div>
               )}
 
-              <Block title='Overview'>
+              <Block title={t("Overview")}>
                 <dl className='grid grid-cols-2 gap-x-4 gap-y-2 text-xs'>
-                  <Fact label='Source'>{SOURCE_LABEL[lead.source] || lead.source}</Fact>
-                  <Fact label='Channel'>{lead.channel || "—"}</Fact>
-                  <Fact label='Captured'>{new Date(lead.createdAt).toLocaleString()}</Fact>
-                  <Fact label='First reply'>
+                  <Fact label={t("Source")}>{SOURCE_LABEL[lead.source] || lead.source}</Fact>
+                  <Fact label={t("Channel")}>{lead.channel || "—"}</Fact>
+                  <Fact label={t("Captured")}>{new Date(lead.createdAt).toLocaleString()}</Fact>
+                  <Fact label={t("First reply")}>
                     {lead.firstResponseAt
                       ? `after ${formatMinutes((new Date(lead.firstResponseAt).getTime() - new Date(lead.createdAt).getTime()) / 60_000)}`
                       : "Not yet"}
                   </Fact>
-                  <Fact label='Follow-up'>
+                  <Fact label={t("Follow-up")}>
                     {lead.followUp?.nextAt
                       ? `Next ${relativeTime(lead.followUp.nextAt)}`
                       : lead.followUp?.stoppedReason
@@ -187,36 +191,35 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                     {lead.followUp?.count ? ` · ${lead.followUp.count} sent` : ""}
                   </Fact>
                   {lead.attribution?.utmCampaign || lead.attribution?.adId ? (
-                    <Fact label='Campaign'>{lead.attribution.utmCampaign || `Ad ${lead.attribution.adId}`}</Fact>
+                    <Fact label={t("Campaign")}>{lead.attribution.utmCampaign || `Ad ${lead.attribution.adId}`}</Fact>
                   ) : null}
                 </dl>
                 <div className='mt-3 flex gap-2'>
                   {lead.followUp?.nextAt ? (
                     <Button variant='outline' size='sm' className='h-7 text-xs' onClick={() => save.mutate({ followUp: "stop" })}>
-                      Stop follow-ups
+                      <LocalizedText text={"Stop follow-ups"} />
                     </Button>
                   ) : (
                     !["booked", "won", "lost"].includes(stage) && (
                       <Button variant='outline' size='sm' className='h-7 text-xs' onClick={() => save.mutate({ followUp: "resume" })}>
-                        Follow up now
+                        <LocalizedText text={"Follow up now"} />
                       </Button>
                     )
                   )}
                 </div>
                 {lead.agentSkippedReason === "plan_limit" && (
                   <p className='mt-3 text-xs text-red-600 dark:text-red-400'>
-                    Your plan’s monthly AI lead limit was reached, so this lead was captured but not qualified or followed up
-                    automatically.
+                    <LocalizedText text={"Your plan’s monthly AI lead limit was reached, so this lead was captured but not qualified or followed up automatically."} />
                   </p>
                 )}
               </Block>
 
-              <Block title='Qualification' meta={lead.qualification?.summary}>
+              <Block title={t("Qualification")} meta={lead.qualification?.summary}>
                 <div className='space-y-2.5'>
                   {(detail.data?.questions || []).map((question) => (
                     <div key={question.key} className='grid grid-cols-[8rem_1fr] items-center gap-2'>
                       <Label htmlFor={`answer-${question.key}`} className='text-muted-foreground text-xs font-normal'>
-                        {question.label}
+                        <LocalizedText text={question.label} />
                         {question.required && <span aria-hidden> *</span>}
                       </Label>
                       <Input
@@ -228,7 +231,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                             answers: { ...current.answers, [question.key]: event.target.value },
                           }))
                         }
-                        placeholder='Not known yet'
+                        placeholder={t("Not known yet")}
                         className='h-8 text-sm'
                       />
                     </div>
@@ -236,11 +239,11 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                 </div>
               </Block>
 
-              <Block title='Deal'>
+              <Block title={t("Deal")}>
                 <div className='grid grid-cols-2 gap-3'>
                   <div className='space-y-1'>
                     <Label htmlFor='deal-value' className='text-xs'>
-                      Value{lead.currency ? ` (${lead.currency})` : ""}
+                      <LocalizedText text={"Value"} />{lead.currency ? ` (${lead.currency})` : ""}
                     </Label>
                     <Input
                       id='deal-value'
@@ -254,7 +257,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                   {stage === "lost" && (
                     <div className='space-y-1'>
                       <Label htmlFor='lost-reason' className='text-xs'>
-                        Lost reason
+                        <LocalizedText text={"Lost reason"} />
                       </Label>
                       <Input
                         id='lost-reason'
@@ -267,7 +270,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                 </div>
                 <div className='mt-3 space-y-1'>
                   <Label htmlFor='lead-notes' className='text-xs'>
-                    Notes
+                    <LocalizedText text={"Notes"} />
                   </Label>
                   <Textarea
                     id='lead-notes'
@@ -283,7 +286,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
               </Block>
 
               {!!detail.data?.messages.length && (
-                <Block title='Conversation' meta='Latest 50 messages'>
+                <Block title={t("Conversation")} meta='Latest 50 messages'>
                   <ol className='space-y-2'>
                     {detail.data.messages.map((message) => (
                       <li
@@ -310,7 +313,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
               )}
 
               {!!lead.stageHistory?.length && (
-                <Block title='History'>
+                <Block title={t("History")}>
                   <ol className='space-y-1.5 text-xs'>
                     {[...lead.stageHistory].reverse().map((entry, index) => (
                       <li key={index} className='flex items-baseline gap-2'>

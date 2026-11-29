@@ -899,3 +899,34 @@ export const translations: Record<
   es: { ...esGenerated, ...es },
   fr: { ...frGenerated, ...fr },
 };
+
+let activeLanguage: Language = "en";
+
+/** Called by LanguageProvider so code outside React render (toasts, handlers) can translate. */
+export function setActiveLanguage(language: Language) {
+  activeLanguage = language;
+}
+
+export function getActiveLanguage(): Language {
+  return activeLanguage;
+}
+
+export function translateText(language: Language, text: string): string {
+  return language === "en" ? text : (translations[language][text] ?? text);
+}
+
+/** Non-hook translation for event handlers and toasts; uses the active UI language. */
+export function translateUI(text: string): string {
+  return translateText(activeLanguage, text);
+}
+
+const localeTags: Record<Language, string> = {
+  en: "en-US",
+  es: "es-ES",
+  fr: "fr-FR",
+};
+
+/** BCP 47 tag for dates and numbers in the active UI language. */
+export function uiLocale(): string {
+  return localeTags[activeLanguage];
+}

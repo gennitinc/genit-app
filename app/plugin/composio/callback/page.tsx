@@ -91,7 +91,7 @@ export default function ComposioCallbackPage() {
             href={"/plugins"}
             className='mt-4 block font-medium text-violet-600 hover:underline dark:text-violet-400'
           >
-            Back to integrations
+            <LocalizedText text={"Back to integrations"} />
           </Link>
         ) : null}
       </div>

@@ -6,6 +6,7 @@ import { apiResponse } from "@/utils/apiResponse";
 import cookie from "js-cookie";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 const SESSION_DAYS = 30;
 
@@ -43,15 +44,15 @@ function Handoff() {
   if (failed) {
     return (
       <div className='flex min-h-[100dvh] flex-col items-center justify-center gap-4 bg-white px-6 text-center dark:bg-black'>
-        <p className='text-lg font-semibold'>This link has expired</p>
+        <p className='text-lg font-semibold'><LocalizedText text={"This link has expired"} /></p>
         <p className='text-muted-foreground text-sm'>
-          Open it again from the Genit app, or sign in here.
+          <LocalizedText text={"Open it again from the Genit app, or sign in here."} />
         </p>
         <a
           className='rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white'
           href={withAuthRedirect("/signin", next)}
         >
-          Sign in
+          <LocalizedText text={"Sign in"} />
         </a>
       </div>
     );

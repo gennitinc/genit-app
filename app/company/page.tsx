@@ -3,6 +3,7 @@ import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { useCases } from "@/lib/use-cases";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LocalizedText } from "@/components/localized-text";
 
 export const metadata: Metadata = {
   title: "About Genit",
@@ -53,15 +54,10 @@ export default function CompanyPage() {
         <article className='space-y-14'>
           <header className='space-y-6'>
             <h1 className='text-3xl font-bold tracking-tight text-neutral-950 md:text-5xl dark:text-white'>
-              Marketing tools for teams that don&apos;t have a marketing
-              department.
+              <LocalizedText text={"Marketing tools for teams that don&apos;t have a marketing department."} />
             </h1>
             <p className='text-base leading-8 text-pretty text-neutral-600 dark:text-neutral-400'>
-              Genit is a workspace where a founder, a shop owner, or a two-person
-              agency can make the graphics, write the posts, schedule them,
-              answer the replies, and run the campaign, without stitching
-              together a design app, a scheduler, an email tool, and three
-              inboxes.
+              <LocalizedText text={"Genit is a workspace where a founder, a shop owner, or a two-person agency can make the graphics, write the posts, schedule them, answer the replies, and run the campaign, without stitching together a design app, a scheduler, an email tool, and three inboxes."} />
             </p>
           </header>
 
@@ -75,21 +71,13 @@ export default function CompanyPage() {
 
           <section className='space-y-4'>
             <h2 className='text-xl font-semibold text-neutral-950 dark:text-white'>
-              Why we built it
+              <LocalizedText text={"Why we built it"} />
             </h2>
             <p className='text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-              AI made it cheap to generate a draft. It didn&apos;t make it
-              cheaper to ship one. Small teams still copy text from one app,
-              resize it in another, upload it to a third, and then lose track of
-              the comments it gets. The work in between is where most of the
-              time goes.
+              <LocalizedText text={"AI made it cheap to generate a draft. It didn&apos;t make it cheaper to ship one. Small teams still copy text from one app, resize it in another, upload it to a third, and then lose track of the comments it gets. The work in between is where most of the time goes."} />
             </p>
             <p className='text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-              So we put those steps in one place and connected them. A graphic
-              you make in chat is already in your media library. A post you
-              schedule shows up on the calendar. A reply to that post lands in
-              the same inbox as your email. An AI agent can do any of those
-              steps for you when you ask.
+              <LocalizedText text={"So we put those steps in one place and connected them. A graphic you make in chat is already in your media library. A post you schedule shows up on the calendar. A reply to that post lands in the same inbox as your email. An AI agent can do any of those steps for you when you ask."} />
             </p>
           </section>
 
@@ -103,7 +91,7 @@ export default function CompanyPage() {
 
           <section className='space-y-6'>
             <h2 className='text-xl font-semibold text-neutral-950 dark:text-white'>
-              What we believe
+              <LocalizedText text={"What we believe"} />
             </h2>
             <div className='space-y-6'>
               {beliefs.map((belief) => (
@@ -124,7 +112,7 @@ export default function CompanyPage() {
 
           <section className='space-y-4'>
             <h2 className='text-xl font-semibold text-neutral-950 dark:text-white'>
-              What&apos;s in Genit today
+              <LocalizedText text={"What&apos;s in Genit today"} />
             </h2>
             <div className='flex flex-wrap gap-2'>
               {useCases.map((useCase) => (
@@ -141,24 +129,23 @@ export default function CompanyPage() {
 
           <section className='space-y-4 rounded-2xl border border-neutral-200 p-6 sm:p-8 dark:border-neutral-800'>
             <h2 className='text-xl font-semibold text-neutral-950 dark:text-white'>
-              Try it, or talk to us
+              <LocalizedText text={"Try it, or talk to us"} />
             </h2>
             <p className='text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-              The Basic plan is free. If you want to suggest a feature or need
-              help, we read everything that comes in.
+              <LocalizedText text={"The Basic plan is free. If you want to suggest a feature or need help, we read everything that comes in."} />
             </p>
             <div className='flex flex-wrap items-center gap-4 pt-2'>
               <Link
                 href='/pricing'
                 className='rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-neutral-950'
               >
-                See plans
+                <LocalizedText text={"See plans"} />
               </Link>
               <Link
                 href='/contact'
                 className='text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white'
               >
-                Contact us →
+                <LocalizedText text={"Contact us →"} />
               </Link>
             </div>
           </section>

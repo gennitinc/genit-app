@@ -5,6 +5,8 @@ import type { AgentTask } from "@/lib/agents-api";
 import { LoadingFileLoader } from "@/utils/Loading";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkCircle02Icon, AlertCircleIcon, CircleIcon, TaskDone01Icon } from "@hugeicons/core-free-icons";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
 
 function Icon({ status }: { status: AgentTask["status"] }) {
   if (status === "running") return <LoadingFileLoader size={12} />;
@@ -18,12 +20,13 @@ function Icon({ status }: { status: AgentTask["status"] }) {
 }
 
 export function AgentPlan({ tasks }: { tasks: AgentTask[] }) {
+  const { t: tUI } = useLanguage();
   if (!tasks || tasks.length === 0) return null;
   const done = tasks.filter((t) => t.status === "done").length;
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={TaskDone01Icon} className='h-3.5 w-3.5' />}
-      title='Plan'
+      title={tUI("Plan")}
       meta={`${done}/${tasks.length}`}
     >
       <ol className='space-y-1.5'>
@@ -44,7 +47,7 @@ export function AgentPlan({ tasks }: { tasks: AgentTask[] }) {
                         : "text-foreground"
                 }
               >
-                {t.title}
+                <LocalizedText text={t.title} />
               </span>
               {t.detail && (
                 <span className='text-muted-foreground ml-1.5 text-[11.5px]'>

@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import type { LanguageModelUsage } from "ai";
 import { type ModelId, estimateCost } from "tokenlens";
 import { type ComponentProps, createContext, useContext } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const PERCENT_MAX = 100;
 const ICON_RADIUS = 10;
@@ -60,6 +61,7 @@ export const Context = ({
 );
 
 const ContextIcon = () => {
+  const { t } = useLanguage();
   const { usedTokens, maxTokens } = useContextValue();
   const circumference = 2 * Math.PI * ICON_RADIUS;
   const usedPercent = usedTokens / maxTokens;
@@ -67,7 +69,7 @@ const ContextIcon = () => {
 
   return (
     <svg
-      aria-label='Model context usage'
+      aria-label={t("Model context usage")}
       height='20'
       role='img'
       style={{ color: "currentcolor" }}

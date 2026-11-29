@@ -1,6 +1,7 @@
 import type { GtmCampaign } from "@/lib/gtm-api";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 /*
  * Campaign surfaces share a deliberately quiet vocabulary: hairline rules

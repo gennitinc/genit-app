@@ -19,6 +19,8 @@ import { SparklesIcon, ArrowRight02Icon, Image01Icon, PlusSignIcon, Cancel01Icon
 import { IconSourceView, type IconSource } from "@/components/ui/icon-source";
 import { toast } from "sonner";
 import { useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface StepBrandDnaProps {
   brand: BrandData;
@@ -93,12 +95,13 @@ export function StepBrandDna({
   onContinue,
   onBack,
 }: StepBrandDnaProps) {
+  const { t: tUI } = useLanguage();
   const logoRef = useRef<HTMLInputElement>(null);
   const [uploadingLogo, setUploadingLogo] = useState(false);
 
   const handleLogoUpload = async (file: File) => {
     if (file.size > 5 * 1024 * 1024) {
-      toast.error("Logo must be under 5MB");
+      toast.error(translateUI("Logo must be under 5MB"));
       return;
     }
     setUploadingLogo(true);
@@ -113,7 +116,7 @@ export function StepBrandDna({
         onChange({ brandLogo: data.onboarding.brandLogo });
       }
     } catch {
-      toast.error("Could not upload logo");
+      toast.error(translateUI("Could not upload logo"));
     } finally {
       setUploadingLogo(false);
     }
@@ -228,7 +231,7 @@ export function StepBrandDna({
             <Input
               value={brand.businessName}
               onChange={(e) => onChange({ businessName: e.target.value })}
-              placeholder='Brand name'
+              placeholder={tUI("Brand name")}
               className='h-12 border-0 bg-transparent px-2 text-2xl font-semibold text-neutral-900 shadow-none placeholder:text-neutral-400 focus-visible:ring-0 md:px-4 lg:px-6 dark:text-white dark:placeholder:text-neutral-500'
             />
             <Input
@@ -240,7 +243,7 @@ export function StepBrandDna({
             <Textarea
               value={brand.businessBio}
               onChange={(e) => onChange({ businessBio: e.target.value })}
-              placeholder='One-line description'
+              placeholder={tUI("One-line description")}
               rows={2}
               className='resize-none border-0 bg-transparent px-2 text-neutral-800 shadow-none placeholder:text-neutral-400 focus-visible:ring-0 md:px-4 lg:px-6 dark:text-neutral-200 dark:placeholder:text-neutral-600'
             />
@@ -254,7 +257,7 @@ export function StepBrandDna({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={brand.screenshot}
-                alt='site screenshot'
+                alt={tUI("site screenshot")}
                 className='w-full rounded-lg border border-neutral-200 dark:border-white/10'
               />
             </div>
@@ -270,44 +273,44 @@ export function StepBrandDna({
       <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
         {/* Left column */}
         <div className='space-y-6'>
-          <Card title='Fonts'>
+          <Card title={tUI("Fonts")}>
             <div className='grid grid-cols-2 gap-3'>
               <FontSelect
-                label='Headline'
+                label={tUI("Headline")}
                 value={brand.fontHeadline}
                 onChange={(v) => onChange({ fontHeadline: v })}
               />
               <FontSelect
-                label='Body'
+                label={tUI("Body")}
                 value={brand.fontBody}
                 onChange={(v) => onChange({ fontBody: v })}
               />
             </div>
           </Card>
 
-          <Card title='About Us'>
+          <Card title={tUI("About Us")}>
             <Textarea
               value={brand.aboutUs}
               onChange={(e) => onChange({ aboutUs: e.target.value })}
               rows={5}
-              placeholder='What does your brand do, and for whom?'
+              placeholder={tUI("What does your brand do, and for whom?")}
               className='border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-cyan-400/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-100 dark:placeholder:text-neutral-500'
             />
           </Card>
 
-          <Card title='Values'>
+          <Card title={tUI("Values")}>
             <ChipEditor
               values={brand.values}
               onChange={(values) => onChange({ values })}
-              placeholder='Add a value (e.g. Integrity)'
+              placeholder={tUI("Add a value (e.g. Integrity)")}
             />
           </Card>
 
-          <Card title='Voice Tone'>
+          <Card title={tUI("Voice Tone")}>
             <NumberedList
               values={brand.voiceTone}
               onChange={(voiceTone) => onChange({ voiceTone })}
-              placeholder='Add a tone word'
+              placeholder={tUI("Add a tone word")}
               max={5}
             />
           </Card>
@@ -315,7 +318,7 @@ export function StepBrandDna({
 
         {/* Right column */}
         <div className='space-y-6'>
-          <Card title='Colors'>
+          <Card title={tUI("Colors")}>
             <div className='flex flex-wrap items-center gap-3'>
               {colors.map((c, i) => (
                 <ColorSwatch
@@ -337,36 +340,36 @@ export function StepBrandDna({
             </div>
           </Card>
 
-          <Card title='Mission'>
+          <Card title={tUI("Mission")}>
             <Textarea
               value={brand.mission}
               onChange={(e) => onChange({ mission: e.target.value })}
               rows={3}
-              placeholder='One sentence — what you do, now.'
+              placeholder={tUI("One sentence — what you do, now.")}
               className='border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-cyan-400/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-100 dark:placeholder:text-neutral-500'
             />
           </Card>
 
-          <Card title='Vision'>
+          <Card title={tUI("Vision")}>
             <Textarea
               value={brand.vision}
               onChange={(e) => onChange({ vision: e.target.value })}
               rows={3}
-              placeholder="One sentence — where you're going."
+              placeholder={tUI("One sentence — where you're going.")}
               className='border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-cyan-400/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-100 dark:placeholder:text-neutral-500'
             />
           </Card>
 
-          <Card title='Slogan'>
+          <Card title={tUI("Slogan")}>
             <Input
               value={brand.slogan}
               onChange={(e) => onChange({ slogan: e.target.value })}
-              placeholder='A short tagline'
+              placeholder={tUI("A short tagline")}
               className='h-11 border-neutral-200 bg-white text-neutral-900 italic placeholder:text-neutral-400 focus-visible:ring-cyan-400/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-100 dark:placeholder:text-neutral-500'
             />
           </Card>
 
-          <Card title='Social profiles'>
+          <Card title={tUI("Social profiles")}>
             <div className='grid grid-cols-1 gap-2.5'>
               {(Object.keys(SOCIAL_META) as SocialPlatform[]).map((key) => {
                 const meta = SOCIAL_META[key];

@@ -23,6 +23,7 @@ import { apiResponse } from "@/utils/apiResponse";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import React, { useEffect, useRef, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 const VerifyEmailComp = () => {
   const router = useRouter();
@@ -46,7 +47,7 @@ const VerifyEmailComp = () => {
 
   const handleVerifyEmail = async (code: string = otpValue) => {
     if (code.length !== 6) {
-      toast.error("Please enter a valid 6-digit verification code");
+      toast.error(translateUI("Please enter a valid 6-digit verification code"));
       return;
     }
 
@@ -57,7 +58,7 @@ const VerifyEmailComp = () => {
       });
 
       if (response.status === 200) {
-        toast.success("Email verified successfully!");
+        toast.success(translateUI("Email verified successfully!"));
 
         // Fetch updated user data
         await fetchCurrentUser();
@@ -97,7 +98,7 @@ const VerifyEmailComp = () => {
       });
 
       if (response.status === 200) {
-        toast.success("A new verification code has been sent to your email");
+        toast.success(translateUI("A new verification code has been sent to your email"));
       }
     } catch (error: any) {
       const errorMessage =

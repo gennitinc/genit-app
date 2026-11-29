@@ -26,6 +26,8 @@ import { AlertCircleIcon, ZapIcon, CircleArrowUp02Icon, ArrowDown01Icon, Tick02I
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const MODELS_BY_TYPE = {
   text: [
@@ -116,6 +118,7 @@ export function WorkflowPremiumInput({
   availableModels: propModels,
   onSelectHistoryItem,
 }: PremiumInputProps) {
+  const { t } = useLanguage();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [serverModels, setServerModels] = useState<Model[]>([]);
   const [isLoadingModels, setIsLoadingModels] = useState(false);
@@ -334,7 +337,7 @@ export function WorkflowPremiumInput({
         textareaRef.current?.focus();
       });
     } catch (error: any) {
-      toast.error("Could not enhance prompt", {
+      toast.error(translateUI("Could not enhance prompt"), {
         description:
           error?.response?.data?.message ||
           error?.message ||
@@ -481,7 +484,7 @@ export function WorkflowPremiumInput({
             <TooltipTrigger asChild>
               <button
                 type='button'
-                aria-label='Enhance with AI'
+                aria-label={t("Enhance with AI")}
                 className='text-muted-foreground hover:text-foreground absolute top-1.5 right-1.5 z-10 inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-indigo-600/10 disabled:cursor-not-allowed disabled:opacity-50'
                 onClick={handleEnhancePrompt}
                 disabled={
@@ -580,7 +583,7 @@ export function WorkflowPremiumInput({
                           : "hover:bg-muted"
                       )}
                     >
-                      {ratio.label}
+                      <LocalizedText text={ratio.label} />
                       {aspectRatio === ratio.value && (
                         <HugeiconsIcon icon={Tick02Icon} className='h-3 w-3' />
                       )}

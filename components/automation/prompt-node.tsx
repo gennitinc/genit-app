@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { SparklesIcon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { Handle, type NodeProps, Position } from "reactflow";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface PromptNodeData {
   title: string;
@@ -23,6 +24,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function PromptNode({ id, data }: NodeProps<PromptNodeData>) {
+  const { t } = useLanguage();
   const isEdit = data.isEditMode;
 
   return (
@@ -74,7 +76,7 @@ export function PromptNode({ id, data }: NodeProps<PromptNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className={inputCls}
-                placeholder='AI Step Name'
+                placeholder={t("AI Step Name")}
               />
             </div>
 
@@ -88,14 +90,14 @@ export function PromptNode({ id, data }: NodeProps<PromptNodeData>) {
                   data.onNodeDataChange(id, { instruction: e.target.value })
                 }
                 className={cn(inputCls, "min-h-[60px] resize-none")}
-                placeholder='Describe what the AI should generate...'
+                placeholder={t("Describe what the AI should generate...")}
               />
             </div>
           </>
         ) : (
           <div className='space-y-1.5'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
             <div className='max-h-[70px] overflow-y-auto rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] text-zinc-600 dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <p className='leading-relaxed whitespace-pre-line text-zinc-700 dark:text-neutral-300'>

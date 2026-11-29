@@ -29,7 +29,9 @@ import { IconSourceView } from "@/components/ui/icon-source";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
+import { uiLocale } from "@/lib/i18n";
 const ConnectDialog = dynamic(() =>
   import("@/app/integrations/_components/connect-dialog").then(
     (module) => module.ConnectDialog
@@ -48,6 +50,7 @@ const CommunityStrip = dynamic(() =>
 const RANGE_PRESETS = [7, 30, 90] as const;
 
 export default function VisualsHomePage() {
+  const { t } = useLanguage();
   const [chartsReady, setChartsReady] = useState(false);
   const today = useMemo(() => new Date(), []);
   const [from, setFrom] = useState(() =>
@@ -159,7 +162,7 @@ export default function VisualsHomePage() {
       const key = isoDate(date);
       const day = byDate.get(key);
       return {
-        name: date.toLocaleDateString("en-US", {
+        name: date.toLocaleDateString(uiLocale(), {
           month: "short",
           day: "numeric",
         }),
@@ -224,8 +227,8 @@ export default function VisualsHomePage() {
             <Link
               href='/plugins'
               className='relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-50 bg-white text-zinc-700 shadow-sm ring-1 ring-zinc-200 transition hover:bg-zinc-100 dark:border-[#070707] dark:bg-[#151515] dark:text-white dark:ring-white/10 dark:hover:bg-white/10'
-              title='Add plugin'
-              aria-label='Add plugin'
+              title={t("Add plugin")}
+              aria-label={t("Add plugin")}
             >
               <HugeiconsIcon icon={PlusSignIcon} className='h-5 w-5' />
             </Link>
@@ -235,7 +238,7 @@ export default function VisualsHomePage() {
         <div className='flex w-full items-center gap-2 md:w-auto'>
           <div
             role='group'
-            aria-label='Date range'
+            aria-label={t("Date range")}
             className='flex flex-1 rounded-lg border border-zinc-200 bg-zinc-100 p-0.5 md:flex-none dark:border-white/10 dark:bg-white/5'
           >
             {RANGE_PRESETS.map((days) => {
@@ -356,10 +359,10 @@ export default function VisualsHomePage() {
                       <span className='truncate'>{integration.name}</span>
                       {pro && <HugeiconsIcon icon={CrownIcon} className='size-3.5 shrink-0 text-amber-500' />}
                     </span>
-                    <span className='mt-0.5 block truncate text-[13px] text-zinc-500 dark:text-white/50'>{integration.description}</span>
+                    <span className='mt-0.5 block truncate text-[13px] text-zinc-500 dark:text-white/50'><LocalizedText text={integration.description} /></span>
                   </span>
                   {status === "connected" ? (
-                    <HugeiconsIcon icon={CheckmarkCircle02Icon} className='size-6 shrink-0 text-emerald-600 dark:text-emerald-400' aria-label='Connected' />
+                    <HugeiconsIcon icon={CheckmarkCircle02Icon} className='size-6 shrink-0 text-emerald-600 dark:text-emerald-400' aria-label={t("Connected")} />
                   ) : (
                     <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs ${isSoon || pro || isManageable ? "bg-zinc-100 text-zinc-600 dark:bg-white/10 dark:text-white/60" : "bg-primary/10 text-primary"}`}>
                       <LocalizedText text={isManageable ? "Needs setup" : isSoon ? "Soon" : pro ? "Pro" : "Add"} />
@@ -373,7 +376,7 @@ export default function VisualsHomePage() {
                   <div className='min-w-0 flex-1'>
                     <h3 className='truncate text-base font-semibold tracking-tight'>{integration.name}</h3>
                     <p className='mt-1 line-clamp-2 text-sm leading-5 text-zinc-500 dark:text-zinc-400'>
-                      {integration.description}
+                      <LocalizedText text={integration.description} />
                     </p>
                   </div>
                   {isManageable ? (

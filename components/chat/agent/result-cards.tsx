@@ -27,6 +27,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { LinkSquare02Icon, Tick02Icon, Copy01Icon, CheckmarkCircle02Icon, File02Icon, Message01Icon, ChartIncreaseIcon, SentIcon, Mail01Icon, Folder01Icon, File01Icon, ChartColumnIcon, UserGroupIcon, Download01Icon, LayoutGridIcon, Forward01Icon, Target01Icon, SparklesIcon, Globe02Icon } from "@hugeicons/core-free-icons";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const getFullUrl = (url: string) => {
   if (!url) return "";
@@ -99,7 +101,7 @@ function VideoTranscriptCard({ data }: { data: any }) {
       footer={
         <div className='flex items-center justify-between gap-3'>
           <ExternalLinkInline href={data?.sourceUrl || "#"}>
-            Open video
+            <LocalizedText text={"Open video"} />
           </ExternalLinkInline>
           <button
             type='button'
@@ -274,6 +276,7 @@ function humanizeKey(key: string): string {
 }
 
 export function InsightsCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const metrics =
     data?.metrics || data?.insights || data?.stats || data?.report || data;
   const entries =
@@ -294,7 +297,7 @@ export function InsightsCard({ data }: { data: any }) {
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={ChartIncreaseIcon} className='h-3.5 w-3.5' />}
-      title='Insights'
+      title={t("Insights")}
       meta={<ProviderMeta data={data} />}
     >
       {entries.length === 0 ? (
@@ -321,12 +324,13 @@ export function InsightsCard({ data }: { data: any }) {
 
 // ─── Email sent ───
 export function EmailSentCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const item = data?.actionItem;
   const d = item?.data || {};
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={SentIcon} className='h-3.5 w-3.5' />}
-      title='Email sent'
+      title={t("Email sent")}
       meta={<ProviderMeta data={data} detail={d.to || data?.to} />}
       tone='success'
     >
@@ -379,12 +383,13 @@ export function EmailListCard({ data }: { data: any }) {
 
 // ─── Message sent (WhatsApp / Telegram) ───
 export function MessageSentCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const item = data?.actionItem;
   const d = item?.data || {};
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={SentIcon} className='h-3.5 w-3.5' />}
-      title='Message sent'
+      title={t("Message sent")}
       meta={<ProviderMeta data={data} detail={d.recipient || d.chat || d.to} />}
       tone='success'
     >
@@ -399,6 +404,7 @@ export function MessageSentCard({ data }: { data: any }) {
 
 // ─── Drive files ───
 export function DriveFilesCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const items: any[] = data?.files || [];
   return (
     <AgentCard
@@ -427,7 +433,7 @@ export function DriveFilesCard({ data }: { data: any }) {
                   target='_blank'
                   rel='noreferrer'
                   className='text-muted-foreground hover:text-foreground shrink-0'
-                  aria-label='Open'
+                  aria-label={t("Open")}
                 >
                   <HugeiconsIcon icon={LinkSquare02Icon} className='h-3.5 w-3.5' />
                 </a>
@@ -441,13 +447,14 @@ export function DriveFilesCard({ data }: { data: any }) {
 }
 
 export function GoogleFormCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const form = data?.result || data || {};
   const formUrl = form.formUrl || form.responderUri || form.url;
   const fieldCount = form.verifiedFieldCount ?? form.items?.length;
 
   return (
     <AgentCard
-      icon={<PluginLogo label='Google Forms' slug='googleforms' compact />}
+      icon={<PluginLogo label={t("Google Forms")} slug='googleforms' compact />}
       title={form.info?.title || "Google Form ready"}
       meta={
         typeof fieldCount === "number" ? `${fieldCount} fields` : data?.account
@@ -549,6 +556,7 @@ export function ContactListCard({ data }: { data: any }) {
 
 // ─── Generated Design/Video ───
 export function GeneratedDesignCard({ data }: { data: any }) {
+  const { t: tUI } = useLanguage();
   const isVideo = data.url?.endsWith(".mp4") || data.message?.includes("video");
   const isGeneratedImage = !isVideo && data.assetKind === "image";
   const { project, setFocusedGenerationId } = useProjectDesign();
@@ -577,15 +585,15 @@ export function GeneratedDesignCard({ data }: { data: any }) {
 
       if (response.data?.success) {
         toast({
-          title: "Selection saved",
-          description: "This version is now the active one for this card.",
+          title: translateUI("Selection saved"),
+          description: translateUI("This version is now the active one for this card."),
         });
       } else {
         throw new Error(response.data?.message || "Failed to update selection");
       }
     } catch (err: any) {
       toast({
-        title: "Error",
+        title: translateUI("Error"),
         description: err.message,
         variant: "destructive",
       });
@@ -599,8 +607,8 @@ export function GeneratedDesignCard({ data }: { data: any }) {
 
     if (!user) {
       toast({
-        title: "Authentication required",
-        description: "Please sign in to publish to inspiration",
+        title: translateUI("Authentication required"),
+        description: translateUI("Please sign in to publish to inspiration"),
         variant: "destructive",
       });
       router.push("/signin");
@@ -625,9 +633,9 @@ export function GeneratedDesignCard({ data }: { data: any }) {
           })
         );
         toast({
-          title: "Unpublished from inspiration",
+          title: translateUI("Unpublished from inspiration"),
           description:
-            "This content has been removed from the inspiration gallery",
+            translateUI("This content has been removed from the inspiration gallery"),
         });
         return;
       }
@@ -705,12 +713,12 @@ export function GeneratedDesignCard({ data }: { data: any }) {
       if (err?.response?.status === 409 || message.includes("already")) {
         setPublished(true);
         toast({
-          title: "Already published",
-          description: "This content has already been published to inspiration",
+          title: translateUI("Already published"),
+          description: translateUI("This content has already been published to inspiration"),
         });
       } else {
         toast({
-          title: "Publish failed",
+          title: translateUI("Publish failed"),
           description:
             err?.code === "ECONNABORTED"
               ? "The server did not respond. Please try again."
@@ -749,7 +757,7 @@ export function GeneratedDesignCard({ data }: { data: any }) {
             target='_blank'
             rel='noreferrer'
             className='hover:text-foreground text-muted-foreground transition-colors'
-            title='Download'
+            title={tUI("Download")}
             onClick={(e) => e.stopPropagation()}
           >
             <HugeiconsIcon icon={Download01Icon} className='h-3.5 w-3.5' />
@@ -970,7 +978,7 @@ export function GtmCampaignCard({ data }: { data: any }) {
 
               {item.research?.summary && (
                 <div>
-                  <div className='text-foreground font-medium'>Research</div>
+                  <div className='text-foreground font-medium'><LocalizedText text={"Research"} /></div>
                   <p className='text-muted-foreground mt-1 leading-relaxed'>
                     {item.research.summary}
                   </p>
@@ -994,7 +1002,7 @@ export function GtmCampaignCard({ data }: { data: any }) {
               {item.plan?.funnel?.length > 0 && (
                 <div>
                   <div className='text-foreground font-medium'>
-                    Campaign plan
+                    <LocalizedText text={"Campaign plan"} />
                   </div>
                   <ol className='mt-1.5 space-y-1.5'>
                     {item.plan.funnel.map((stage: any) => (
@@ -1074,8 +1082,7 @@ export function GtmOutboundCard({ data }: { data: any }) {
       </div>
       {data?.rejected?.length > 0 && (
         <p className='text-muted-foreground mt-2 text-[12px]'>
-          {data.rejected.length} recipient(s) were skipped; their reasons remain
-          available in this campaign’s chat history.
+          {data.rejected.length}{" "}<LocalizedText text={"recipient(s) were skipped; their reasons remain available in this campaign’s chat history."} />
         </p>
       )}
     </AgentCard>
@@ -1083,6 +1090,7 @@ export function GtmOutboundCard({ data }: { data: any }) {
 }
 
 export function GtmAttributionCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const metrics = data?.metrics || data?.attribution?.metrics || {};
   const conversionValue =
     data?.conversionValue ?? data?.attribution?.conversionValue ?? 0;
@@ -1090,7 +1098,7 @@ export function GtmAttributionCard({ data }: { data: any }) {
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={ChartColumnIcon} className='h-3.5 w-3.5' />}
-      title='GTM attribution'
+      title={t("GTM attribution")}
       meta={data?.campaign?.name}
       tone='success'
     >
@@ -1116,12 +1124,13 @@ export function GtmAttributionCard({ data }: { data: any }) {
 }
 
 export function GtmOptimizerCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const recommendations: any[] =
     data?.recommendations || data?.campaign?.recommendations || [];
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={SparklesIcon} className='h-3.5 w-3.5' />}
-      title='Optimizer recommendations'
+      title={t("Optimizer recommendations")}
       meta={`${recommendations.length} new`}
       tone='success'
     >
@@ -1144,6 +1153,7 @@ export function GtmOptimizerCard({ data }: { data: any }) {
 }
 
 export function GtmPdfReportCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const report = data?.report || data;
   const url = getFullUrl(report?.url || "");
   const { setArtifactPreview } = useProjectDesign();
@@ -1163,7 +1173,7 @@ export function GtmPdfReportCard({ data }: { data: any }) {
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={File02Icon} className='h-3.5 w-3.5' />}
-      title='PDF report ready'
+      title={t("PDF report ready")}
       meta={report?.campaignName}
       tone='success'
     >
@@ -1368,11 +1378,12 @@ export function DocumentArtifactCard({ data }: { data: any }) {
 }
 
 export function DocumentListCard({ data }: { data: any }) {
+  const { t } = useLanguage();
   const artifacts: any[] = data?.artifacts || [];
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={File02Icon} className='h-3.5 w-3.5' />}
-      title='Documents'
+      title={t("Documents")}
       meta={`${artifacts.length} recent`}
     >
       <ul className='divide-border/70 -mx-3.5 -my-3 divide-y dark:divide-white/10'>

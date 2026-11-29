@@ -23,6 +23,8 @@ import { RefreshIcon, Search01Icon, Cancel01Icon, Delete02Icon, Message01Icon, C
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface Project {
   _id: string;
@@ -46,6 +48,7 @@ interface Project {
 }
 
 function ChatHistoryPage() {
+  const { t: tUI } = useLanguage();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const { user } = useUserContext();
   const router = useRouter();
@@ -409,13 +412,13 @@ function ChatHistoryPage() {
         setProjects((prevProjects) =>
           prevProjects.filter((project) => project._id !== projectId)
         );
-        toast.success("Project archived successfully");
+        toast.success(translateUI("Project archived successfully"));
       } else {
-        toast.error("Failed to archive project");
+        toast.error(translateUI("Failed to archive project"));
       }
     } catch (error: any) {
       console.error("Error archiving project:", error);
-      toast.error(error.response?.data?.message || "Failed to archive project");
+      toast.error(error.response?.data?.message || translateUI("Failed to archive project"));
     }
   };
 
@@ -454,7 +457,7 @@ function ChatHistoryPage() {
         );
     } catch (error: any) {
       console.error("Error deleting project:", error);
-      toast.error(error.response?.data?.message || "Failed to delete project");
+      toast.error(error.response?.data?.message || translateUI("Failed to delete project"));
     } finally {
       setIsDeletingProject(false);
       setActiveProject(null);
@@ -525,7 +528,7 @@ function ChatHistoryPage() {
                   type='text'
                   value={searchInputVal}
                   onChange={handleSearchChange}
-                  placeholder='Search projects by title or prompt...'
+                  placeholder={tUI("Search projects by title or prompt...")}
                   className='h-10 w-full border border-zinc-200 bg-zinc-50 pr-9 pl-9 dark:border-zinc-800 dark:bg-zinc-950'
                 />
                 {searchInputVal && (
@@ -561,7 +564,7 @@ function ChatHistoryPage() {
                               )
                         )
                       }
-                      aria-label='Select all loaded chats'
+                      aria-label={tUI("Select all loaded chats")}
                     />
                     <span>
                       {selectedProjectIds.size
@@ -580,7 +583,7 @@ function ChatHistoryPage() {
                     className='gap-2'
                   >
                     <HugeiconsIcon icon={Delete02Icon} className='h-3.5 w-3.5' />
-                    Delete selected
+                    <LocalizedText text={"Delete selected"} />
                   </Button>
                 </div>
               )}
@@ -725,7 +728,7 @@ function ChatHistoryPage() {
                                       e.stopPropagation();
                                       // TODO: Implement delete for image/video/presentation projects
                                       toast.info(
-                                        "Delete functionality coming soon for this project type"
+                                        translateUI("Delete functionality coming soon for this project type")
                                       );
                                     }}
                                   >

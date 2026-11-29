@@ -72,6 +72,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export { POST_PLATFORMS } from "@/lib/social-posts-api";
 
@@ -317,6 +318,7 @@ export function PostEditorDialog({
   onSave,
   onEnhanceText,
 }: PostEditorDialogProps) {
+  const { t: tUI } = useLanguage();
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const campaignOptions = useCampaignOptions(open);
   const connectedPlatforms = useMemo(
@@ -532,7 +534,7 @@ export function PostEditorDialog({
             type='button'
             size='icon'
             variant='ghost'
-            aria-label='Enhance with AI'
+            aria-label={tUI("Enhance with AI")}
             className='h-7 w-7 shrink-0 rounded-md text-zinc-500 hover:bg-white/[0.06] hover:text-zinc-100'
             disabled={isGeneratingText}
             onClick={() => onEnhanceText(field)}
@@ -635,12 +637,12 @@ export function PostEditorDialog({
         </div>
         <Textarea
           id='post-content'
-          aria-label='Caption'
+          aria-label={tUI("Caption")}
           value={form.content}
           onChange={(event) =>
             setForm((current) => ({ ...current, content: event.target.value }))
           }
-          placeholder='Write your post…'
+          placeholder={tUI("Write your post…")}
           className='min-h-[220px] resize-none rounded-none border-0 bg-transparent px-3.5 py-3 text-[14px] leading-6 text-zinc-100 shadow-none placeholder:text-zinc-600 focus-visible:ring-0 focus-visible:ring-offset-0'
         />
         <div className='flex items-center justify-between gap-2 px-3.5 pb-2'>
@@ -689,7 +691,7 @@ export function PostEditorDialog({
       </h3>
       <div
         role='radiogroup'
-        aria-label='Post status'
+        aria-label={tUI("Post status")}
         className='grid grid-cols-3 rounded-md border border-white/[0.08] p-0.5'
       >
         {(
@@ -721,7 +723,7 @@ export function PostEditorDialog({
       {form.status === "scheduled" && (
         <Input
           id='scheduled-for'
-          aria-label='Publish time'
+          aria-label={tUI("Publish time")}
           type='datetime-local'
           min={new Date(Date.now() - new Date().getTimezoneOffset() * 60_000)
             .toISOString()
@@ -741,7 +743,7 @@ export function PostEditorDialog({
 
   const youtubeSettings = (
     <>
-      <Field label='Playlist'>
+      <Field label={tUI("Playlist")}>
         <Select
           value={selectedYouTubePlaylistValue}
           disabled={!youtubeIntegrationId || isLoadingYoutubePlaylists}
@@ -815,7 +817,7 @@ export function PostEditorDialog({
                 youtubePlaylistTitle: event.target.value,
               }))
             }
-            placeholder='Playlist name'
+            placeholder={tUI("Playlist name")}
             className={FIELD}
           />
           <Textarea
@@ -827,11 +829,11 @@ export function PostEditorDialog({
               }))
             }
             rows={2}
-            placeholder='Playlist description'
+            placeholder={tUI("Playlist description")}
             className='min-h-0 resize-none rounded-md border-white/10 bg-white/[0.03] text-[13px] text-zinc-200 placeholder:text-zinc-600'
           />
           <PrivacySelect
-            label='Playlist visibility'
+            label={tUI("Playlist visibility")}
             value={form.youtubePlaylistPrivacyStatus}
             onChange={(value) =>
               setForm((current) => ({
@@ -843,7 +845,7 @@ export function PostEditorDialog({
         </div>
       )}
       <PrivacySelect
-        label='Video visibility'
+        label={tUI("Video visibility")}
         value={form.youtubePrivacyStatus}
         onChange={(value) =>
           setForm((current) => ({ ...current, youtubePrivacyStatus: value }))
@@ -858,7 +860,7 @@ export function PostEditorDialog({
           onCheckedChange={(checked) =>
             setForm((current) => ({ ...current, youtubeMadeForKids: checked }))
           }
-          aria-label='Made for kids'
+          aria-label={tUI("Made for kids")}
         />
       </label>
     </>
@@ -889,12 +891,12 @@ export function PostEditorDialog({
           </h3>
           {PLATFORM_RULES[platform]?.summary && (
             <p className='mt-1 text-[11px] leading-4 text-zinc-600'>
-              {PLATFORM_RULES[platform].summary}
+              <LocalizedText text={PLATFORM_RULES[platform].summary} />
             </p>
           )}
         </div>
         {accounts.length > 1 || !form.integrationIds[platform] ? (
-          <Field label='Account'>
+          <Field label={tUI("Account")}>
             <Select
               value={form.integrationIds[platform] || undefined}
               onValueChange={(value) => {
@@ -917,7 +919,7 @@ export function PostEditorDialog({
               }}
             >
               <SelectTrigger className={FIELD}>
-                <SelectValue placeholder='Select account' />
+                <SelectValue placeholder={tUI("Select account")} />
               </SelectTrigger>
               <SelectContent className={MENU}>
                 {accounts.map((account) => (
@@ -963,7 +965,7 @@ export function PostEditorDialog({
           </Field>
         ) : null}
         {platform === "tiktok" && options?.privacyLevels.length ? (
-          <Field label='Who can view'>
+          <Field label={tUI("Who can view")}>
             <Select
               value={form.tiktokPrivacyLevel}
               onValueChange={(value) =>
@@ -979,7 +981,7 @@ export function PostEditorDialog({
               <SelectContent className={MENU}>
                 {options.privacyLevels.map((level) => (
                   <SelectItem key={level.value} value={level.value}>
-                    {level.label}
+                    <LocalizedText text={level.label} />
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -1012,7 +1014,7 @@ export function PostEditorDialog({
         }
         disabled={campaignOptions.isLoading}
       >
-        <SelectTrigger className={FIELD} aria-label='Campaign'>
+        <SelectTrigger className={FIELD} aria-label={tUI("Campaign")}>
           <SelectValue
             placeholder={
               campaignOptions.isLoading ? "Loading campaigns…" : "No campaign"
@@ -1025,7 +1027,7 @@ export function PostEditorDialog({
           </SelectItem>
           {form.campaignId &&
             !campaigns.some((item) => item._id === form.campaignId) && (
-              <SelectItem value={form.campaignId}>Linked campaign</SelectItem>
+              <SelectItem value={form.campaignId}><LocalizedText text={"Linked campaign"} /></SelectItem>
             )}
           {campaigns.map((campaign) => (
             <SelectItem key={campaign._id} value={campaign._id}>
@@ -1140,7 +1142,7 @@ export function PostEditorDialog({
                 type='button'
                 onClick={() => onOpenChange(false)}
                 className='-mr-1.5 rounded-md p-1.5 text-zinc-500 transition hover:bg-white/[0.06] hover:text-white'
-                aria-label='Close post composer'
+                aria-label={tUI("Close post composer")}
               >
                 <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />
               </button>

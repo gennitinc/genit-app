@@ -8,6 +8,8 @@ import { Image01Icon, FileVideoIcon, FileAudioIcon, File02Icon, Upload01Icon, De
 import { Handle, type NodeProps, Position } from "reactflow";
 import React, { useRef } from "react";
 import { toast } from "sonner";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface UploadNodeData {
   title: string;
@@ -23,6 +25,7 @@ interface UploadNodeData {
 }
 
 export function UploadNode({ id, data }: NodeProps<UploadNodeData>) {
+  const { t: tUI } = useLanguage();
   const isEdit = data.isEditMode;
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -64,7 +67,7 @@ export function UploadNode({ id, data }: NodeProps<UploadNodeData>) {
       });
     } catch (error: any) {
       data.onNodeDataChange(id, { isUploading: false });
-      toast.error(error?.response?.data?.message || "Could not upload asset");
+      toast.error(error?.response?.data?.message || translateUI("Could not upload asset"));
     } finally {
       e.target.value = "";
     }
@@ -140,7 +143,7 @@ export function UploadNode({ id, data }: NodeProps<UploadNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className='w-full rounded border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-800 transition-colors outline-none focus:border-emerald-500/50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-200'
-                placeholder='Asset Step Name'
+                placeholder={tUI("Asset Step Name")}
               />
             </div>
 
@@ -199,7 +202,7 @@ export function UploadNode({ id, data }: NodeProps<UploadNodeData>) {
         ) : (
           <div className='space-y-3'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
 
             {data.fileName ? (

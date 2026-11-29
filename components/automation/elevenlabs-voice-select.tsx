@@ -5,6 +5,7 @@ import Loading from "@/utils/Loading";
 import { voiceApi } from "@/utils/inspire-api";
 
 import { useEffect, useRef, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 type Props = {
   value?: string;
@@ -48,7 +49,7 @@ export function ElevenLabsVoiceSelect({ value, onChange }: Props) {
   return (
     <div>
       <label className='mb-1 block text-[9px] font-medium tracking-wider text-zinc-500 uppercase dark:text-neutral-400'>
-        Voice
+        <LocalizedText text={"Voice"} />
       </label>
       <div className='relative'>
         <select

@@ -14,6 +14,8 @@ import { communityApi } from "@/utils/inspire-api";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowExpand01Icon, Image01Icon, RefreshIcon, Copy01Icon, Download01Icon, Share08Icon, Upload01Icon, PaintBoardIcon, ComputerIcon, Clock01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface GeneratedImage {
   id: string;
@@ -53,6 +55,7 @@ export function ImagePreviewTab({
   onTabChange,
   onDrawerClose,
 }: ImagePreviewTabProps) {
+  const { t: tUI } = useLanguage();
   const [publishing, setPublishing] = useState(false);
   const [publishedImageIds, setPublishedImageIds] = useState<Set<string>>(
     new Set()
@@ -119,14 +122,14 @@ export function ImagePreviewTab({
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
       toast({
-        title: "Download started",
-        description: "Your image is being downloaded",
+        title: translateUI("Download started"),
+        description: translateUI("Your image is being downloaded"),
       });
     } catch (error) {
       console.error("Error downloading image:", error);
       toast({
-        title: "Download failed",
-        description: "Failed to download image. Please try again.",
+        title: translateUI("Download failed"),
+        description: translateUI("Failed to download image. Please try again."),
         variant: "destructive",
       });
     }
@@ -144,15 +147,15 @@ export function ImagePreviewTab({
           url: currentImage.url,
         });
         toast({
-          title: "Shared",
-          description: "Image shared successfully",
+          title: translateUI("Shared"),
+          description: translateUI("Image shared successfully"),
         });
       } else {
         // Fallback: Copy URL to clipboard
         await navigator.clipboard.writeText(currentImage.url);
         toast({
-          title: "Link copied",
-          description: "Image URL copied to clipboard",
+          title: translateUI("Link copied"),
+          description: translateUI("Image URL copied to clipboard"),
         });
       }
     } catch (error: any) {
@@ -160,8 +163,8 @@ export function ImagePreviewTab({
         // Fallback: Copy URL to clipboard
         await navigator.clipboard.writeText(currentImage.url);
         toast({
-          title: "Link copied",
-          description: "Image URL copied to clipboard",
+          title: translateUI("Link copied"),
+          description: translateUI("Image URL copied to clipboard"),
         });
       }
     }
@@ -194,13 +197,13 @@ export function ImagePreviewTab({
             return newMap;
           });
           toast({
-            title: "Unpublished",
-            description: "Image has been removed from the community",
+            title: translateUI("Unpublished"),
+            description: translateUI("Image has been removed from the community"),
           });
         } catch (error: any) {
           console.error("Error unpublishing image:", error);
           toast({
-            title: "Unpublish failed",
+            title: translateUI("Unpublish failed"),
             description:
               error?.response?.data?.message ||
               error?.message ||
@@ -244,13 +247,13 @@ export function ImagePreviewTab({
       }
 
       toast({
-        title: "Post published",
-        description: "Your image has been published to the community",
+        title: translateUI("Post published"),
+        description: translateUI("Your image has been published to the community"),
       });
     } catch (error: any) {
       console.error("Error publishing image:", error);
       toast({
-        title: "Publish failed",
+        title: translateUI("Publish failed"),
         description:
           error?.response?.data?.message ||
           error?.message ||
@@ -337,7 +340,7 @@ export function ImagePreviewTab({
                   type='button'
                   onClick={handleFullscreen}
                   className='flex h-8 w-8 items-center justify-center rounded-lg bg-black/50 text-white transition-colors hover:bg-black/70'
-                  title='Fullscreen'
+                  title={tUI("Fullscreen")}
                 >
                   <HugeiconsIcon icon={ArrowExpand01Icon} className='h-4 w-4' />
                 </button>
@@ -432,8 +435,8 @@ export function ImagePreviewTab({
                       onPromptRestore(currentImage.prompt);
                       onDrawerClose?.(); // Close drawer on mobile
                       toast({
-                        title: "Prompt restored",
-                        description: "Click Generate to recreate",
+                        title: translateUI("Prompt restored"),
+                        description: translateUI("Click Generate to recreate"),
                       });
                     }
                   }}
@@ -457,8 +460,8 @@ export function ImagePreviewTab({
                     if (currentImage) {
                       navigator.clipboard.writeText(currentImage.prompt);
                       toast({
-                        title: "Prompt copied",
-                        description: "Prompt copied to clipboard",
+                        title: translateUI("Prompt copied"),
+                        description: translateUI("Prompt copied to clipboard"),
                       });
                     }
                   }}

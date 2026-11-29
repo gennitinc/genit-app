@@ -6,6 +6,7 @@ import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { ZapIcon, ArrowDataTransferHorizontalIcon, SparklesIcon, GitBranchIcon, Clock01Icon, CircleArrowUp02Icon, GlobeIcon, Upload01Icon } from "@hugeicons/core-free-icons";
 import { IconSourceView, type IconSource } from "@/components/ui/icon-source";
 import { Handle, Position } from "reactflow";
+import { LocalizedText } from "@/components/localized-text";
 
 const NODE_META = {
   trigger: { label: "Trigger", icon: ZapIcon, color: "text-amber-400" },
@@ -99,7 +100,7 @@ export function AutomationNodeView({
 
       <div className='min-w-0 flex-1'>
         <p className='mb-1 text-[9px] font-semibold tracking-[0.14em] text-zinc-500 uppercase'>
-          {meta.label}
+          <LocalizedText text={meta.label} />
         </p>
         <h3 className='truncate text-[13px] font-semibold text-zinc-100'>
           {data.title || meta.label}

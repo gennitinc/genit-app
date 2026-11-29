@@ -143,10 +143,13 @@ import {
   useRef,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 function ConversationListSkeleton({ rows = 7 }: { rows?: number }) {
+  const { t } = useLanguage();
   return (
-    <div role='status' aria-label='Loading conversations' className='space-y-1'>
+    <div role='status' aria-label={t("Loading conversations")} className='space-y-1'>
       <span className='sr-only'>
         <LocalizedText text={"Loading conversations"} />
       </span>
@@ -172,10 +175,11 @@ function ConversationListSkeleton({ rows = 7 }: { rows?: number }) {
 }
 
 function MessageThreadSkeleton() {
+  const { t } = useLanguage();
   return (
     <div
       role='status'
-      aria-label='Loading messages'
+      aria-label={t("Loading messages")}
       className='mx-auto max-w-3xl space-y-5'
     >
       <span className='sr-only'>
@@ -208,6 +212,7 @@ function EmailMessageBody({
   html: string;
   fallback: string;
 }) {
+  const { t: tUI } = useLanguage();
   const [safeHtml, setSafeHtml] = useState("");
   const [height, setHeight] = useState<number | null>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -388,7 +393,7 @@ function EmailMessageBody({
       {height === null && (
         <div
           role='status'
-          aria-label='Loading email content'
+          aria-label={tUI("Loading email content")}
           className='absolute inset-0 z-10 space-y-4 bg-white p-5'
         >
           <Skeleton className='h-6 w-1/3 motion-reduce:animate-none' />
@@ -399,7 +404,7 @@ function EmailMessageBody({
       )}
       <iframe
         ref={iframeRef}
-        title='Email message body'
+        title={tUI("Email message body")}
         srcDoc={srcDoc}
         sandbox='allow-popups allow-popups-to-escape-sandbox allow-same-origin'
         referrerPolicy='no-referrer'
@@ -520,7 +525,7 @@ function SocialPostEmbed({ embed }: { embed: SocialEmbed }) {
         className='text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 px-1 text-xs font-semibold'
       >
         <PlatformIcon platform={embed.platform} className='h-3.5 w-3.5' />
-        Open in {embed.label}
+        <LocalizedText text={"Open in"} />{" "}{embed.label}
       </a>
     </div>
   );
@@ -580,7 +585,7 @@ function UnsharedContent({
         <div className='min-w-0 flex-1'>
           <p className='truncate text-sm font-bold'>{contact.customerName}</p>
           <p className='text-muted-foreground truncate text-xs'>
-            {handle ? `@${handle} · ` : ""}shared a post
+            {handle ? `@${handle} · ` : ""}<LocalizedText text={"shared a post"} />
           </p>
         </div>
         <PlatformIcon platform={platform} className='h-5 w-5' />
@@ -769,6 +774,7 @@ function CustomerAvatar({
 }
 
 export default function InboxPage() {
+  const { t: tUI } = useLanguage();
   const { resolvedTheme } = useTheme();
   const router = useRouter();
   const { user: currentUser } = useUserContext();
@@ -1297,7 +1303,7 @@ export default function InboxPage() {
         onError: (error: any) =>
           toast.error(
             error?.response?.data?.message ||
-              "Inbox channels could not be synchronized"
+              translateUI("Inbox channels could not be synchronized")
           ),
       }
     );
@@ -1375,7 +1381,7 @@ export default function InboxPage() {
         if (!cancelled)
           toast.error(
             error?.response?.data?.message ||
-              "WhatsApp templates could not be loaded"
+              translateUI("WhatsApp templates could not be loaded")
           );
       })
       .finally(() => {
@@ -1400,7 +1406,7 @@ export default function InboxPage() {
         },
         onError: (error: any) =>
           toast.error(
-            error?.response?.data?.message || "Your reply could not be sent"
+            error?.response?.data?.message || translateUI("Your reply could not be sent")
           ),
         onSettled: () => {
           sendLockRef.current = false;
@@ -1436,7 +1442,7 @@ export default function InboxPage() {
       .slice(0, selectedTemplateVariableCount)
       .map((value) => value.trim());
     if (values.some((value) => !value)) {
-      toast.error("Complete every template variable before sending");
+      toast.error(translateUI("Complete every template variable before sending"));
       return;
     }
     sendTemplateMutation.mutate(
@@ -1459,11 +1465,11 @@ export default function InboxPage() {
           : undefined,
       },
       {
-        onSuccess: () => toast.success("WhatsApp template sent"),
+        onSuccess: () => toast.success(translateUI("WhatsApp template sent")),
         onError: (error: any) =>
           toast.error(
             error?.response?.data?.message ||
-              "WhatsApp template could not be sent"
+              translateUI("WhatsApp template could not be sent")
           ),
       }
     );
@@ -1480,7 +1486,7 @@ export default function InboxPage() {
       setAttachments((current) => [...current, ...uploaded]);
     } catch (error: any) {
       toast.error(
-        error?.response?.data?.message || "The attachment could not be uploaded"
+        error?.response?.data?.message || translateUI("The attachment could not be uploaded")
       );
     } finally {
       setIsUploading(false);
@@ -1496,7 +1502,7 @@ export default function InboxPage() {
       setReply(draft);
     } catch (error: any) {
       toast.error(
-        error?.response?.data?.message || "AI could not write a reply"
+        error?.response?.data?.message || translateUI("AI could not write a reply")
       );
     } finally {
       setIsWriting(false);
@@ -1511,12 +1517,12 @@ export default function InboxPage() {
         onSuccess: () =>
           toast.success(
             nextStatus === "resolved"
-              ? "Conversation resolved"
+              ? translateUI("Conversation resolved")
               : nextStatus === "snoozed"
-                ? "Conversation snoozed"
-                : "Conversation reopened"
+                ? translateUI("Conversation snoozed")
+                : translateUI("Conversation reopened")
           ),
-        onError: () => toast.error("Conversation could not be updated"),
+        onError: () => toast.error(translateUI("Conversation could not be updated")),
       }
     );
   };
@@ -1527,9 +1533,9 @@ export default function InboxPage() {
       onSuccess: () => {
         if (activeId === deleteTarget._id) setActiveId(null);
         setDeleteTarget(null);
-        toast.success("Conversation deleted");
+        toast.success(translateUI("Conversation deleted"));
       },
-      onError: () => toast.error("Conversation could not be deleted"),
+      onError: () => toast.error(translateUI("Conversation could not be deleted")),
     });
   };
 
@@ -1561,10 +1567,10 @@ export default function InboxPage() {
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 0);
-      toast.success("Conversation exported");
+      toast.success(translateUI("Conversation exported"));
     } catch (error: any) {
       toast.error(
-        error?.response?.data?.message || "Conversation could not be exported"
+        error?.response?.data?.message || translateUI("Conversation could not be exported")
       );
     }
   };
@@ -1574,9 +1580,9 @@ export default function InboxPage() {
     clearMutation.mutate(clearTarget._id, {
       onSuccess: () => {
         setClearTarget(null);
-        toast.success("Conversation cleared");
+        toast.success(translateUI("Conversation cleared"));
       },
-      onError: () => toast.error("Conversation could not be cleared"),
+      onError: () => toast.error(translateUI("Conversation could not be cleared")),
     });
   };
 
@@ -1585,11 +1591,11 @@ export default function InboxPage() {
     deleteMessageMutation.mutate(deleteMessageTarget, {
       onSuccess: () => {
         setDeleteMessageTarget(null);
-        toast.success("Message deleted");
+        toast.success(translateUI("Message deleted"));
       },
       onError: (error: any) =>
         toast.error(
-          error?.response?.data?.message || "Message could not be deleted"
+          error?.response?.data?.message || translateUI("Message could not be deleted")
         ),
     });
   };
@@ -1628,16 +1634,16 @@ export default function InboxPage() {
         setActiveId(null);
       toast.success(
         action === "read"
-          ? "Selected conversations marked as read"
+          ? translateUI("Selected conversations marked as read")
           : action === "delete"
-            ? "Selected conversations deleted"
+            ? translateUI("Selected conversations deleted")
             : `Selected conversations marked ${action}`
       );
       setSelectedConversationIds(new Set());
     } catch (error: any) {
       toast.error(
         error?.response?.data?.message ||
-          "Some selected conversations could not be updated"
+          translateUI("Some selected conversations could not be updated")
       );
     } finally {
       setBulkBusy(false);
@@ -1654,8 +1660,8 @@ export default function InboxPage() {
             size='icon'
             className='shrink-0 rounded-full active:scale-[0.97]'
             onClick={() => router.back()}
-            aria-label='Go back'
-            title='Go back'
+            aria-label={tUI("Go back")}
+            title={tUI("Go back")}
           >
             <HugeiconsIcon icon={ArrowLeft01Icon} className='h-5 w-5' />
           </Button>
@@ -1670,8 +1676,8 @@ export default function InboxPage() {
                 variant='outline'
                 size='icon'
                 className='relative rounded-md'
-                aria-label='Select connected brand'
-                title='Connected brand'
+                aria-label={tUI("Select connected brand")}
+                title={tUI("Connected brand")}
               >
                 {selectedAccount ? (
                   <PlatformIcon
@@ -1743,8 +1749,8 @@ export default function InboxPage() {
                 variant='outline'
                 size='icon'
                 className='relative rounded-md'
-                aria-label='Conversation view options'
-                title='View options'
+                aria-label={tUI("Conversation view options")}
+                title={tUI("View options")}
               >
                 <HugeiconsIcon icon={FilterHorizontalIcon} className='h-4 w-4' />
                 {(status !== "all" ||
@@ -1841,8 +1847,8 @@ export default function InboxPage() {
                 variant='outline'
                 size='icon'
                 className='rounded-md'
-                aria-label='Inbox settings'
-                title='Inbox settings'
+                aria-label={tUI("Inbox settings")}
+                title={tUI("Inbox settings")}
               >
                 <HugeiconsIcon icon={Settings01Icon} className='h-4 w-4' />
               </Button>
@@ -1857,8 +1863,8 @@ export default function InboxPage() {
                 onSelect={() =>
                   markAllMutation.mutate(undefined, {
                     onSuccess: () =>
-                      toast.success("Everything is marked as read"),
-                    onError: () => toast.error("Messages could not be updated"),
+                      toast.success(translateUI("Everything is marked as read")),
+                    onError: () => toast.error(translateUI("Messages could not be updated")),
                   })
                 }
               >
@@ -1892,7 +1898,7 @@ export default function InboxPage() {
                   <HugeiconsIcon
                     icon={CrownIcon}
                     className='ml-auto h-3.5 w-3.5 text-amber-500'
-                    aria-label='Pro'
+                    aria-label={tUI("Pro")}
                   />
                 )}
               </DropdownMenuItem>
@@ -1975,7 +1981,7 @@ export default function InboxPage() {
                 <Input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder='Search people or messages'
+                  placeholder={tUI("Search people or messages")}
                   className='h-10 rounded-xl border-black/10 bg-zinc-50 pl-9 hover:border-black/10 hover:bg-zinc-50 dark:border-white/10 dark:bg-zinc-900 dark:hover:border-white/10 dark:hover:bg-zinc-900'
                 />
               </div>
@@ -1986,8 +1992,8 @@ export default function InboxPage() {
                 className='h-10 w-10 shrink-0 rounded-xl'
                 onClick={() => setShowNewConversation(true)}
                 disabled={!startableAccounts.length}
-                aria-label='Start a conversation'
-                title='Start a conversation'
+                aria-label={tUI("Start a conversation")}
+                title={tUI("Start a conversation")}
               >
                 <HugeiconsIcon icon={PlusSignIcon} className='h-4 w-4' />
               </Button>
@@ -2014,7 +2020,7 @@ export default function InboxPage() {
                           : new Set()
                       )
                     }
-                    aria-label='Select all loaded conversations'
+                    aria-label={tUI("Select all loaded conversations")}
                   />
                   <span className='truncate'>
                     <LocalizedText text={"Select all"} />
@@ -2174,19 +2180,19 @@ export default function InboxPage() {
                             {conversation.isPinned && (
                               <HugeiconsIcon icon={PinIcon}
                                 className='ml-1 h-3 w-3'
-                                aria-label='Pinned'
+                                aria-label={tUI("Pinned")}
                               />
                             )}
                             {conversation.isMuted && (
                               <HugeiconsIcon icon={NotificationOff01Icon}
                                 className='ml-1 h-3 w-3'
-                                aria-label='Muted'
+                                aria-label={tUI("Muted")}
                               />
                             )}
                             {conversation.isBlocked && (
                               <HugeiconsIcon icon={UnavailableIcon}
                                 className='ml-1 h-3 w-3 text-red-500'
-                                aria-label='Blocked'
+                                aria-label={tUI("Blocked")}
                               />
                             )}
                           </span>
@@ -2227,7 +2233,7 @@ export default function InboxPage() {
                             {
                               onError: () =>
                                 toast.error(
-                                  "Conversation could not be archived"
+                                  translateUI("Conversation could not be archived")
                                 ),
                             }
                           )
@@ -2336,19 +2342,19 @@ export default function InboxPage() {
                   setCreatedConversation(conversation);
                   setActiveId(conversation._id);
                   if (input.platform === "whatsapp") {
-                    toast.success("Choose an approved template to send");
+                    toast.success(translateUI("Choose an approved template to send"));
                     return;
                   }
                   sendMutation.mutate(
                     { conversationId: conversation._id, content: message },
                     {
                       onSuccess: () => {
-                        toast.success("Message sent");
+                        toast.success(translateUI("Message sent"));
                       },
                       onError: (error: any) =>
                         toast.error(
                           error?.response?.data?.message ||
-                            "Message could not be sent"
+                            translateUI("Message could not be sent")
                         ),
                     }
                   );
@@ -2356,7 +2362,7 @@ export default function InboxPage() {
                 onError: (error: any) =>
                   toast.error(
                     error?.response?.data?.message ||
-                      "Conversation could not be created"
+                      translateUI("Conversation could not be created")
                   ),
               })
             }
@@ -2429,9 +2435,9 @@ export default function InboxPage() {
                       title={`${type === "audio" ? "Voice" : "Video"} calls are coming soon`}
                       aria-label={`${type === "audio" ? "Voice" : "Video"} call, coming soon`}
                       onClick={() =>
-                        toast.info("Voice and video calls are coming soon", {
+                        toast.info(translateUI("Voice and video calls are coming soon"), {
                           description:
-                            "You'll be able to call contacts right from the Genit inbox.",
+                            translateUI("You'll be able to call contacts right from the Genit inbox."),
                         })
                       }
                     >
@@ -2446,7 +2452,7 @@ export default function InboxPage() {
                     size='icon'
                     className='rounded-full 2xl:hidden'
                     onClick={() => setShowDetails(true)}
-                    aria-label='View contact details'
+                    aria-label={tUI("View contact details")}
                   >
                     <HugeiconsIcon icon={PanelRightIcon} className='h-5 w-5' />
                   </Button>
@@ -2599,7 +2605,7 @@ export default function InboxPage() {
                                         ).catch((error: any) =>
                                           toast.error(
                                             error?.response?.data?.message ||
-                                              "Attachment could not be downloaded"
+                                              translateUI("Attachment could not be downloaded")
                                           )
                                         )
                                       }
@@ -2711,7 +2717,7 @@ export default function InboxPage() {
                                       variant='ghost'
                                       size='icon'
                                       className='h-7 w-7 shrink-0 rounded-full opacity-100 sm:opacity-0 sm:group-hover/message:opacity-100'
-                                      aria-label='Message actions'
+                                      aria-label={tUI("Message actions")}
                                     >
                                       <HugeiconsIcon icon={MoreHorizontalIcon} className='h-4 w-4' />
                                     </Button>
@@ -2738,7 +2744,7 @@ export default function InboxPage() {
                                                 toast.error(
                                                   error?.response?.data
                                                     ?.message ||
-                                                    "Message could not be edited"
+                                                    translateUI("Message could not be edited")
                                                 ),
                                             }
                                           );
@@ -2794,7 +2800,7 @@ export default function InboxPage() {
                               className='max-w-xs truncate px-1 text-right text-[10px] text-red-600'
                               title={message.error}
                             >
-                              Message wasn&apos;t sent
+                              <LocalizedText text={"Message wasn&apos;t sent"} />
                             </span>
                           )}
                         </div>
@@ -3088,7 +3094,7 @@ export default function InboxPage() {
                   src='/chat.svg'
                   height='200'
                   width='200'
-                  alt='chat logo'
+                  alt={tUI("chat logo")}
                   className=''
                 />
               </span>
@@ -3101,7 +3107,7 @@ export default function InboxPage() {
             <div
               role='dialog'
               aria-modal='true'
-              aria-label='Contact details'
+              aria-label={tUI("Contact details")}
               className='bg-background animate-in slide-in-from-top-4 absolute inset-0 z-30 min-h-0 duration-200'
             >
               <ContactDetails
@@ -3113,11 +3119,11 @@ export default function InboxPage() {
                     { conversationId: activeConversation._id, input },
                     {
                       onSuccess: () => {
-                        toast.success("Contact details updated");
+                        toast.success(translateUI("Contact details updated"));
                         setShowDetails(false);
                       },
                       onError: () =>
-                        toast.error("Contact details could not be updated"),
+                        toast.error(translateUI("Contact details could not be updated")),
                     }
                   )
                 }
@@ -3143,9 +3149,9 @@ export default function InboxPage() {
                 updateConversationMutation.mutate(
                   { conversationId: activeConversation._id, input },
                   {
-                    onSuccess: () => toast.success("Contact details updated"),
+                    onSuccess: () => toast.success(translateUI("Contact details updated")),
                     onError: () =>
-                      toast.error("Contact details could not be updated"),
+                      toast.error(translateUI("Contact details could not be updated")),
                   }
                 )
               }

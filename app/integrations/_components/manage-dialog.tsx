@@ -40,6 +40,8 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const AutoReplyUpgradeDialog = ({
   open,
@@ -48,6 +50,7 @@ const AutoReplyUpgradeDialog = ({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) => {
+  const { t: tUI } = useLanguage();
   const isMobile = useIsMobile();
   const router = useRouter();
 
@@ -57,7 +60,7 @@ const AutoReplyUpgradeDialog = ({
       <div className='relative min-h-[220px] w-full flex-shrink-0 md:min-h-full md:w-1/2'>
         <img
           src='/genit-auto.png'
-          alt='AI auto-replies'
+          alt={tUI("AI auto-replies")}
           className='absolute inset-0 h-full w-full object-cover object-[center_12%] lg:object-cover lg:object-[center_80%]'
         />
         <div className='absolute inset-0 z-0 bg-gradient-to-t from-white/30 to-transparent md:bg-gradient-to-l dark:from-black/30' />
@@ -209,6 +212,7 @@ export function ManageDialog({
   Icon,
   glow,
 }: ManageDialogProps) {
+  const { t: tUI } = useLanguage();
   const [confirmDisconnectId, setConfirmDisconnectId] = useState<string | null>(
     null
   );
@@ -253,18 +257,18 @@ export function ManageDialog({
     } catch (err: any) {
       const msg =
         err?.response?.data?.message || err?.message || "Failed to disconnect";
-      toast.error("Disconnect failed", { description: msg });
+      toast.error(translateUI("Disconnect failed"), { description: msg });
     }
   }
 
   async function handleSetPrimary(id: string) {
     try {
       await setPrimary.mutateAsync(id);
-      toast.success("Primary target updated");
+      toast.success(translateUI("Primary target updated"));
     } catch (err: any) {
       const msg =
         err?.response?.data?.message || err?.message || "Failed to set primary";
-      toast.error("Update failed", { description: msg });
+      toast.error(translateUI("Update failed"), { description: msg });
     }
   }
 
@@ -277,14 +281,14 @@ export function ManageDialog({
     try {
       await updateInboxSettings.mutateAsync({ id, autoReplyEnabled: enabled });
       toast.success(
-        enabled ? "AI auto-replies enabled" : "AI auto-replies disabled"
+        enabled ? translateUI("AI auto-replies enabled") : translateUI("AI auto-replies disabled")
       );
     } catch (err: any) {
       const msg =
         err?.response?.data?.message ||
         err?.message ||
         "Failed to update inbox settings";
-      toast.error("Update failed", { description: msg });
+      toast.error(translateUI("Update failed"), { description: msg });
     }
   }
 
@@ -299,27 +303,27 @@ export function ManageDialog({
         commentAutoReplyEnabled: enabled,
       });
       toast.success(
-        enabled ? "AI comment replies enabled" : "AI comment replies disabled"
+        enabled ? translateUI("AI comment replies enabled") : translateUI("AI comment replies disabled")
       );
     } catch (err: any) {
       const msg =
         err?.response?.data?.message ||
         err?.message ||
         "Failed to update comment settings";
-      toast.error("Update failed", { description: msg });
+      toast.error(translateUI("Update failed"), { description: msg });
     }
   }
 
   async function handleLinkedInAuthor(id: string, linkedInAuthorUrn: string) {
     try {
       await updateInboxSettings.mutateAsync({ id, linkedInAuthorUrn });
-      toast.success("LinkedIn publishing identity updated");
+      toast.success(translateUI("LinkedIn publishing identity updated"));
     } catch (err: any) {
       const msg =
         err?.response?.data?.message ||
         err?.message ||
         "Failed to update LinkedIn identity";
-      toast.error("Update failed", { description: msg });
+      toast.error(translateUI("Update failed"), { description: msg });
     }
   }
 
@@ -337,7 +341,7 @@ export function ManageDialog({
         err?.response?.data?.message ||
         err?.message ||
         "Failed to revoke Meta access";
-      toast.error("Revoke failed", { description: msg });
+      toast.error(translateUI("Revoke failed"), { description: msg });
     }
   }
 
@@ -358,7 +362,7 @@ export function ManageDialog({
                 type='button'
                 onClick={() => handleClose(false)}
                 className='text-muted-foreground hover:text-foreground absolute top-4 right-4 z-20 rounded-full p-1 transition'
-                aria-label='Close'
+                aria-label={tUI("Close")}
               >
                 <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />
               </button>
@@ -630,7 +634,7 @@ export function ManageDialog({
                                   <LocalizedText text={"Post and reply as"} />
                                 </label>
                                 <select
-                                  aria-label='LinkedIn publishing identity'
+                                  aria-label={tUI("LinkedIn publishing identity")}
                                   value={
                                     conn.metadata?.linkedInAuthorUrn ||
                                     conn.metadata.linkedInTargets[0]?.urn

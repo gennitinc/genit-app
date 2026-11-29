@@ -16,6 +16,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { CarouselHorizontalIcon, PencilEdit02Icon, GitBranchIcon, Clock04Icon, GiftIcon, Settings02Icon, HelpCircleIcon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import { LocalizedText } from "@/components/localized-text";
 
 export function NavMain() {
   const { t } = useLanguage();
@@ -207,14 +208,14 @@ export function NavMain() {
                           : "text-gray-800 dark:text-zinc-200"
                       )}
                     >
-                      {item.title}
+                      <LocalizedText text={item.title} />
                     </span>
                   )}
                 </Link>
               </SidebarMenuButton>
               {(item as any).badge && !shouldShowCollapsed && (
                 <SidebarMenuBadge className='rounded-sm bg-emerald-500 px-1.5 font-bold text-white'>
-                  {(item as any).badge}
+                  <LocalizedText text={(item as any).badge} />
                 </SidebarMenuBadge>
               )}
             </SidebarMenuItem>
@@ -296,7 +297,7 @@ export function NavMain() {
                             : "text-gray-800 dark:text-zinc-200"
                         )}
                       >
-                        {item.title}
+                        <LocalizedText text={item.title} />
                       </span>
                     )}
                   </Link>

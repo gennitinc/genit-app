@@ -48,6 +48,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const ConnectDialog = dynamic(() =>
   import("./_components/connect-dialog").then((module) => module.ConnectDialog)
@@ -435,6 +436,7 @@ function IntegrationCard({
   /** On the free plan, a plugin other than Gmail and Outlook: gold crown, and Connect becomes Upgrade. */
   pro?: boolean;
 }) {
+  const { t } = useLanguage();
   const Icon = integration.icon;
   return (
     <div className='group flex items-center justify-between border-b border-zinc-100/40 py-4 last:border-b-0 dark:border-zinc-900/50'>
@@ -459,21 +461,21 @@ function IntegrationCard({
               {integration.name}
             </h3>
             {pro && (
-              <span className='inline-flex items-center text-amber-500' title='Pro plugin'>
+              <span className='inline-flex items-center text-amber-500' title={t("Pro plugin")}>
                 <HugeiconsIcon icon={CrownIcon} className='h-3.5 w-3.5' />
               </span>
             )}
             {status === "partial" && (
               <span
                 className='inline-flex items-center text-amber-500'
-                title='Setup incomplete'
+                title={t("Setup incomplete")}
               >
                 <HugeiconsIcon icon={Alert02Icon} className='h-3.5 w-3.5' />
               </span>
             )}
           </div>
           <p className='mt-0.5 line-clamp-2 text-xs leading-snug text-zinc-500 sm:text-sm dark:text-zinc-400'>
-            {integration.description}
+            <LocalizedText text={integration.description} />
           </p>
         </div>
       </div>
@@ -523,6 +525,7 @@ export function IntegrationsExplorer({
 }: {
   publicView?: boolean;
 }) {
+  const { t } = useLanguage();
   const router = useRouter();
   const { user } = useUserContext();
   const freePlan = isFreePlan(user?.userPlan);
@@ -685,7 +688,7 @@ export function IntegrationsExplorer({
             type='search'
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder='Search plugins and skills'
+            placeholder={t("Search plugins and skills")}
             className='w-full rounded-md border border-zinc-200 bg-zinc-50/50 py-2.5 pr-4 pl-10 text-sm text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:border-zinc-300 focus:outline-none dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-700/80'
           />
         </div>
@@ -696,7 +699,7 @@ export function IntegrationsExplorer({
             setSelectedCategory("All");
           }}
           className='flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50/50 text-zinc-500 shadow-xs transition-all hover:bg-zinc-100 hover:text-zinc-800 active:scale-95 dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200'
-          title='Clear search and filters'
+          title={t("Clear search and filters")}
         >
           <svg
             xmlns='http://www.w3.org/2000/svg'

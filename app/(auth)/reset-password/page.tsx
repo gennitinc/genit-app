@@ -26,8 +26,11 @@ import { ViewOffIcon, ViewIcon } from "@hugeicons/core-free-icons";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const ResetPassword = () => {
+  const { t } = useLanguage();
   const router = useRouter();
   const params = useSearchParams();
   const email = params.get("email");
@@ -50,7 +53,7 @@ const ResetPassword = () => {
 
   const handleVerifyCode = async () => {
     if (otpValue.length !== 6) {
-      toast.error("Please enter a valid 6-digit verification code", {
+      toast.error(translateUI("Please enter a valid 6-digit verification code"), {
         duration: 3000,
       });
       return;
@@ -64,7 +67,7 @@ const ResetPassword = () => {
 
       if (response.status === 200) {
         toast.success(
-          "Code verified successfully! Please enter your new password.",
+          translateUI("Code verified successfully! Please enter your new password."),
           {
             duration: 3000,
           }
@@ -84,14 +87,14 @@ const ResetPassword = () => {
 
   const handleResetPassword = async () => {
     if (newPassword.length < 8) {
-      toast.error("Password must be at least 8 characters long", {
+      toast.error(translateUI("Password must be at least 8 characters long"), {
         duration: 3000,
       });
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      toast.error("Passwords do not match", {
+      toast.error(translateUI("Passwords do not match"), {
         duration: 3000,
       });
       return;
@@ -106,7 +109,7 @@ const ResetPassword = () => {
 
       if (response.status === 200) {
         toast.success(
-          "Password reset successfully! You can now log in with your new password.",
+          translateUI("Password reset successfully! You can now log in with your new password."),
           {
             duration: 3000,
           }
@@ -136,7 +139,7 @@ const ResetPassword = () => {
       });
 
       if (response.status === 200) {
-        toast.success("A new reset code has been sent to your email", {
+        toast.success(translateUI("A new reset code has been sent to your email"), {
           duration: 3000,
         });
       }
@@ -236,7 +239,7 @@ const ResetPassword = () => {
                         type={showPassword ? "text" : "password"}
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
-                        placeholder='Enter new password'
+                        placeholder={t("Enter new password")}
                         className='pr-10'
                       />
                       <button
@@ -263,7 +266,7 @@ const ResetPassword = () => {
                         type={showConfirmPassword ? "text" : "password"}
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder='Confirm new password'
+                        placeholder={t("Confirm new password")}
                         className='pr-10'
                       />
                       <button

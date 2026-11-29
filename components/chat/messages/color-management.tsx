@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { LockIcon, SquareUnlock02Icon, Cancel01Icon, PlusSignIcon, RefreshIcon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Tab = "brand" | "neutral" | "status" | "fonts";
 
@@ -213,6 +214,7 @@ export function ColorManagement({
   finalizedPalette?: any[];
   finalizedFont?: string | null;
 }) {
+  const { t } = useLanguage();
   const {
     generationMode,
     setGenerationMode,
@@ -473,7 +475,7 @@ export function ColorManagement({
                   : "text-muted-foreground hover:text-foreground/70"
               )}
             >
-              {tab.label}
+              <LocalizedText text={tab.label} />
               {activeTab === tab.id && (
                 <motion.span
                   layoutId='color-tab-indicator'
@@ -515,7 +517,7 @@ export function ColorManagement({
                   <div key={scale.id} className='space-y-1.5'>
                     <div className='flex items-center justify-between'>
                       <span className='text-muted-foreground text-[10px] font-medium'>
-                        {scale.label}
+                        <LocalizedText text={scale.label} />
                       </span>
                     </div>
                     <HexInput
@@ -589,7 +591,7 @@ export function ColorManagement({
                 {statusColors.map((s) => (
                   <div key={s.id} className='space-y-1.5'>
                     <span className='text-muted-foreground text-[10px] font-medium'>
-                      {s.label}
+                      <LocalizedText text={s.label} />
                     </span>
                     <HexInput
                       value={s.hex}
@@ -611,7 +613,7 @@ export function ColorManagement({
                   <input
                     value={fontSearch}
                     onChange={(e) => setFontSearch(e.target.value)}
-                    placeholder='Search fonts…'
+                    placeholder={t("Search fonts…")}
                     disabled={isLocked}
                     className='text-foreground placeholder:text-muted-foreground/50 flex-1 border-none bg-transparent text-sm outline-none'
                   />
@@ -660,7 +662,7 @@ export function ColorManagement({
                                 "text-muted-foreground bg-white/5"
                             )}
                           >
-                            {font.category}
+                            <LocalizedText text={font.category} />
                           </span>
                         </button>
                       );

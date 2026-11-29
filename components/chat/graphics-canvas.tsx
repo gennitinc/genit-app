@@ -23,6 +23,7 @@ import ReactFlow, {
 } from "reactflow";
 import "reactflow/dist/style.css";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 // Define custom node types
 const nodeTypes: NodeTypes = {
@@ -52,6 +53,7 @@ const GraphicsCanvasContent = ({
   isFullscreen,
   onToggleFullscreen,
 }: GraphicsCanvasProps) => {
+  const { t } = useLanguage();
   const {
     project,
     messages,
@@ -281,7 +283,7 @@ const GraphicsCanvasContent = ({
             size='sm'
             onClick={() => reactFlowInstance?.zoomIn({ duration: 200 })}
             className='text-muted-foreground hover:text-foreground h-7 w-7 rounded-md p-0 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-            title='Zoom In'
+            title={t("Zoom In")}
           >
             <HugeiconsIcon icon={PlusSignIcon} className='h-3.5 w-3.5' />
           </Button>
@@ -292,7 +294,7 @@ const GraphicsCanvasContent = ({
             size='sm'
             onClick={() => reactFlowInstance?.zoomOut({ duration: 200 })}
             className='text-muted-foreground hover:text-foreground h-7 w-7 rounded-md p-0 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-            title='Zoom Out'
+            title={t("Zoom Out")}
           >
             <HugeiconsIcon icon={MinusSignIcon} className='h-3.5 w-3.5' />
           </Button>
@@ -304,7 +306,7 @@ const GraphicsCanvasContent = ({
               reactFlowInstance?.fitView({ duration: 400, padding: 0.2 })
             }
             className='text-muted-foreground hover:text-foreground h-7 w-7 rounded-md p-0 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-            title='Fit View'
+            title={t("Fit View")}
           >
             <HugeiconsIcon icon={ViewIcon} className='h-3.5 w-3.5' />
           </Button>

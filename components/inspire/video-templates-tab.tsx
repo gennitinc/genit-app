@@ -22,6 +22,7 @@ import { IconTemplate } from "@tabler/icons-react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -147,8 +148,8 @@ export function VideoTemplatesTab({
       } catch (error) {
         console.error("Error fetching templates:", error);
         toast({
-          title: "Error",
-          description: "Failed to load templates. Please try again.",
+          title: translateUI("Error"),
+          description: translateUI("Failed to load templates. Please try again."),
           variant: "destructive",
         });
       } finally {
@@ -183,17 +184,17 @@ export function VideoTemplatesTab({
         onParamsRestore.onTabChange("preview");
 
         toast({
-          title: "Template loaded",
+          title: translateUI("Template loaded"),
           description:
-            "All generation parameters have been loaded. Click Generate to create your video.",
+            translateUI("All generation parameters have been loaded. Click Generate to create your video."),
         });
       } else {
         // Fallback to just setting prompt
         onPromptSelect(template.prompt);
         onTabChange("preview");
         toast({
-          title: "Template loaded",
-          description: "Click Generate to create your video",
+          title: translateUI("Template loaded"),
+          description: translateUI("Click Generate to create your video"),
         });
       }
       setSelectedCategory(null);
@@ -254,7 +255,7 @@ export function VideoTemplatesTab({
               {/* Category Header */}
               <div className='mb-4 flex items-center justify-between'>
                 <h2 className='text-lg font-semibold text-neutral-900 dark:text-white'>
-                  {category.title}
+                  <LocalizedText text={category.title} />
                 </h2>
                 {category.templates.length > 4 && (
                   <button
@@ -303,7 +304,7 @@ export function VideoTemplatesTab({
               <>
                 <DialogHeader>
                   <DialogTitle className='text-xl font-semibold'>
-                    {selectedCategory.title}{" "}
+                    <LocalizedText text={selectedCategory.title} />{" "}
                     <LocalizedText text={"Templates"} />
                   </DialogTitle>
                 </DialogHeader>
@@ -347,7 +348,7 @@ export function VideoTemplatesTab({
               <>
                 <DrawerHeader>
                   <DrawerTitle className='text-xl font-semibold'>
-                    {selectedCategory.title}{" "}
+                    <LocalizedText text={selectedCategory.title} />{" "}
                     <LocalizedText text={"Templates"} />
                   </DrawerTitle>
                 </DrawerHeader>

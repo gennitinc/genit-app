@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, Delete02Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type LogLevel = "info" | "warn" | "error";
 
@@ -27,6 +28,7 @@ declare global {
 }
 
 export default function BrowserConsole() {
+  const { t } = useLanguage();
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [isExpanded, setIsExpanded] = useState(true);
   const consoleEndRef = useRef<HTMLDivElement>(null);
@@ -145,14 +147,14 @@ export default function BrowserConsole() {
             <button
               onClick={clearLogs}
               className='text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-              title='Clear console'
+              title={t("Clear console")}
             >
               <HugeiconsIcon icon={Delete02Icon} className='h-4 w-4' />
             </button>
             <button
               onClick={() => setIsExpanded(!isExpanded)}
               className='text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-              title='Close console'
+              title={t("Close console")}
             >
               <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />
             </button>

@@ -8,6 +8,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PlusSignIcon, Message01Icon, BotIcon, UserIcon, SentIcon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface ChatPanelProps {
   workflowContext: string[];
@@ -49,6 +50,7 @@ export function ChatPanel({
   currentChat,
   onChatChange,
 }: ChatPanelProps) {
+  const { t: tUI } = useLanguage();
   const [messages, setMessages] = useState<Message[]>(sampleMessages);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -236,7 +238,7 @@ export function ChatPanel({
         <div className='border-t border-gray-200 p-4'>
           <div className='flex gap-2'>
             <Input
-              placeholder='Type your message...'
+              placeholder={tUI("Type your message...")}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}

@@ -32,6 +32,8 @@ import { MinusSignIcon, PlusSignIcon, RotateLeft01Icon, PauseIcon, PlayIcon, Vol
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 function WaveformVisualizer({
   isPlaying,
@@ -165,6 +167,7 @@ function TTSSlider({
 
 /* ═══════════════════════════ MAIN PAGE ═══════════════════════════ */
 function TextToSpeechPage() {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const { user } = useUserContext();
   const searchParams = useSearchParams();
@@ -221,7 +224,7 @@ function TextToSpeechPage() {
         }
       } catch (error) {
         console.error("Failed to fetch voices:", error);
-        toast.error("Failed to load voices");
+        toast.error(translateUI("Failed to load voices"));
       } finally {
         setIsLoadingVoices(false);
       }
@@ -262,11 +265,11 @@ function TextToSpeechPage() {
 
   const handleGenerate = async () => {
     if (!editorContent.trim()) {
-      toast.error("Please enter some text to speak.");
+      toast.error(translateUI("Please enter some text to speak."));
       return;
     }
     if (!selectedVoice) {
-      toast.error("Please select a voice.");
+      toast.error(translateUI("Please select a voice."));
       return;
     }
 
@@ -289,13 +292,13 @@ function TextToSpeechPage() {
           },
           ...prev,
         ]);
-        toast.success("Audio generated successfully!");
+        toast.success(translateUI("Audio generated successfully!"));
       } else {
         throw new Error(response.message || "Failed to generate audio");
       }
     } catch (error: any) {
       console.error("TTS generation error:", error);
-      toast.error(error.message || "Generation failed");
+      toast.error(error.message || translateUI("Generation failed"));
     } finally {
       setIsGenerating(false);
     }
@@ -438,7 +441,7 @@ function TextToSpeechPage() {
                   ref={textareaRef}
                   value={editorContent}
                   onChange={(e) => setEditorContent(e.target.value)}
-                  placeholder='Start typing here or paste any text you want to turn into lifelike speech...'
+                  placeholder={tUI("Start typing here or paste any text you want to turn into lifelike speech...")}
                   className={cn(
                     "w-full flex-1 resize-none bg-transparent transition-all outline-none",
                     "text-base leading-[1.75] tracking-[-0.01em] sm:text-lg",
@@ -467,7 +470,7 @@ function TextToSpeechPage() {
                           )}
                         >
                           <span>{example.icon}</span>
-                          <span>{example.text}</span>
+                          <span><LocalizedText text={example.text} /></span>
                         </button>
                       ))}
                     </div>
@@ -744,8 +747,8 @@ function TextToSpeechPage() {
                   {/* Sliders */}
                   <div className='flex flex-col gap-3 py-1'>
                     <TTSSlider
-                      label='Speed'
-                      tooltip='Controls the speed of the generated speech.'
+                      label={tUI("Speed")}
+                      tooltip={tUI("Controls the speed of the generated speech.")}
                       value={speed}
                       onValueChange={setSpeed}
                       min={0.7}
@@ -755,8 +758,8 @@ function TextToSpeechPage() {
                     />
 
                     <TTSSlider
-                      label='Stability'
-                      tooltip='Increasing stability will make the voice more consistent.'
+                      label={tUI("Stability")}
+                      tooltip={tUI("Increasing stability will make the voice more consistent.")}
                       value={stability}
                       onValueChange={setStability}
                       min={0}
@@ -766,8 +769,8 @@ function TextToSpeechPage() {
                     />
 
                     <TTSSlider
-                      label='Similarity'
-                      tooltip='Enhancement boosts clarity and speaker similarity.'
+                      label={tUI("Similarity")}
+                      tooltip={tUI("Enhancement boosts clarity and speaker similarity.")}
                       value={similarity}
                       onValueChange={setSimilarity}
                       min={0}
@@ -777,8 +780,8 @@ function TextToSpeechPage() {
                     />
 
                     <TTSSlider
-                      label='Style'
-                      tooltip='Exaggerate the style of the speech.'
+                      label={tUI("Style")}
+                      tooltip={tUI("Exaggerate the style of the speech.")}
                       value={styleExaggeration}
                       onValueChange={setStyleExaggeration}
                       min={0}
@@ -889,7 +892,7 @@ function TextToSpeechPage() {
                         </div>
                         <div className='min-w-0 flex-1'>
                           <p className='text-foreground truncate text-sm font-medium'>
-                            {item.text}...
+                            <LocalizedText text={item.text} />...
                           </p>
                           <p className='text-muted-foreground/50 text-xs'>
                             {item.voice} ·{" "}
@@ -939,7 +942,7 @@ function TextToSpeechPage() {
                         <HugeiconsIcon icon={Search01Icon} className='text-muted-foreground/40 absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2' />
                         <input
                           type='text'
-                          placeholder='Search Voices Library...'
+                          placeholder={tUI("Search Voices Library...")}
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                           className='bg-muted/40 focus:ring-primary/20 w-full rounded-xl border-none py-2.5 pr-4 pl-10 text-sm font-medium transition-all outline-none focus:ring-1'

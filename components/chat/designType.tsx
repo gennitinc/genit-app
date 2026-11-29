@@ -8,6 +8,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { File02Icon, Camera01Icon, Image01Icon, YoutubeIcon, Layout01Icon, TextFontIcon } from "@hugeicons/core-free-icons";
 import React from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 type DesignTypeItem = {
   id: string;
@@ -125,7 +126,7 @@ const DesignType: React.FC<Props> = ({
                   )}
                 </div>
                 <span className='text-foreground/90 text-center text-xs leading-tight font-semibold md:text-sm'>
-                  {item.label}
+                  <LocalizedText text={item.label} />
                 </span>
               </button>
             </CarouselItem>

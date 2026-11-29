@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { RocketIcon, Megaphone01Icon, ZapIcon, Briefcase01Icon, Building03Icon, ChartIncreaseIcon, SourceCodeIcon, PaintBoardIcon, MoreHorizontalIcon, TwitterIcon, Facebook01Icon, Linkedin01Icon, UserCircleIcon, UserGroupIcon, YoutubeIcon, InstagramIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface StepQuestionsProps {
   initialRole: string;
@@ -46,6 +47,7 @@ export function StepQuestions({
   onBack,
   isSubmitting,
 }: StepQuestionsProps) {
+  const { t } = useLanguage();
   const [role, setRole] = useState(initialRole);
   const [hear, setHear] = useState(initialHear);
 
@@ -67,14 +69,14 @@ export function StepQuestions({
       {/* Questions */}
       <div className='space-y-12'>
         <Section
-          title='What best describes you?'
+          title={t("What best describes you?")}
           options={ROLES}
           value={role}
           onChange={setRole}
         />
 
         <Section
-          title='How did you find us?'
+          title={t("How did you find us?")}
           options={HEAR_OPTIONS}
           value={hear}
           onChange={setHear}
@@ -146,7 +148,7 @@ function Section({
             >
               <HugeiconsIcon icon={Icon} className={cn("size-4 shrink-0 text-neutral-500")} />
 
-              <span className={cn("text-sm font-medium")}>{opt.label}</span>
+              <span className={cn("text-sm font-medium")}><LocalizedText text={opt.label} /></span>
             </button>
           );
         })}

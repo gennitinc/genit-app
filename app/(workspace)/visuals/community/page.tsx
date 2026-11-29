@@ -7,9 +7,11 @@ import { communityItems, useCommunity } from "@/lib/community-api";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Image01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 /** Every design the community has published, newest first, as in the app. */
 export default function CommunityPage() {
+  const { t: tUI } = useLanguage();
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
 
@@ -45,7 +47,7 @@ export default function CommunityPage() {
           type='search'
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder='Search designs'
+          placeholder={tUI("Search designs")}
           className='w-full bg-transparent text-base outline-none placeholder:text-zinc-400 sm:text-sm'
         />
       </label>

@@ -8,6 +8,7 @@ import { tutorialApi } from "@/utils/inspire-api";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PlayCircleIcon, LinkSquare02Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 interface TutorialTabProps {
   type?: "image" | "video" | "general";
@@ -45,8 +46,8 @@ export function TutorialTab({ type = "general" }: TutorialTabProps) {
       } catch (error) {
         console.error("Error fetching tutorials:", error);
         toast({
-          title: "Error",
-          description: "Failed to load tutorials. Please try again.",
+          title: translateUI("Error"),
+          description: translateUI("Failed to load tutorials. Please try again."),
           variant: "destructive",
         });
       } finally {

@@ -304,10 +304,10 @@ export function GenerationUI({
                                       : "text-muted-foreground/50"
                                   )}
                                 >
-                                  {step.title}
+                                  <LocalizedText text={step.title} />
                                 </h3>
                                 <p className='text-muted-foreground/50 mt-1 text-xs'>
-                                  {step.desc}
+                                  <LocalizedText text={step.desc} />
                                 </p>
                               </div>
                             </div>

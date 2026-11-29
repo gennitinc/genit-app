@@ -18,6 +18,8 @@ import { apiResponse } from "@/utils/apiResponse";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Image01Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface HistoryImage {
   _id: string;
@@ -44,6 +46,7 @@ export function ImageHistoryTab({
   onLoadToEditor,
   onTabChange,
 }: ImageHistoryTabProps) {
+  const { t } = useLanguage();
   const [images, setImages] = useState<HistoryImage[]>([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -76,8 +79,8 @@ export function ImageHistoryTab({
     } catch (error: any) {
       console.error("Error fetching image history:", error);
       toast({
-        title: "Error",
-        description: "Failed to load image history",
+        title: translateUI("Error"),
+        description: translateUI("Failed to load image history"),
         variant: "destructive",
       });
     } finally {
@@ -101,8 +104,8 @@ export function ImageHistoryTab({
           prev.filter((img) => img._id !== imageToDelete._id)
         );
         toast({
-          title: "Deleted",
-          description: "Image has been deleted successfully",
+          title: translateUI("Deleted"),
+          description: translateUI("Image has been deleted successfully"),
         });
       } else {
         throw new Error("Failed to delete");
@@ -110,7 +113,7 @@ export function ImageHistoryTab({
     } catch (error: any) {
       console.error("Error deleting image:", error);
       toast({
-        title: "Error",
+        title: translateUI("Error"),
         description: error?.response?.data?.message || "Failed to delete image",
         variant: "destructive",
       });
@@ -196,7 +199,7 @@ export function ImageHistoryTab({
                       type='button'
                       onClick={(e) => openDeleteDialog(image, e)}
                       className='flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 text-white shadow-lg transition-colors hover:bg-black/80'
-                      title='Delete'
+                      title={t("Delete")}
                     >
                       {deletingId === image._id ? (
                         <LoadingFileLoader size={20} />

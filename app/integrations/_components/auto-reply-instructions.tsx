@@ -6,6 +6,9 @@ import { useUpdateIntegrationInboxSettings } from "@/hooks/use-integrations";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const MAX = 1500;
 
@@ -21,6 +24,7 @@ export function AutoReplyInstructions({
   integrationId: string;
   initial?: string;
 }) {
+  const { t: tUI } = useLanguage();
   const [value, setValue] = useState(initial || "");
   const update = useUpdateIntegrationInboxSettings();
   const dirty = value.trim() !== (initial || "").trim();
@@ -31,9 +35,9 @@ export function AutoReplyInstructions({
         id: integrationId,
         autoReplyInstruction: value.trim(),
       });
-      toast.success("Auto-reply instructions saved");
+      toast.success(translateUI("Auto-reply instructions saved"));
     } catch (err: any) {
-      toast.error("Could not save instructions", {
+      toast.error(translateUI("Could not save instructions"), {
         description: err?.response?.data?.message || err?.message,
       });
     }
@@ -45,7 +49,7 @@ export function AutoReplyInstructions({
         htmlFor={`auto-reply-${integrationId}`}
         className='text-foreground block text-xs font-medium'
       >
-        Instructions for the AI
+        <LocalizedText text={"Instructions for the AI"} />
       </label>
       <textarea
         id={`auto-reply-${integrationId}`}
@@ -53,17 +57,16 @@ export function AutoReplyInstructions({
         maxLength={MAX}
         rows={3}
         onChange={(event) => setValue(event.target.value)}
-        placeholder='e.g. Be warm and brief. Never offer discounts. Ask for the delivery address before confirming an order.'
+        placeholder={tUI("e.g. Be warm and brief. Never offer discounts. Ask for the delivery address before confirming an order.")}
         className='border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring mt-1.5 w-full resize-y rounded-md border px-2.5 py-2 text-xs leading-relaxed focus-visible:ring-1 focus-visible:outline-none'
       />
       <div className='mt-1.5 flex items-start justify-between gap-3'>
         <p className='text-muted-foreground text-xs leading-snug'>
-          Answers come from your{" "}
+          <LocalizedText text={"Answers come from your"} />{" "}
           <Link href={hostHref("/chat/brain")} className='text-foreground underline'>
-            Brand Brain
+            <LocalizedText text={"Brand Brain"} />
           </Link>
-          . If the answer isn&apos;t there, the AI hands the chat to your team
-          instead of guessing.
+          <LocalizedText text={". If the answer isn&apos;t there, the AI hands the chat to your team instead of guessing."} />
         </p>
         <Button
           type='button'

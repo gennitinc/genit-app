@@ -18,8 +18,10 @@ import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function UpdatePasswordComp() {
+  const { t } = useLanguage();
   const router = useRouter();
   const params = useSearchParams();
   const Token = params.get("token");
@@ -158,7 +160,7 @@ export function UpdatePasswordComp() {
                       SignupValidate(regexProps);
                     }}
                     className='w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 pr-11 pl-11 text-sm text-gray-900 transition-colors focus:border-transparent focus:ring-2 focus:ring-cyan-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100'
-                    placeholder='Enter new password'
+                    placeholder={t("Enter new password")}
                   />
                   <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4'>
                     <svg
@@ -235,7 +237,7 @@ export function UpdatePasswordComp() {
                     name='confirmpassword'
                     value={formData.confirmpassword}
                     onChange={handleInputChange}
-                    placeholder='Confirm your password'
+                    placeholder={t("Confirm your password")}
                     className='w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 pr-11 pl-11 text-sm text-gray-900 transition-colors focus:border-transparent focus:ring-2 focus:ring-cyan-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-100'
                   />
                   <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4'>

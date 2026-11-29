@@ -8,6 +8,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUp02Icon, ArrowDown02Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface DraggableBlockProps {
   block: PresentationBlock;
@@ -33,6 +34,7 @@ export function DraggableBlock({
   onDelete,
   onZIndexChange,
 }: DraggableBlockProps) {
+  const { t: tUI } = useLanguage();
   const [isResizing, setIsResizing] = useState(false);
   const [resizeHandle, setResizeHandle] = useState<string | null>(null);
   const blockRef = useRef<HTMLDivElement>(null);
@@ -202,7 +204,7 @@ export function DraggableBlock({
                   e.stopPropagation();
                   onZIndexChange(block.id, "front");
                 }}
-                title='Bring to front'
+                title={tUI("Bring to front")}
               >
                 <HugeiconsIcon icon={ArrowUp02Icon} className='h-3 w-3' />
               </Button>
@@ -214,7 +216,7 @@ export function DraggableBlock({
                   e.stopPropagation();
                   onZIndexChange(block.id, "back");
                 }}
-                title='Send to back'
+                title={tUI("Send to back")}
               >
                 <HugeiconsIcon icon={ArrowDown02Icon} className='h-3 w-3' />
               </Button>
@@ -230,7 +232,7 @@ export function DraggableBlock({
                 e.stopPropagation();
                 onDelete(block.id);
               }}
-              title='Delete'
+              title={tUI("Delete")}
             >
               <HugeiconsIcon icon={Cancel01Icon} className='h-3 w-3' />
             </Button>

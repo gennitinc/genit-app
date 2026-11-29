@@ -10,6 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
+import { uiLocale } from "@/lib/i18n";
 interface Author {
   name: string;
   avatar: string;
@@ -334,7 +335,7 @@ export default async function BlogPostPage(props: {
       month: "long",
       day: "numeric",
     };
-    return new Date(dateString).toLocaleDateString("en-US", options);
+    return new Date(dateString).toLocaleDateString(uiLocale(), options);
   };
 
   return (
@@ -460,7 +461,7 @@ export default async function BlogPostPage(props: {
                           {(idx + 1).toString().padStart(2, "0")}
                         </span>
 
-                        <span className='line-clamp-2'>{h.text}</span>
+                        <span className='line-clamp-2'><LocalizedText text={h.text} /></span>
                       </a>
                     </li>
                   ))}
@@ -505,13 +506,13 @@ export default async function BlogPostPage(props: {
                   </Link>
                   <div className='flex flex-grow flex-col p-5'>
                     <span className='mb-2 block text-[10px] font-semibold tracking-wider text-cyan-500 uppercase'>
-                      {item.category}
+                      <LocalizedText text={item.category} />
                     </span>
                     <h4 className='line-clamp-2 text-base leading-snug font-semibold text-black transition-colors dark:text-white'>
-                      <Link href={`/blog/${item.slug}`}>{item.title}</Link>
+                      <Link href={`/blog/${item.slug}`}><LocalizedText text={item.title} /></Link>
                     </h4>
                     <span className='mt-4 block text-[11px] text-zinc-500 dark:text-zinc-400'>
-                      {new Date(item.publishedAt).toLocaleDateString("en-US", {
+                      {new Date(item.publishedAt).toLocaleDateString(uiLocale(), {
                         year: "numeric",
                         month: "long",
                         day: "numeric",

@@ -13,6 +13,8 @@ import { apiResponse } from "@/utils/apiResponse";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Image01Icon, Cancel01Icon, Upload01Icon, SparklesIcon, ImageAdd01Icon, Search01Icon, Delete02Icon, Download01Icon, LinkSquare02Icon } from "@hugeicons/core-free-icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface ImageItem {
   id: string;
@@ -54,6 +56,7 @@ export function ImageLibrary({
   onClose,
   showHeader = true,
 }: ImageLibraryProps) {
+  const { t: tUI } = useLanguage();
   const [activeTab, setActiveTab] = useState<"upload" | "library" | "generate">(
     "library"
   );
@@ -324,15 +327,15 @@ export function ImageLibrary({
           );
           setActiveTab("upload");
           toast({
-            title: "Upload Successful",
+            title: translateUI("Upload Successful"),
             description: `${newImages.length} image(s) uploaded successfully`,
           });
         }
       } catch (error) {
         console.error("Error processing files:", error);
         toast({
-          title: "Upload Error",
-          description: "Failed to upload some images",
+          title: translateUI("Upload Error"),
+          description: translateUI("Failed to upload some images"),
           variant: "destructive",
         });
       } finally {
@@ -377,22 +380,22 @@ export function ImageLibrary({
         setActiveTab("upload");
         setSelectedImage(imageItem);
         toast({
-          title: "Image Generated",
-          description: "AI image has been generated successfully",
+          title: translateUI("Image Generated"),
+          description: translateUI("AI image has been generated successfully"),
         });
       }
     } catch (error: any) {
       console.error("Error generating image:", error);
       if (error.response?.status === 404) {
         toast({
-          title: "Not Available",
-          description: "AI image generation endpoint needs to be configured",
+          title: translateUI("Not Available"),
+          description: translateUI("AI image generation endpoint needs to be configured"),
           variant: "destructive",
         });
       } else {
         toast({
-          title: "Generation Failed",
-          description: "Failed to generate image. Please try again.",
+          title: translateUI("Generation Failed"),
+          description: translateUI("Failed to generate image. Please try again."),
           variant: "destructive",
         });
       }
@@ -423,8 +426,8 @@ export function ImageLibrary({
         }
 
         toast({
-          title: "Image Deleted",
-          description: "Image has been removed",
+          title: translateUI("Image Deleted"),
+          description: translateUI("Image has been removed"),
         });
       } catch (error) {
         console.error("Error deleting image:", error);
@@ -580,7 +583,7 @@ export function ImageLibrary({
               <HugeiconsIcon icon={Search01Icon} className='text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2' />
               <Input
                 type='text'
-                placeholder='Search free images (nature, business, tech...)'
+                placeholder={tUI("Search free images (nature, business, tech...)")}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -613,7 +616,7 @@ export function ImageLibrary({
               <Textarea
                 value={generatePrompt}
                 onChange={(e) => setGeneratePrompt(e.target.value)}
-                placeholder='e.g., A futuristic cityscape at sunset with flying cars...'
+                placeholder={tUI("e.g., A futuristic cityscape at sunset with flying cars...")}
                 className='min-h-[100px] text-sm'
               />
             </div>

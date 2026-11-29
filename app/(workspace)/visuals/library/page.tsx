@@ -12,6 +12,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { File01Icon, Image01Icon, Download01Icon, Delete02Icon, CheckmarkSquare02Icon, GridViewIcon, ListViewIcon, Upload01Icon, LibraryIcon, ViewIcon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const formatFileSize = (bytes?: number) => {
   if (bytes === undefined) return "Unknown";
@@ -25,6 +27,7 @@ const formatFileSize = (bytes?: number) => {
 };
 
 export default function BlogLibraryPage() {
+  const { t: tUI } = useLanguage();
   const inputRef = useRef<HTMLInputElement>(null);
   const [assets, setAssets] = useState<MediaAsset[]>([]);
   const [loading, setLoading] = useState(true);
@@ -67,7 +70,7 @@ export default function BlogLibraryPage() {
       setStorage(response.data.storage || null);
     } catch (error: any) {
       toast.error(
-        error.response?.data?.message || "Could not load media library"
+        error.response?.data?.message || translateUI("Could not load media library")
       );
     } finally {
       if (showLoading) setLoading(false);
@@ -117,7 +120,7 @@ export default function BlogLibraryPage() {
         toast.error(uploadError || `${failedCount} uploads failed`);
       }
     } catch (error: any) {
-      toast.error(error.response?.data?.message || "Upload failed");
+      toast.error(error.response?.data?.message || translateUI("Upload failed"));
     } finally {
       setUploading(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -154,7 +157,7 @@ export default function BlogLibraryPage() {
       );
     }
     if (deletedIds.size !== targets.length) {
-      toast.error(lastError || "Some media items could not be deleted");
+      toast.error(lastError || translateUI("Some media items could not be deleted"));
     }
     return deletedIds;
   };
@@ -189,7 +192,7 @@ export default function BlogLibraryPage() {
       link.click();
       URL.revokeObjectURL(url);
     } catch (error: any) {
-      toast.error(error.response?.data?.message || "Download failed");
+      toast.error(error.response?.data?.message || translateUI("Download failed"));
     }
   };
 
@@ -379,7 +382,7 @@ export default function BlogLibraryPage() {
                 className='flex items-center gap-1.5 rounded-md bg-red-600 px-3 py-2 text-xs font-normal text-white transition hover:bg-red-500 disabled:opacity-40'
               >
                 <HugeiconsIcon icon={Delete02Icon} className='h-3.5 w-3.5' />
-                Delete{selectedIds.size ? ` (${selectedIds.size})` : ""}
+                <LocalizedText text={"Delete"} />{selectedIds.size ? ` (${selectedIds.size})` : ""}
               </button>
             </>
           )}
@@ -402,7 +405,7 @@ export default function BlogLibraryPage() {
             <button
               type='button'
               onClick={() => setView("grid")}
-              aria-label='Grid view'
+              aria-label={tUI("Grid view")}
               aria-pressed={view === "grid"}
               className={`rounded p-1.5 ${view === "grid" ? "bg-white shadow-sm dark:bg-zinc-800" : "text-zinc-500"}`}
             >
@@ -411,7 +414,7 @@ export default function BlogLibraryPage() {
             <button
               type='button'
               onClick={() => setView("list")}
-              aria-label='List view'
+              aria-label={tUI("List view")}
               aria-pressed={view === "list"}
               className={`rounded p-1.5 ${view === "list" ? "bg-white shadow-sm dark:bg-zinc-800" : "text-zinc-500"}`}
             >

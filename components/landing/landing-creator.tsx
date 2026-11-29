@@ -310,7 +310,7 @@ const LandingCreator = () => {
                       </div>
                     </div>
                     <img
-                      alt='Vector'
+                      alt={t("Vector")}
                       loading='lazy'
                       width={447}
                       height={1}
@@ -380,7 +380,7 @@ const LandingCreator = () => {
                   </span>
                   <Image
                     src='https://ext.same-assets.com/3322540528/871220803.png'
-                    alt='Verified'
+                    alt={t("Verified")}
                     width={14}
                     height={14}
                   />

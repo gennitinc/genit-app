@@ -123,7 +123,7 @@ function PricingCard({
         <div className='mb-5'>
           <h3 className='text-foreground text-lg font-semibold'>{tier.name}</h3>
           <p className='text-muted-foreground mt-1 text-sm'>
-            {tier.description}
+            <LocalizedText text={tier.description} />
           </p>
         </div>
         <div className='mb-6'>

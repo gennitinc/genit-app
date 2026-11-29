@@ -65,12 +65,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useCallback, useMemo, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 type CreateMode = "team" | null;
 
 export function OrgSwitcher({
   forceExpanded,
 }: { forceExpanded?: boolean } = {}) {
+  const { t: tUI } = useLanguage();
   const { isMobile, state } = useSidebar();
   const useDrawer = useMediaQuery("(max-width: 1024px)");
   const {
@@ -189,7 +192,7 @@ export function OrgSwitcher({
         await switchOrganization(orgId);
         window.location.reload();
       } catch {
-        toast.error("Couldn't switch organization");
+        toast.error(translateUI("Couldn't switch organization"));
       } finally {
         setSwitchingId(null);
       }
@@ -209,7 +212,7 @@ export function OrgSwitcher({
       toast.error(
         err?.response?.data?.message ||
           err?.message ||
-          "Couldn't delete organization"
+          translateUI("Couldn't delete organization")
       );
     } finally {
       setDeleting(false);
@@ -266,7 +269,7 @@ export function OrgSwitcher({
       toast.error(
         err?.response?.data?.message ||
           err?.message ||
-          "Couldn't leave the team"
+          translateUI("Couldn't leave the team")
       );
     } finally {
       setLeaving(false);
@@ -278,7 +281,7 @@ export function OrgSwitcher({
     const email = inviteEmail.trim().toLowerCase();
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!emailValid) {
-      toast.error("Enter a valid email");
+      toast.error(translateUI("Enter a valid email"));
       return;
     }
     setInviting(true);
@@ -330,7 +333,7 @@ export function OrgSwitcher({
         });
         setCreateMode(null);
       } else {
-        toast.error("Couldn't create team");
+        toast.error(translateUI("Couldn't create team"));
       }
     } finally {
       setSubmitting(false);
@@ -470,7 +473,7 @@ export function OrgSwitcher({
                             setOrgOnboardingOpen(true);
                           } else {
                             router.push(hostHref("/pricing"));
-                            toast.info("Upgrade to create more organizations");
+                            toast.info(translateUI("Upgrade to create more organizations"));
                           }
                         }}
                         className='hover:bg-accent flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm'
@@ -753,7 +756,7 @@ export function OrgSwitcher({
                     onSelect={(e) => {
                       e.preventDefault();
                       router.push(hostHref("/pricing"));
-                      toast.info("Upgrade to create more organizations");
+                      toast.info(translateUI("Upgrade to create more organizations"));
                     }}
                     className='focus:bg-accent focus:text-accent-foreground'
                   >
@@ -864,7 +867,7 @@ export function OrgSwitcher({
                 id='switcher-name'
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder='Design Team'
+                placeholder={tUI("Design Team")}
                 autoFocus
               />
             </div>
@@ -876,7 +879,7 @@ export function OrgSwitcher({
                 id='switcher-desc'
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder='What this team works on'
+                placeholder={tUI("What this team works on")}
               />
             </div>
           </div>
@@ -935,7 +938,7 @@ export function OrgSwitcher({
                 type='email'
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
-                placeholder='teammate@company.com'
+                placeholder={tUI("teammate@company.com")}
                 autoFocus
               />
             </div>
@@ -950,7 +953,7 @@ export function OrgSwitcher({
                 }
               >
                 <SelectTrigger id='invite-role'>
-                  <SelectValue placeholder='Select a role' />
+                  <SelectValue placeholder={tUI("Select a role")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value='Lead'>
@@ -997,8 +1000,8 @@ export function OrgSwitcher({
         onClose={() => setIsSignOutModalOpen(false)}
         onConfirm={signOut}
         loading={isSigningOut}
-        title='Sign out?'
-        description="You'll be signed out of your session on this device."
+        title={tUI("Sign out?")}
+        description={tUI("You'll be signed out of your session on this device.")}
         confirmLabel='Sign out'
       />
 
@@ -1008,7 +1011,7 @@ export function OrgSwitcher({
         onConfirm={handleDeleteOrganization}
         loading={deleting}
         title={`Delete ${deleteContext?.businessName || "organization"}?`}
-        description="This permanently deletes the organization and removes every member's access. This can't be undone."
+        description={tUI("This permanently deletes the organization and removes every member's access. This can't be undone.")}
         confirmLabel='Delete organization'
       />
 
@@ -1018,7 +1021,7 @@ export function OrgSwitcher({
         onConfirm={handleLeaveTeam}
         loading={leaving}
         title={`Leave ${leaveContext?.teamName || "team"}?`}
-        description="You'll lose access to this team's work. If it's your only team in the organization, you'll be removed from the organization too."
+        description={tUI("You'll lose access to this team's work. If it's your only team in the organization, you'll be removed from the organization too.")}
         confirmLabel='Leave team'
       />
 

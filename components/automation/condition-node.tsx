@@ -10,6 +10,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { GitBranchIcon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { Handle, type NodeProps, Position } from "reactflow";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface ConditionNodeData {
   title: string;
@@ -32,6 +33,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function ConditionNode({ id, data }: NodeProps<ConditionNodeData>) {
+  const { t: tUI } = useLanguage();
   const isEdit = data.isEditMode;
   const operatorLabel =
     CONDITION_OPERATORS.find((o) => o.id === data.operator)?.label ||
@@ -86,7 +88,7 @@ export function ConditionNode({ id, data }: NodeProps<ConditionNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className={inputCls}
-                placeholder='Condition Name'
+                placeholder={tUI("Condition Name")}
               />
             </div>
 
@@ -101,7 +103,7 @@ export function ConditionNode({ id, data }: NodeProps<ConditionNodeData>) {
                   data.onNodeDataChange(id, { field: e.target.value })
                 }
                 className={inputCls}
-                placeholder='e.g. message.text, email.subject'
+                placeholder={tUI("e.g. message.text, email.subject")}
               />
             </div>
 
@@ -141,7 +143,7 @@ export function ConditionNode({ id, data }: NodeProps<ConditionNodeData>) {
                       data.onNodeDataChange(id, { value: e.target.value })
                     }
                     className={inputCls}
-                    placeholder='Compare value'
+                    placeholder={tUI("Compare value")}
                   />
                 </div>
               )}
@@ -149,7 +151,7 @@ export function ConditionNode({ id, data }: NodeProps<ConditionNodeData>) {
         ) : (
           <div className='space-y-1.5'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
             <div className='space-y-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] text-zinc-600 dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <span className='block font-medium text-zinc-800 dark:text-neutral-200'>

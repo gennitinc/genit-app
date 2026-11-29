@@ -9,6 +9,7 @@ import { Search01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useRouter } from "next/navigation";
 import type React from "react";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface CategoryAndSearchProps {
   destination?: string;
@@ -19,6 +20,7 @@ export default function CategoryAndSearch({
   destination = "/templates",
   placeholder = "Search Inspirations, tools, and components...",
 }: CategoryAndSearchProps) {
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [searchLoading, setSearchLoading] = useState(false);
   const { getUrlState, setUrlState } = useUrlState();
@@ -60,7 +62,7 @@ export default function CategoryAndSearch({
                   router.push(destination);
                 }}
                 tabIndex={-1}
-                aria-label='Clear search'
+                aria-label={t("Clear search")}
               >
                 <HugeiconsIcon icon={Cancel01Icon} className='h-5 w-5' />
               </button>

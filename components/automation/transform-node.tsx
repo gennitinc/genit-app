@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowDataTransferHorizontalIcon, Delete02Icon, PlusSignIcon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { Handle, type NodeProps, Position } from "reactflow";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface TransformMapping {
   key: string;
@@ -29,6 +30,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function TransformNode({ id, data }: NodeProps<TransformNodeData>) {
+  const { t } = useLanguage();
   const isEdit = data.isEditMode;
   const mappings: TransformMapping[] = data.mappings || [
     { key: "", value: "" },
@@ -106,7 +108,7 @@ export function TransformNode({ id, data }: NodeProps<TransformNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className={inputCls}
-                placeholder='Transform Step'
+                placeholder={t("Transform Step")}
               />
             </div>
 
@@ -171,14 +173,14 @@ export function TransformNode({ id, data }: NodeProps<TransformNodeData>) {
                   inputCls,
                   "min-h-[36px] resize-none font-mono text-[10px]"
                 )}
-                placeholder='e.g. {{ previous_step.output }}'
+                placeholder={t("e.g. {{ previous_step.output }}")}
               />
             </div>
           </>
         ) : (
           <div className='space-y-1.5'>
             <h4 className='truncate text-xs font-medium text-zinc-900 dark:text-neutral-100'>
-              {data.title}
+              <LocalizedText text={data.title} />
             </h4>
             <div className='text-zinc-650 space-y-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <span className='text-zinc-805 block font-medium dark:text-neutral-200'>

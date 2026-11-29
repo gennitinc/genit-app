@@ -775,7 +775,7 @@ const SettingsHome = () => {
                           : "text-zinc-400 group-hover:text-zinc-600 dark:text-zinc-500 dark:group-hover:text-zinc-300"
                       }`}
                     />
-                    <span className='whitespace-nowrap'>{tab.label}</span>
+                    <span className='whitespace-nowrap'><LocalizedText text={tab.label} /></span>
                   </button>
                 );
               })}
@@ -1141,7 +1141,7 @@ const SettingsHome = () => {
                                 className='text-sm'
                               >
                                 <span className='font-medium'>
-                                  {index + 1}. {step.title}
+                                  {index + 1}. <LocalizedText text={step.title} />
                                 </span>
                                 <span className='text-muted-foreground'>
                                   {` — ${step.action}`}
@@ -1626,7 +1626,7 @@ const SettingsHome = () => {
                                           className='space-y-2'
                                         >
                                           <Label htmlFor={`mission-${step.id}`}>
-                                            {step.title}
+                                            <LocalizedText text={step.title} />
                                           </Label>
                                           <textarea
                                             id={`mission-${step.id}`}
@@ -2755,7 +2755,7 @@ const SettingsHome = () => {
                           >
                             <HugeiconsIcon icon={Icon} className='size-4' />
                             <span className='hidden sm:inline'>
-                              {option.label}
+                              <LocalizedText text={option.label} />
                             </span>
                           </button>
                         );

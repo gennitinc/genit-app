@@ -36,6 +36,8 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 type CalendarView = "dayGridMonth" | "timeGridWeek" | "timeGridDay";
 
@@ -108,6 +110,7 @@ function toMovedEventInput(
 }
 
 export default function CalendarPage() {
+  const { t: tUI } = useLanguage();
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const { user } = useUserContext();
@@ -224,10 +227,10 @@ export default function CalendarPage() {
         await queryClient.invalidateQueries({
           queryKey: ["google-calendar-events"],
         });
-        toast({ title: "Event moved" });
+        toast({ title: translateUI("Event moved") });
       } catch (error: any) {
         toast({
-          title: "Could not move event",
+          title: translateUI("Could not move event"),
           description: error?.response?.data?.message || error?.message,
           variant: "destructive",
         });
@@ -291,7 +294,7 @@ export default function CalendarPage() {
       toast({ title: selectedEvent ? "Event updated" : "Event created" });
     } catch (error: any) {
       toast({
-        title: "Could not save event",
+        title: translateUI("Could not save event"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -311,10 +314,10 @@ export default function CalendarPage() {
         queryKey: ["google-calendar-events"],
       });
       setEventPanelOpen(false);
-      toast({ title: "Event deleted" });
+      toast({ title: translateUI("Event deleted") });
     } catch (error: any) {
       toast({
-        title: "Could not delete event",
+        title: translateUI("Could not delete event"),
         description: error?.response?.data?.message || error?.message,
         variant: "destructive",
       });
@@ -356,7 +359,7 @@ export default function CalendarPage() {
                   type='search'
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder='Search events'
+                  placeholder={tUI("Search events")}
                   className='h-10 w-full rounded-xl border border-zinc-200 bg-white pr-3 pl-9 text-sm text-zinc-950 transition outline-none placeholder:text-zinc-400 focus:border-sky-400/60 sm:w-64 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35'
                 />
               </div>
@@ -452,7 +455,7 @@ export default function CalendarPage() {
                       : "text-zinc-500 hover:text-zinc-950 dark:text-white/55 dark:hover:text-white"
                   }`}
                 >
-                  {option.label}
+                  <LocalizedText text={option.label} />
                 </button>
               ))}
             </div>
@@ -465,7 +468,7 @@ export default function CalendarPage() {
                     setSelectedCalendarId(event.target.value)
                   }
                   disabled={calendarsQuery.isLoading}
-                  aria-label='Google calendar'
+                  aria-label={tUI("Google calendar")}
                   className='h-8 max-w-44 appearance-none truncate rounded-lg border border-zinc-200 bg-white py-1 pr-8 pl-3 text-xs font-medium text-zinc-800 outline-none dark:border-white/10 dark:bg-[#0c0c0c] dark:text-white'
                 >
                   <option value='primary'>
@@ -490,7 +493,7 @@ export default function CalendarPage() {
           <div className='order-3 flex w-full items-center justify-center gap-1 lg:order-2 lg:w-auto lg:flex-1'>
             <button
               onClick={() => calendarApi()?.prev()}
-              aria-label='Previous date range'
+              aria-label={tUI("Previous date range")}
               className='flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-950 active:scale-[0.98] dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white'
             >
               <HugeiconsIcon icon={ArrowLeft01Icon} className='h-4 w-4' />
@@ -503,7 +506,7 @@ export default function CalendarPage() {
             </button>
             <button
               onClick={() => calendarApi()?.next()}
-              aria-label='Next date range'
+              aria-label={tUI("Next date range")}
               className='flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-950 active:scale-[0.98] dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white'
             >
               <HugeiconsIcon icon={ArrowRight01Icon} className='h-4 w-4' />
@@ -520,7 +523,7 @@ export default function CalendarPage() {
             <button
               onClick={() => eventsQuery.refetch()}
               disabled={!activeConnection || eventsQuery.isFetching}
-              aria-label='Refresh events'
+              aria-label={tUI("Refresh events")}
               className='flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-950 active:scale-[0.98] disabled:opacity-50 dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white'
             >
               {eventsQuery.isFetching ? (
@@ -537,7 +540,7 @@ export default function CalendarPage() {
             <select
               value={selectedCalendarId}
               onChange={(event) => setSelectedCalendarId(event.target.value)}
-              aria-label='Google calendar'
+              aria-label={tUI("Google calendar")}
               className='h-10 w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-sm font-medium text-zinc-900 outline-none dark:border-white/10 dark:bg-white/[0.06] dark:text-white'
             >
               <option value='primary'>

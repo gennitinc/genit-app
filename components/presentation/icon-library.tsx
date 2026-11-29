@@ -10,6 +10,7 @@ import { Icon } from "@iconify/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PaintBoardIcon, Cancel01Icon, Search01Icon, Download01Icon } from "@hugeicons/core-free-icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 // Popular icons to show initially (format: "icon-set:icon-name")
 const POPULAR_ICONS = [
@@ -195,6 +196,7 @@ export function IconLibrary({
   preSelectedIcon,
   preSelectedColor,
 }: IconLibraryProps) {
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [displayedIcons, setDisplayedIcons] = useState<IconItem[]>([]);
   const [selectedIcon, setSelectedIcon] = useState<string | null>(
@@ -417,7 +419,7 @@ export function IconLibrary({
           <HugeiconsIcon icon={Search01Icon} className='text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2' />
           <Input
             type='text'
-            placeholder='Search 200,000+ icons...'
+            placeholder={t("Search 200,000+ icons...")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className='h-9 pl-9 text-sm'

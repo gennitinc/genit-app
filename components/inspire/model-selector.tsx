@@ -14,6 +14,8 @@ import { modelApi } from "@/utils/inspire-api";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { SparklesIcon, Video01Icon, MusicNote01Icon, TextFontIcon, Share08Icon, File02Icon, Image01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { translateUI } from "@/lib/i18n";
 
 interface ModelSelectorProps {
   type: ModelType;
@@ -123,8 +125,8 @@ export function ModelSelector({
       } catch (error) {
         console.error("Error fetching models:", error);
         toast({
-          title: "Error",
-          description: "Failed to load models. Please try again.",
+          title: translateUI("Error"),
+          description: translateUI("Failed to load models. Please try again."),
           variant: "destructive",
         });
       } finally {
@@ -210,13 +212,13 @@ export function ModelSelector({
                           </span>
                           {type === "general" && (
                             <span className='rounded border border-neutral-700 px-1 py-0.5 text-[9px] font-medium tracking-wide text-neutral-400 uppercase'>
-                              Agent
+                              <LocalizedText text={"Agent"} />
                             </span>
                           )}
                         </div>
                         {model.description && (
                           <p className='w-30 truncate text-xs text-neutral-500 dark:text-neutral-400'>
-                            {model.description}
+                            <LocalizedText text={model.description} />
                           </p>
                         )}
                       </div>

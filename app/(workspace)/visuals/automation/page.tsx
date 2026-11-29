@@ -27,6 +27,8 @@ import { IconSourceView, type IconSource } from "@/components/ui/icon-source";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 interface AutomationDocument {
   nodes: Array<{
@@ -246,6 +248,7 @@ function isDocumentEnabled(document?: AutomationDocument) {
 }
 
 export default function AutomationPage() {
+  const { t: tUI } = useLanguage();
   const router = useRouter();
   const { user } = useUserContext();
   const [automations, setAutomations] = useState<AutomationProject[]>([]);
@@ -326,7 +329,7 @@ export default function AutomationPage() {
         console.error("Failed to load automations:", error);
         if (append) setHasNextPage(false);
         toast.error(
-          error.response?.data?.message || "Could not load automations"
+          error.response?.data?.message || translateUI("Could not load automations")
         );
       } finally {
         if (requestId === requestIdRef.current) {
@@ -411,7 +414,7 @@ export default function AutomationPage() {
             : item
         )
       );
-      toast.success(enabled ? "Automation activated" : "Automation paused");
+      toast.success(enabled ? translateUI("Automation activated") : translateUI("Automation paused"));
     } catch (error: any) {
       setAutomations((items) =>
         items.map((item) =>
@@ -423,7 +426,7 @@ export default function AutomationPage() {
       toast.error(
         error.response?.data?.message ||
           error.message ||
-          "Could not update automation"
+          translateUI("Could not update automation")
       );
     } finally {
       setBusyId(null);
@@ -439,11 +442,11 @@ export default function AutomationPage() {
         items.filter((item) => item._id !== deleteTarget._id)
       );
       setTotalCount((count) => Math.max(0, count - 1));
-      toast.success("Automation deleted");
+      toast.success(translateUI("Automation deleted"));
       setDeleteTarget(null);
     } catch (error: any) {
       toast.error(
-        error.response?.data?.message || "Could not delete automation"
+        error.response?.data?.message || translateUI("Could not delete automation")
       );
     } finally {
       setBusyId(null);
@@ -475,7 +478,7 @@ export default function AutomationPage() {
                 <Input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder='Search automations'
+                  placeholder={tUI("Search automations")}
                   className='h-9 rounded-xl border-zinc-200 bg-white pl-9 text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-sky-400/30 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35'
                 />
               </div>
@@ -523,7 +526,7 @@ export default function AutomationPage() {
                     className='rounded-xl bg-zinc-50 px-3 py-2.5 ring-1 ring-zinc-200 dark:bg-white/[0.04] dark:ring-white/10'
                   >
                     <p className='truncate text-[11px] text-zinc-500 dark:text-white/50'>
-                      {item.label}
+                      <LocalizedText text={item.label} />
                     </p>
                     <p className='mt-0.5 text-lg font-semibold'>{item.value}</p>
                   </div>
@@ -746,7 +749,7 @@ export default function AutomationPage() {
                     onClick={() => handleCreate(tmpl.prompt)}
                     className='group rounded-lg px-5 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-60'
                   >
-                    <span>Use Template</span>
+                    <span><LocalizedText text={"Use Template"} /></span>
                     <HugeiconsIcon icon={ArrowRight02Icon} className='h-4 w-4 transition-transform duration-200 group-hover:translate-x-1' />
                   </Button>
                 </div>
@@ -761,8 +764,7 @@ export default function AutomationPage() {
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         description={
           <>
-            “{deleteTarget?.title || "Untitled automation"}” and its workflow
-            will be permanently deleted. This action cannot be undone.
+            “{deleteTarget?.title || "Untitled automation"}<LocalizedText text={"” and its workflow will be permanently deleted. This action cannot be undone."} />
           </>
         }
         onConfirm={() => void handleDelete()}

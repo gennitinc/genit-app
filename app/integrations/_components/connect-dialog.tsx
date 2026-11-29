@@ -46,6 +46,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 type PopupMessage =
   | {
@@ -309,6 +311,7 @@ export function ConnectDialog({
   appSlug,
   onConnected,
 }: ConnectDialogProps) {
+  const { t: tUI } = useLanguage();
   const [phase, setPhase] = useState<Phase>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [connectedAccount, setConnectedAccount] = useState<string | null>(null);
@@ -574,7 +577,7 @@ export function ConnectDialog({
       setErrorMessage(msg);
       setPhase("error");
       closePopup();
-      toast.error("Could not start connection", { description: msg });
+      toast.error(translateUI("Could not start connection"), { description: msg });
       return;
     }
     if (!isCurrentAttempt()) return;
@@ -671,7 +674,7 @@ export function ConnectDialog({
       closePopup();
       setErrorMessage(msg);
       setPhase("error");
-      toast.error("Could not start connection", { description: msg });
+      toast.error(translateUI("Could not start connection"), { description: msg });
     }
   }, [platform, platformName, appSlug, qc, orgId, markConnected, closePopup]);
 
@@ -743,7 +746,7 @@ export function ConnectDialog({
         "Failed to connect the selected account";
       setErrorMessage(msg);
       setPhase("error");
-      toast.error("Connection failed", { description: msg });
+      toast.error(translateUI("Connection failed"), { description: msg });
     } finally {
       setProvisionLoading(false);
     }
@@ -767,7 +770,7 @@ export function ConnectDialog({
                 type='button'
                 onClick={() => onOpenChange(false)}
                 className='text-muted-foreground hover:text-foreground absolute top-4 right-4 z-20 rounded-full p-1 transition'
-                aria-label='Close'
+                aria-label={tUI("Close")}
               >
                 <HugeiconsIcon icon={Cancel01Icon} className='h-4 w-4' />
               </button>
@@ -951,8 +954,7 @@ export function ConnectDialog({
                     {`Waiting for ${platformName}…`}
                   </p>
                   <p className='text-muted-foreground mt-1 text-center text-xs'>
-                    Complete sign-in in the Composio popup. This dialog will
-                    update automatically.
+                    <LocalizedText text={"Complete sign-in in the Composio popup. This dialog will update automatically."} />
                   </p>
                 </div>
               )}
@@ -1006,7 +1008,7 @@ export function ConnectDialog({
                 >
                   {isSupported ? (
                     <>
-                      Continue
+                      <LocalizedText text={"Continue"} />
                       <HugeiconsIcon icon={ArrowRight02Icon} className='ml-1 h-3.5 w-3.5' />
                     </>
                   ) : (

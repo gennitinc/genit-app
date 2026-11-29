@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Call02Icon, PhoneOff01Icon, Loading03Icon, MicOff01Icon, Mic01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 const ENDED_LABELS: Record<string, string> = {
   declined: "Call declined",
@@ -93,13 +94,13 @@ export function WhatsAppCallBar() {
             className='text-red-600'
             onClick={() => run(() => whatsappCallController.decline())}
           >
-            <HugeiconsIcon icon={PhoneOff01Icon} className='mr-1.5 h-4 w-4' /> Decline
+            <HugeiconsIcon icon={PhoneOff01Icon} className='mr-1.5 h-4 w-4' />{" "}<LocalizedText text={"Decline"} />
           </Button>
           <Button
             className='bg-emerald-600 text-white hover:bg-emerald-700'
             onClick={() => run(() => whatsappCallController.answer())}
           >
-            <HugeiconsIcon icon={Call02Icon} className='mr-1.5 h-4 w-4' /> Answer
+            <HugeiconsIcon icon={Call02Icon} className='mr-1.5 h-4 w-4' />{" "}<LocalizedText text={"Answer"} />
           </Button>
         </div>
       )}
@@ -110,7 +111,7 @@ export function WhatsAppCallBar() {
         <div className='mt-3 flex gap-2'>
           {state.phase === "answering" || state.phase === "connecting" ? (
             <Button variant='outline' disabled className='flex-1'>
-              <HugeiconsIcon icon={Loading03Icon} className='mr-1.5 h-4 w-4 animate-spin' /> Connecting
+              <HugeiconsIcon icon={Loading03Icon} className='mr-1.5 h-4 w-4 animate-spin' />{" "}<LocalizedText text={"Connecting"} />
             </Button>
           ) : (
             <Button
@@ -132,7 +133,7 @@ export function WhatsAppCallBar() {
             className='flex-1'
             onClick={() => run(() => whatsappCallController.hangup())}
           >
-            <HugeiconsIcon icon={PhoneOff01Icon} className='mr-1.5 h-4 w-4' /> Hang up
+            <HugeiconsIcon icon={PhoneOff01Icon} className='mr-1.5 h-4 w-4' />{" "}<LocalizedText text={"Hang up"} />
           </Button>
         </div>
       )}

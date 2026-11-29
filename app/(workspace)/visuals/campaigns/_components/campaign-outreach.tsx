@@ -42,6 +42,9 @@ import { Loading03Icon, PlusSignIcon, Cancel01Icon, ArrowLeft01Icon, ArrowRight0
 import Link from "next/link";
 import { toast } from "sonner";
 import { useMemo, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateUI } from "@/lib/i18n";
 
 const CHANNELS: Array<{ value: OutreachChannel; label: string }> = [
   { value: "gmail", label: "Gmail" },
@@ -74,6 +77,7 @@ type Props = {
 };
 
 export function CampaignOutreach({ campaign, onChanged }: Props) {
+  const { t: tUI } = useLanguage();
   const { integrations } = useIntegrations();
   const [page, setPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState<
@@ -158,7 +162,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
     setSaving(true);
     try {
       await updateCampaignOutreach(campaign._id, settings());
-      toast.success("Outreach settings saved");
+      toast.success(translateUI("Outreach settings saved"));
       await refresh();
     } catch (error) {
       toast.error(campaignError(error, "Outreach settings could not be saved"));
@@ -169,7 +173,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
 
   async function importRecipients() {
     if (!consentConfirmed) {
-      toast.error("Confirm that these recipients consented to this outreach");
+      toast.error(translateUI("Confirm that these recipients consented to this outreach"));
       return;
     }
     const parsed = recipientText
@@ -191,7 +195,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
     if (!parsed.length || invalid !== -1) {
       toast.error(
         invalid === -1
-          ? "Use one recipient per line: channel,address,name"
+          ? translateUI("Use one recipient per line: channel,address,name")
           : `Line ${invalid + 1}: use channel,address,name with a supported channel`
       );
       return;
@@ -233,7 +237,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
   async function pause() {
     try {
       await pauseCampaignOutreach(campaign._id);
-      toast.success("Campaign outreach paused");
+      toast.success(translateUI("Campaign outreach paused"));
       await refresh();
     } catch (error) {
       toast.error(campaignError(error, "Campaign could not be paused"));
@@ -244,7 +248,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
     setSuppressingId(recipientId);
     try {
       await suppressCampaignRecipient(campaign._id, recipientId);
-      toast.success("Recipient suppressed");
+      toast.success(translateUI("Recipient suppressed"));
       await outreach.refetch();
     } catch (error) {
       toast.error(campaignError(error, "Recipient could not be suppressed"));
@@ -281,7 +285,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
         <div className='flex gap-2'>
           {status === "running" && (
             <Button variant='ghost' size='sm' onClick={() => void pause()}>
-              Pause
+              <LocalizedText text={"Pause"} />
             </Button>
           )}
           <Button
@@ -290,7 +294,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
             onClick={() => void save()}
             disabled={saving}
           >
-            {saving && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />} Save
+            {saving && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />}{" "}<LocalizedText text={"Save"} />
           </Button>
           <Button
             size='sm'
@@ -326,11 +330,11 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
 
       <div className='grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_320px]'>
         <Section
-          title='Messages'
+          title={tUI("Messages")}
           meta='Each recipient gets one weighted variant for their channel'
           action={
             <Button variant='ghost' size='sm' onClick={addVariant}>
-              <HugeiconsIcon icon={PlusSignIcon} /> Variant
+              <HugeiconsIcon icon={PlusSignIcon} />{" "}<LocalizedText text={"Variant"} />
             </Button>
           }
         >
@@ -357,13 +361,13 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                         })
                       }
                     >
-                      <SelectTrigger className='h-8 w-32' aria-label='Channel'>
+                      <SelectTrigger className='h-8 w-32' aria-label={tUI("Channel")}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
                         {CHANNELS.map((channel) => (
                           <SelectItem key={channel.value} value={channel.value}>
-                            {channel.label}
+                            <LocalizedText text={channel.label} />
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -373,12 +377,12 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                       onChange={(event) =>
                         updateVariant(index, { name: event.target.value })
                       }
-                      placeholder='Variant name'
-                      aria-label='Variant name'
+                      placeholder={tUI("Variant name")}
+                      aria-label={tUI("Variant name")}
                       className='h-8 min-w-0 flex-1 border-transparent px-1.5 font-medium shadow-none hover:border-inherit focus-visible:border-inherit'
                     />
                     <label className='text-muted-foreground flex items-center gap-1.5 text-xs'>
-                      Weight
+                      <LocalizedText text={"Weight"} />
                       <Input
                         type='number'
                         min={1}
@@ -412,8 +416,8 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                       onChange={(event) =>
                         updateVariant(index, { subject: event.target.value })
                       }
-                      placeholder='Subject line'
-                      aria-label='Email subject'
+                      placeholder={tUI("Subject line")}
+                      aria-label={tUI("Email subject")}
                     />
                   )}
                   {variant.channel === "whatsapp" && (
@@ -425,8 +429,8 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                             templateName: event.target.value,
                           })
                         }
-                        placeholder='Approved template name'
-                        aria-label='WhatsApp template name'
+                        placeholder={tUI("Approved template name")}
+                        aria-label={tUI("WhatsApp template name")}
                       />
                       <Input
                         value={variant.templateLanguage || "en_US"}
@@ -435,8 +439,8 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                             templateLanguage: event.target.value,
                           })
                         }
-                        placeholder='en_US'
-                        aria-label='Template language'
+                        placeholder={tUI("en_US")}
+                        aria-label={tUI("Template language")}
                       />
                     </div>
                   )}
@@ -450,7 +454,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                         ? "Template preview (for your records)"
                         : "Write the message…"
                     }
-                    aria-label='Message'
+                    aria-label={tUI("Message")}
                     rows={5}
                     className='resize-y text-sm leading-6'
                   />
@@ -461,18 +465,17 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
             <Empty
               action={
                 <Button size='sm' variant='outline' onClick={addVariant}>
-                  <HugeiconsIcon icon={PlusSignIcon} /> Write a message
+                  <HugeiconsIcon icon={PlusSignIcon} />{" "}<LocalizedText text={"Write a message"} />
                 </Button>
               }
             >
-              No messages yet. Add two variants to test which one gets more
-              replies.
+              <LocalizedText text={"No messages yet. Add two variants to test which one gets more replies."} />
             </Empty>
           )}
         </Section>
 
         <aside className='space-y-10'>
-          <Section title='Send from'>
+          <Section title={tUI("Send from")}>
             {connectedChannels.length ? (
               <div className='space-y-2.5'>
                 {connectedChannels.map(({ value, label }) => (
@@ -502,7 +505,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value='none'>Don’t send</SelectItem>
+                        <SelectItem value='none'><LocalizedText text={"Don’t send"} /></SelectItem>
                         {(integrationsByChannel.get(value) || []).map(
                           (integration) => (
                             <SelectItem
@@ -522,7 +525,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                     htmlFor='throttle'
                     className='text-muted-foreground text-sm'
                   >
-                    Pace
+                    <LocalizedText text={"Pace"} />
                   </label>
                   <div className='flex items-center gap-2'>
                     <Input
@@ -537,7 +540,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                       className='h-8 w-20'
                     />
                     <span className='text-muted-foreground text-xs'>
-                      per minute
+                      <LocalizedText text={"per minute"} />
                     </span>
                   </div>
                 </div>
@@ -546,22 +549,22 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
               <Empty
                 action={
                   <Button asChild size='sm' variant='outline'>
-                    <Link href={"/plugins"}>Connect</Link>
+                    <Link href={"/plugins"}><LocalizedText text={"Connect"} /></Link>
                   </Button>
                 }
               >
-                Connect Gmail, WhatsApp or another inbox to send from.
+                <LocalizedText text={"Connect Gmail, WhatsApp or another inbox to send from."} />
               </Empty>
             )}
           </Section>
 
-          <Section title='Add recipients'>
+          <Section title={tUI("Add recipients")}>
             <div className='space-y-2'>
               <Textarea
                 value={recipientText}
                 onChange={(event) => setRecipientText(event.target.value)}
                 rows={5}
-                aria-label='Recipients, one per line'
+                aria-label={tUI("Recipients, one per line")}
                 placeholder={
                   "channel,address,name\ngmail,ada@example.com,Ada\nwhatsapp,2348012345678,Ada"
                 }
@@ -570,8 +573,8 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
               <Input
                 value={consentSource}
                 onChange={(event) => setConsentSource(event.target.value)}
-                placeholder='Where they opted in, e.g. website signup'
-                aria-label='Consent source'
+                placeholder={tUI("Where they opted in, e.g. website signup")}
+                aria-label={tUI("Consent source")}
                 className='h-8'
               />
               <label className='text-muted-foreground flex items-start gap-2 py-1 text-xs leading-5'>
@@ -583,7 +586,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                   }
                   className='mt-1'
                 />
-                These people agreed to hear from us on these channels.
+                <LocalizedText text={"These people agreed to hear from us on these channels."} />
               </label>
               <Button
                 variant='outline'
@@ -592,7 +595,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                 onClick={() => void importRecipients()}
                 disabled={!recipientText.trim()}
               >
-                Import
+                <LocalizedText text={"Import"} />
               </Button>
             </div>
           </Section>
@@ -600,7 +603,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
       </div>
 
       <Section
-        title='Recipients'
+        title={tUI("Recipients")}
         meta='Replies and opt-outs stop pending sends automatically'
         action={
           <Select
@@ -610,11 +613,11 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
               setPage(1);
             }}
           >
-            <SelectTrigger className='h-8 w-36' aria-label='Filter recipients'>
+            <SelectTrigger className='h-8 w-36' aria-label={tUI("Filter recipients")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value='all'>All statuses</SelectItem>
+              <SelectItem value='all'><LocalizedText text={"All statuses"} /></SelectItem>
               {RECIPIENT_STATUSES.map((item) => (
                 <SelectItem key={item} value={item} className='capitalize'>
                   {item}
@@ -640,10 +643,10 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
             <table className={cn(tableClass, "min-w-[680px]")}>
               <thead className={theadClass}>
                 <tr>
-                  <th>Recipient</th>
-                  <th className='w-28'>Channel</th>
-                  <th className='w-44'>Status</th>
-                  <th className='w-36'>Variant</th>
+                  <th><LocalizedText text={"Recipient"} /></th>
+                  <th className='w-28'><LocalizedText text={"Channel"} /></th>
+                  <th className='w-44'><LocalizedText text={"Status"} /></th>
+                  <th className='w-36'><LocalizedText text={"Variant"} /></th>
                   <th className='w-24' />
                 </tr>
               </thead>
@@ -684,7 +687,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                           disabled={suppressingId === recipient._id}
                           onClick={() => void suppress(recipient._id)}
                         >
-                          Stop sending
+                          <LocalizedText text={"Stop sending"} />
                         </Button>
                       )}
                     </td>
@@ -703,7 +706,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
         {pagination && pagination.totalPages > 1 && (
           <div className='mt-3 flex items-center justify-between gap-4'>
             <p className='text-muted-foreground text-xs tabular-nums'>
-              Page {pagination.page} of {pagination.totalPages} ·{" "}
+              <LocalizedText text={"Page"} />{" "}{pagination.page} of {pagination.totalPages} ·{" "}
               {pagination.total} recipients
             </p>
             <div className='flex gap-1'>
@@ -713,7 +716,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                 className='size-8'
                 onClick={() => setPage((current) => current - 1)}
                 disabled={!pagination.hasPreviousPage || outreach.isFetching}
-                aria-label='Previous page'
+                aria-label={tUI("Previous page")}
               >
                 <HugeiconsIcon icon={ArrowLeft01Icon} />
               </Button>
@@ -723,7 +726,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                 className='size-8'
                 onClick={() => setPage((current) => current + 1)}
                 disabled={!pagination.hasNextPage || outreach.isFetching}
-                aria-label='Next page'
+                aria-label={tUI("Next page")}
               >
                 <HugeiconsIcon icon={ArrowRight01Icon} />
               </Button>
