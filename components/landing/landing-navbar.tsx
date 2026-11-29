@@ -456,15 +456,6 @@ export function LandingNavbar() {
 
           {/* Mobile/Tablet Menu Section */}
           <div className='flex items-center gap-2 lg:hidden'>
-            {profile ? (
-              <Link
-                href={hostHref("/visuals")}
-                className='inline-flex h-8 items-center justify-center rounded-lg bg-indigo-600 px-3 text-xs font-semibold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-cyan-500/30 focus-visible:outline-hidden'
-              >
-                <span>{t("Switch to app")}</span>
-                <HugeiconsIcon icon={ArrowRight02Icon} className='ml-1 h-3.5 w-3.5' />
-              </Link>
-            ) : null}
             {currentUser ? <UserPopOver /> : null}
 
             <LanguageSelect
@@ -491,6 +482,15 @@ export function LandingNavbar() {
                     </Link>
                   ))}
                   <hr className='my-4' />
+                  {profile ? (
+                    <Link
+                      href={hostHref("/visuals")}
+                      className='inline-flex h-10 w-fit items-center justify-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-cyan-500/30 focus-visible:outline-hidden'
+                    >
+                      <span>{t("Switch to app")}</span>
+                      <HugeiconsIcon icon={ArrowRight02Icon} className='ml-1 h-4 w-4' />
+                    </Link>
+                  ) : null}
                   {profile && !currentUser ? (
                     <Link
                       href={hostHref("/visuals")}
