@@ -423,7 +423,9 @@ export function PresenterSelector({
     </button>
   );
 
-  const FullPresenterList = () => (
+  const FullPresenterList = () => {
+  const { t: tL } = useLanguage();
+  return (
     <div className='space-y-4'>
       {/* Tabs */}
       <div className='flex gap-2 border-b border-neutral-200 dark:border-neutral-700'>
@@ -598,7 +600,7 @@ export function PresenterSelector({
                         type='text'
                         value={avatarName}
                         onChange={(e) => setAvatarName(e.target.value)}
-                        placeholder='e.g., John, Sarah'
+                        placeholder={tL("e.g., John, Sarah")}
                         className='w-full rounded-lg border border-neutral-300 bg-neutral-100 px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-500 focus:border-transparent focus:ring-2 focus:ring-cyan-500 focus:outline-none dark:border-neutral-600 dark:bg-neutral-800 dark:text-white'
                         disabled={uploading}
                       />
@@ -684,6 +686,7 @@ export function PresenterSelector({
       )}
     </div>
   );
+};
 
   return (
     <div className='space-y-4'>

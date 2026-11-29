@@ -20,6 +20,7 @@ import { RefreshIcon, PlusSignIcon, Search01Icon } from "@hugeicons/core-free-ic
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { formatUI } from "@/lib/i18n";
 
 const TABS = [
   { value: "board", label: "Board" },
@@ -100,22 +101,22 @@ function PipelinePageInner() {
 
       <MetricStrip
         metrics={[
-          { label: "New enquiries (30d)", value: r ? r.totals.captured : "—" },
-          { label: "Qualified", value: r ? r.totals.qualified : "—" },
+          { label: tUI("New enquiries (30d)"), value: r ? r.totals.captured : "—" },
+          { label: tUI("Qualified"), value: r ? r.totals.qualified : "—" },
           {
-            label: "Booked",
+            label: tUI("Booked"),
             value: r ? r.totals.booked : "—",
-            hint: r ? `${r.totals.bookingRate}% of enquiries` : undefined,
+            hint: r ? formatUI("{0}% of enquiries", r.totals.bookingRate) : undefined,
           },
           {
-            label: "Won",
+            label: tUI("Won"),
             value: r ? formatCompact(r.totals.wonValue) : "—",
-            hint: r ? `${r.totals.won} deal${r.totals.won === 1 ? "" : "s"}` : undefined,
+            hint: r ? (r.totals.won === 1 ? tUI("1 deal") : formatUI("{0} deals", r.totals.won)) : undefined,
           },
           {
-            label: "Median first reply",
+            label: tUI("Median first reply"),
             value: r ? formatMinutes(r.speedToLead.medianMinutes) : "—",
-            hint: r?.speedToLead.responded ? `${r.speedToLead.within5MinutesPct}% within 5 min` : undefined,
+            hint: r?.speedToLead.responded ? formatUI("{0}% within 5 min", r.speedToLead.within5MinutesPct) : undefined,
           },
         ]}
       />

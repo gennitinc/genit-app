@@ -28,7 +28,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { translateUI } from "@/lib/i18n";
+import { formatUI, translateUI } from "@/lib/i18n";
 
 interface AutomationDocument {
   nodes: Array<{
@@ -608,7 +608,7 @@ export default function AutomationPage() {
                   <LocalizedText text={title} />
                 </h2>
                 <p className='text-[11px] text-zinc-500 dark:text-white/45'>
-                  {nodeCount} {nodeCount === 1 ? "step" : "steps"}
+                  {nodeCount === 1 ? tUI("1 step") : formatUI("{0} steps", nodeCount)}
                 </p>
 
                 {/* Pipeline preview */}

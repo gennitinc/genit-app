@@ -1,3 +1,4 @@
+import { uiLocale } from "@/lib/i18n";
 export type PricingCurrency = {
   country: string;
   currency: string;
@@ -297,8 +298,10 @@ export function pricingCurrencyForCurrency(
 
 export function formatUsdPrice(priceUsd: number, pricingCurrency: PricingCurrency) {
   try {
-    return new Intl.NumberFormat(pricingCurrency.locale, {
+    // The visitor's currency, written the way the interface language writes numbers.
+    return new Intl.NumberFormat(uiLocale(), {
       currency: pricingCurrency.currency,
+      currencyDisplay: "narrowSymbol",
       maximumFractionDigits: 0,
       style: "currency",
     }).format(priceUsd * pricingCurrency.rate);

@@ -15,6 +15,11 @@ import { Suspense, useState } from "react";
 
 export function ClientProviders({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
+  // Google draws its sign-in button itself, so it gets the UI language here.
+  // A language change reloads the page, so reading it once is enough.
+  const [googleLocale] = useState(() =>
+    typeof window === "undefined" ? undefined : (window.localStorage.getItem("genit-language") ?? undefined)
+  );
 
   return (
     <TooltipProvider>
@@ -25,6 +30,7 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
             process.env.NEXT_PUBLIC_GG_APP_ID ||
             ""
           }
+          locale={googleLocale}
         >
           <AuthenticatedContextProvider>
             <LanguageProvider>

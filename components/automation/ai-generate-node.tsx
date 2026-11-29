@@ -254,9 +254,9 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
                 }
                 className={selectCls}
               >
-                <option value='static'>Same brief each run</option>
-                <option value='new_each_run'>New concept each run</option>
-                <option value='continue_series'>Continue the series</option>
+                <option value='static'><LocalizedText text={"Same brief each run"} /></option>
+                <option value='new_each_run'><LocalizedText text={"New concept each run"} /></option>
+                <option value='continue_series'><LocalizedText text={"Continue the series"} /></option>
               </select>
             </div>
             {data.dynamicMode && data.dynamicMode !== "static" && (

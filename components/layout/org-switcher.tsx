@@ -67,6 +67,7 @@ import { toast } from "sonner";
 import { useCallback, useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translateUI } from "@/lib/i18n";
+import { formatUI } from "@/lib/i18n";
 
 type CreateMode = "team" | null;
 
@@ -161,7 +162,7 @@ export function OrgSwitcher({
       socialMediaUrls: socialsFromBrand(data.socials),
     });
     if (org) {
-      toast.success(`Created ${org.businessName}`);
+      toast.success(formatUI("Created {0}", org.businessName));
       setOrgOnboardingOpen(false);
     }
   };
@@ -205,7 +206,7 @@ export function OrgSwitcher({
     setDeleting(true);
     try {
       await deleteOrganization(deleteContext._id);
-      toast.success(`Deleted ${deleteContext.businessName}`);
+      toast.success(formatUI("Deleted {0}", deleteContext.businessName));
       setDeleteContext(null);
       window.location.reload();
     } catch (err: any) {
@@ -290,7 +291,7 @@ export function OrgSwitcher({
         email,
         role: inviteRole,
       });
-      toast.success(`Invitation sent to ${email}`);
+      toast.success(formatUI("Invitation sent to {0}", email));
       setInviteOpen(false);
       setInviteContext(null);
     } catch (err: any) {
@@ -318,7 +319,7 @@ export function OrgSwitcher({
             ...prev,
             [createOrgId]: [...(prev[createOrgId] || []), team],
           }));
-          toast.success(`Created team ${team.name}`);
+          toast.success(formatUI("Created team {0}", team.name));
         }
       }
       setCreateMode(null);

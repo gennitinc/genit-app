@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { LocalizedText } from "@/components/localized-text";
 import { useLanguage } from "@/context/LanguageContext";
 import { translateUI } from "@/lib/i18n";
+import { formatUI } from "@/lib/i18n";
 
 type Character = {
   id: string;
@@ -430,7 +431,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
       });
       setActiveTab("editor");
       setPlayhead(createYoutubeTimeline(working.scenes)[index]?.start || 0);
-      toast.success(`Scene ${sceneNumber} is ready on the timeline`);
+      toast.success(formatUI("Scene {0} is ready on the timeline", sceneNumber));
     } catch (error: any) {
       working.scenes[index] = {
         ...working.scenes[index],
@@ -698,11 +699,11 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       onChange={(event) => setTargetLength(event.target.value)}
                       className={cn(fieldClass, "px-3")}
                     >
-                      <option>30-60 seconds</option>
-                      <option>1-3 minutes</option>
-                      <option>3-5 minutes</option>
-                      <option>5-10 minutes</option>
-                      <option>10-20 minutes</option>
+                      <option><LocalizedText text={"30-60 seconds"} /></option>
+                      <option><LocalizedText text={"1-3 minutes"} /></option>
+                      <option><LocalizedText text={"3-5 minutes"} /></option>
+                      <option><LocalizedText text={"5-10 minutes"} /></option>
+                      <option><LocalizedText text={"10-20 minutes"} /></option>
                     </select>
                     <select
                       aria-label={tUI("Visual style")}
@@ -710,12 +711,12 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       onChange={(event) => setVisualStyle(event.target.value)}
                       className={cn(fieldClass, "px-3")}
                     >
-                      <option>Cinematic realistic</option>
-                      <option>3D animation</option>
-                      <option>Anime</option>
-                      <option>Documentary</option>
-                      <option>Illustrated</option>
-                      <option>Minimal faceless</option>
+                      <option><LocalizedText text={"Cinematic realistic"} /></option>
+                      <option><LocalizedText text={"3D animation"} /></option>
+                      <option><LocalizedText text={"Anime"} /></option>
+                      <option><LocalizedText text={"Documentary"} /></option>
+                      <option><LocalizedText text={"Illustrated"} /></option>
+                      <option><LocalizedText text={"Minimal faceless"} /></option>
                     </select>
                   </div>
                 </div>
@@ -929,11 +930,11 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                         "w-full appearance-none px-3 pr-8"
                       )}
                     >
-                      <option>30-60 seconds</option>
-                      <option>1-3 minutes</option>
-                      <option>3-5 minutes</option>
-                      <option>5-10 minutes</option>
-                      <option>10-20 minutes</option>
+                      <option><LocalizedText text={"30-60 seconds"} /></option>
+                      <option><LocalizedText text={"1-3 minutes"} /></option>
+                      <option><LocalizedText text={"3-5 minutes"} /></option>
+                      <option><LocalizedText text={"5-10 minutes"} /></option>
+                      <option><LocalizedText text={"10-20 minutes"} /></option>
                     </select>
                     <HugeiconsIcon icon={ArrowDown01Icon} className='pointer-events-none absolute top-3.5 right-3 h-4 w-4 text-zinc-500' />
                   </span>
@@ -987,12 +988,12 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                     onChange={(event) => setVisualStyle(event.target.value)}
                     className={cn(fieldClass, "w-full px-3")}
                   >
-                    <option>Cinematic realistic</option>
-                    <option>3D animation</option>
-                    <option>Anime</option>
-                    <option>Documentary</option>
-                    <option>Illustrated</option>
-                    <option>Minimal faceless</option>
+                    <option><LocalizedText text={"Cinematic realistic"} /></option>
+                    <option><LocalizedText text={"3D animation"} /></option>
+                    <option><LocalizedText text={"Anime"} /></option>
+                    <option><LocalizedText text={"Documentary"} /></option>
+                    <option><LocalizedText text={"Illustrated"} /></option>
+                    <option><LocalizedText text={"Minimal faceless"} /></option>
                   </select>
                 </label>
               </div>

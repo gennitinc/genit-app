@@ -58,6 +58,7 @@ import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translateUI } from "@/lib/i18n";
+import { formatUI } from "@/lib/i18n";
 
 export type { Presenter, Voice, Model } from "@/types/inspire";
 
@@ -641,7 +642,7 @@ function VideoGenerationPage() {
           }));
           setGeneratedImages((prev) => [...newImages, ...prev]);
           setSelectedImageIndex(0);
-          toast(`Generated ${newImages.length} image(s)`);
+          toast(formatUI("Generated {0} image(s)", newImages.length));
           trackEvent("inspire_image_generation_succeeded", {
             generated_count: newImages.length,
             model_id: selectedImageModel?._id,
@@ -726,7 +727,7 @@ function VideoGenerationPage() {
         setGeneratedVideos((prev) => [...newVideos, ...prev]);
         setSelectedVideoIndex(0);
         setGenerationProgress(100);
-        toast(`Successfully generated ${newVideos.length} video(s)`);
+        toast(formatUI("Successfully generated {0} video(s)", newVideos.length));
         trackEvent("video_generation_succeeded", {
           generated_count: newVideos.length,
           model_id: selectedVideoModel?._id,

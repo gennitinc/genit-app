@@ -1282,7 +1282,7 @@ export const LoginComp = () => {
               <div>
                 <span>
                   {" "}
-                  <LocalizedText text={"Don't have an account?"} />
+                  <LocalizedText text={"Don't have an account?"} />{" "}
                 </span>
 
                 <Link
@@ -1297,7 +1297,7 @@ export const LoginComp = () => {
               <div className='text-center'>
                 <span>
                   {" "}
-                  <LocalizedText text={"Forgot password?"} />
+                  <LocalizedText text={"Forgot password?"} />{" "}
                 </span>
                 <Link
                   href={withAuthRedirect("/recover", redirect)}

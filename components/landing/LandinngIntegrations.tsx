@@ -10,6 +10,7 @@ import {
   XBrand,
 } from "@/app/(auth)/onboarding/_components/social-icons";
 import { useLanguage } from "@/context/LanguageContext";
+import { uiLocale } from "@/lib/i18n";
 import { GradientFrame } from "@/utils/gradient-frame";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon, ChartColumnIcon, Target01Icon, Activity01Icon, Globe02Icon, RepeatIcon, CheckmarkCircle02Icon, Clock01Icon, SecurityCheckIcon, Layers01Icon, Package02Icon, DatabaseIcon, Image01Icon, Mail01Icon, Megaphone01Icon, Calendar01Icon, PlusSignIcon, UserAdd01Icon, Cursor01Icon } from "@hugeicons/core-free-icons";
@@ -531,13 +532,12 @@ const LandinngIntegrations = () => {
               {/* Calendar Grid */}
               <div className='rounded-xl bg-black/[0.02] p-3 ring-1 ring-black/5 dark:bg-white/[0.04] dark:ring-white/10'>
                 <div className='text-muted-foreground mb-2 grid grid-cols-7 gap-1 text-center text-[10px] font-medium dark:text-white/50'>
-                  <div>{t("Mo")}</div>
-                  <div>{t("Tu")}</div>
-                  <div>{t("We")}</div>
-                  <div>{t("Th")}</div>
-                  <div>{t("Fr")}</div>
-                  <div>{t("Sa")}</div>
-                  <div>{t("Su")}</div>
+                  {/* Monday-first short weekday names in the interface language. */}
+                  {Array.from({ length: 7 }, (_, index) => (
+                    <div key={index}>
+                      {new Date(2024, 0, 1 + index).toLocaleDateString(uiLocale(), { weekday: "short" }).replace(".", "").slice(0, 3)}
+                    </div>
+                  ))}
                 </div>
                 <div className='text-foreground grid grid-cols-7 gap-1 text-center text-xs dark:text-white/80'>
                   <div className='p-1 opacity-20'>28</div>

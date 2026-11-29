@@ -13,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { useLanguage } from "@/context/LanguageContext";
+import { uiLocale } from "@/lib/i18n";
 
 export type Activity = {
   name: string;
@@ -39,7 +40,7 @@ const tooltipStyle = {
 };
 
 const formatNumber = (value: number) =>
-  new Intl.NumberFormat(undefined, {
+  new Intl.NumberFormat(uiLocale(), {
     notation: value >= 10_000 ? "compact" : "standard",
     maximumFractionDigits: 1,
   }).format(value);
@@ -200,7 +201,7 @@ export default function VisualsCharts({
         <Kpi
           label={t("Channels")}
           value={channels}
-          caption='Ready to publish'
+          caption={t("Ready to publish")}
           data={activityData}
         />
       </div>
@@ -217,7 +218,7 @@ export default function VisualsCharts({
                 {formatNumber(total)}
               </span>
               <span className='text-sm text-zinc-500 dark:text-white/50'>
-                {metric.toLowerCase()} · {range}
+                {t(metric).toLocaleLowerCase(uiLocale())} · {range}
               </span>
             </p>
           </div>

@@ -23,6 +23,8 @@ const es: Record<string, string> = {
   Tutorials: "Tutoriales",
   Stories: "Historias",
   Language: "Idioma",
+  "Couldn’t change the language. Check your connection and try again.":
+    "No se pudo cambiar el idioma. Revisa tu conexión e inténtalo de nuevo.",
   English: "Inglés",
   Spanish: "Español",
   French: "Francés",
@@ -425,6 +427,8 @@ const es: Record<string, string> = {
   "Browse variety of inspirations,": "Explora todo tipo de inspiración,",
   "fliers and ideas": "folletos e ideas",
   "Brand Identity": "Identidad de marca",
+  "Brand identity": "Identidad de marca",
+  Engagement: "Interacción",
   "Voice, colors, logo, and brand memory":
     "Voz, colores, logotipo y memoria de marca",
   "Grow without Hiring!": "¡Crece sin contratar!",
@@ -471,6 +475,8 @@ const fr: Record<string, string> = {
   Tutorials: "Tutoriels",
   Stories: "Histoires",
   Language: "Langue",
+  "Couldn’t change the language. Check your connection and try again.":
+    "Impossible de changer la langue. Vérifiez votre connexion et réessayez.",
   English: "Anglais",
   Spanish: "Espagnol",
   French: "Français",
@@ -930,12 +936,47 @@ export function getActiveLanguage(): Language {
 }
 
 export function translateText(language: Language, text: string): string {
-  return language === "en" ? text : (translations[language][text] ?? text);
+  if (language === "en") return text;
+  const dictionary = translations[language];
+  const translated = dictionary[text];
+  if (translated !== undefined) return translated;
+  // " (optional)" and "Hello " are keyed without their padding; keep the spaces.
+  const trimmed = text.trim();
+  if (trimmed !== text && dictionary[trimmed] !== undefined) {
+    return text.replace(trimmed, dictionary[trimmed]);
+  }
+  noteMissing(text);
+  return text;
+}
+
+/**
+ * Development only: copy that reached the translator without a translation,
+ * so a page walk can list what is missing (window.__genitMissingTranslations).
+ */
+function noteMissing(text: string) {
+  if (process.env.NODE_ENV === "production" || typeof window === "undefined") return;
+  if (!/[A-Za-z]{2,}/.test(text)) return;
+  const store = window as unknown as { __genitMissingTranslations?: Set<string> };
+  (store.__genitMissingTranslations ??= new Set()).add(text);
+}
+
+/**
+ * For a word that translates differently by meaning ("Plan" the noun vs the
+ * verb): looks up "Plan (noun)" and falls back to "Plan". English shows `text`.
+ */
+export function translateInContext(language: Language, text: string, context: string): string {
+  if (language === "en") return text;
+  return translations[language][`${text} (${context})`] ?? translateText(language, text);
 }
 
 /** Non-hook translation for event handlers and toasts; uses the active UI language. */
 export function translateUI(text: string): string {
   return translateText(activeLanguage, text);
+}
+
+/** translateUI with placeholders: formatUI("Created {0}", name). The translation may move them. */
+export function formatUI(text: string, ...values: (string | number | null | undefined)[]): string {
+  return translateUI(text).replace(/\{(\d+)\}/g, (_, index: string) => String(values[Number(index)] ?? ""));
 }
 
 const localeTags: Record<Language, string> = {

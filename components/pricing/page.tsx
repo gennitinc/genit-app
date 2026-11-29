@@ -412,7 +412,7 @@ export default function PricingComponent({
             <Heading className='text-2xl font-bold tracking-tight md:text-4xl lg:text-6xl'>
               <LocalizedText text={"Choose Your"} />{" "}
               <span className='from-primary to-accent bg-gradient-to-r bg-clip-text text-transparent'>
-                <LocalizedText text={"Plan"} />
+                <LocalizedText text={"Plan"} context={"noun"} />
               </span>
             </Heading>
             <p

@@ -745,7 +745,7 @@ export function IntegrationsExplorer({
                   : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/60 dark:hover:text-zinc-200"
               }`}
             >
-              {displayLabel}
+              {t(displayLabel)}
             </button>
           );
         })}
@@ -765,7 +765,7 @@ export function IntegrationsExplorer({
             <section key={category}>
               <div className='mb-2 border-b border-zinc-100/80 pb-3 dark:border-zinc-900/80'>
                 <h3 className='text-sm font-semibold tracking-tight tracking-wider text-zinc-900 uppercase dark:text-zinc-100'>
-                  {category}
+                  {t(category)}
                 </h3>
               </div>
               <div className='grid grid-cols-1 gap-x-12 gap-y-1 md:grid-cols-2'>

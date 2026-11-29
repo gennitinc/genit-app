@@ -25,7 +25,7 @@ async function sourceFiles(directory) {
   return files.flat();
 }
 
-const translatorNames = new Set(["t", "tUI", "translateUI"]);
+const translatorNames = new Set(["t", "tUI", "translateUI", "formatUI"]);
 const dataCopyProperties = new Set([
   "title", "label", "description", "subtitle", "text", "heading", "cta",
   "desc", "tagline", "badge", "category", "caption", "placeholder",
@@ -74,6 +74,38 @@ function collectTranslationKeys(source, filename) {
         if (text) keys.add(text);
       };
       collect(node.arguments[0]);
+    }
+
+    // tc("Plan", "noun") reads the key "Plan (noun)".
+    if (
+      ts.isCallExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === "tc" &&
+      node.arguments.length > 1
+    ) {
+      const [text, context] = node.arguments.map(literalText);
+      if (text && context) keys.add(`${text} (${context})`);
+    }
+
+    if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(file) === "LocalizedText") {
+      const contextAttribute = node.attributes.properties.find(
+        (property) => ts.isJsxAttribute(property) && property.name.getText(file) === "context"
+      );
+      const contextValue =
+        contextAttribute && ts.isJsxAttribute(contextAttribute) && contextAttribute.initializer && ts.isStringLiteral(contextAttribute.initializer)
+          ? contextAttribute.initializer.text
+          : "";
+      const textAttribute = node.attributes.properties.find(
+        (property) => ts.isJsxAttribute(property) && property.name.getText(file) === "text"
+      );
+      if (contextValue && textAttribute && ts.isJsxAttribute(textAttribute) && textAttribute.initializer) {
+        const raw = ts.isStringLiteral(textAttribute.initializer)
+          ? textAttribute.initializer.text
+          : ts.isJsxExpression(textAttribute.initializer) && textAttribute.initializer.expression
+            ? literalText(textAttribute.initializer.expression)
+            : "";
+        if (raw) keys.add(`${raw.trim()} (${contextValue})`);
+      }
     }
 
     if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(file) === "LocalizedText") {

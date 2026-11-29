@@ -61,10 +61,10 @@ export function ElevenLabsVoiceSelect({ value, onChange }: Props) {
           }}
           className='w-full cursor-pointer rounded border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 pr-7 text-xs text-zinc-800 transition-colors outline-none focus:border-violet-500/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-200'
         >
-          {loading && <option>Loading voices…</option>}
+          {loading && <option><LocalizedText text={"Loading voices…"} /></option>}
           {error && <option>{error}</option>}
           {!loading && !error && !voices.length && (
-            <option>No voices available</option>
+            <option><LocalizedText text={"No voices available"} /></option>
           )}
           {voices.map((voice) => (
             <option key={voice.id} value={voice.id}>

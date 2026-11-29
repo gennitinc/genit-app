@@ -127,6 +127,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
+  const { t: tL } = useLanguage();
   const { t } = useLanguage();
   const isEdit = data.isEditMode;
   const subtypeConfig = ACTION_SUBTYPES.find((a) => a.id === data.actionType);
@@ -467,8 +468,8 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         }
                         className={cn(selectCls, "w-24 shrink-0")}
                       >
-                        <option value='image'>Image</option>
-                        <option value='video'>Video</option>
+                        <option value='image'><LocalizedText text={"Image"} /></option>
+                        <option value='video'><LocalizedText text={"Video"} /></option>
                       </select>
                     )}
                     <input
@@ -526,9 +527,9 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                         }
                         className={selectCls}
                       >
-                        <option value='public'>Public</option>
-                        <option value='unlisted'>Unlisted</option>
-                        <option value='private'>Private</option>
+                        <option value='public'><LocalizedText text={"Public"} /></option>
+                        <option value='unlisted'><LocalizedText text={"Unlisted"} /></option>
+                        <option value='private'><LocalizedText text={"Private"} /></option>
                       </select>
                     </div>
                     <div>
@@ -936,9 +937,9 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                     }
                     className={selectCls}
                   >
-                    <option value='static'>Same story each run</option>
-                    <option value='new_each_run'>New story each run</option>
-                    <option value='continue_series'>Continue the story</option>
+                    <option value='static'><LocalizedText text={"Same story each run"} /></option>
+                    <option value='new_each_run'><LocalizedText text={"New story each run"} /></option>
+                    <option value='continue_series'><LocalizedText text={"Continue the story"} /></option>
                   </select>
                 </div>
                 {data.dynamicMode && data.dynamicMode !== "static" && (
@@ -1080,7 +1081,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                     })
                   }
                   className={inputCls}
-                  placeholder='/Automations/Output'
+                  placeholder={tL("/Automations/Output")}
                 />
               </div>
             )}

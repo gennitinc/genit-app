@@ -18,6 +18,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { useUserContext } from "@/context/AuthenticatedContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { uiLocale } from "@/lib/i18n";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import Loading from "@/utils/Loading";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -634,7 +635,7 @@ const ReelsCarousel = () => {
           </div>
         </div>
         <div className='text-foreground mx-4 mt-2 mb-4 text-sm font-semibold'>
-          {reelsVideos[currentIndex].likes.toLocaleString()} {t("likes")}
+          {reelsVideos[currentIndex].likes.toLocaleString(uiLocale())} {t("likes")}
         </div>
       </div>
     </div>

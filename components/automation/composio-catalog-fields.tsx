@@ -234,7 +234,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
             )}
           >
             <option value=''>
-              Select {mode === "trigger" ? "an event" : "an action"}
+              <LocalizedText text={"Select"} />{" "}{mode === "trigger" ? "an event" : "an action"}
             </option>
             {items.map((item) => (
               <option key={item.slug} value={item.slug}>
@@ -285,7 +285,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
                 value={valueForInput(values[key], fieldSchema)}
                 onChange={(event) => updateValue(key, event.target.value)}
               >
-                <option value=''>Select</option>
+                <option value=''><LocalizedText text={"Select"} /></option>
                 {fieldSchema.enum.map((option: unknown) => (
                   <option key={String(option)} value={String(option)}>
                     {String(option)}

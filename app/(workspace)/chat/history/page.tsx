@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translateUI } from "@/lib/i18n";
+import { formatUI } from "@/lib/i18n";
 
 interface Project {
   _id: string;
@@ -342,11 +343,11 @@ function ChatHistoryPage() {
       (now.getTime() - date.getTime()) / (1000 * 60 * 60)
     );
 
-    if (diffInHours < 1) return "Just now";
-    if (diffInHours < 24) return `${diffInHours}h ago`;
-    if (diffInHours < 48) return "Yesterday";
-    if (diffInHours < 168) return `${Math.floor(diffInHours / 24)}d ago`;
-    return `${Math.floor(diffInHours / 168)}w ago`;
+    if (diffInHours < 1) return tUI("Just now");
+    if (diffInHours < 24) return formatUI("{0}h ago", diffInHours);
+    if (diffInHours < 48) return tUI("Yesterday");
+    if (diffInHours < 168) return formatUI("{0}d ago", Math.floor(diffInHours / 24));
+    return formatUI("{0}w ago", Math.floor(diffInHours / 168));
   };
 
   // Get the last message from a project
@@ -361,12 +362,12 @@ function ChatHistoryPage() {
       return (project as any).videoData.prompt;
     }
     if (projectType === "presentations" || projectType === "presentation") {
-      return `Presentation with ${(project as any).presentationData?.outline?.length || 0} slides`;
+      return formatUI("Presentation with {0} slides", (project as any).presentationData?.outline?.length || 0);
     }
 
     // For chat projects, show last message
     if (!project.messages || project.messages.length === 0) {
-      return "No messages yet";
+      return tUI("No messages yet");
     }
 
     const lastMessage = project.messages[project.messages.length - 1];

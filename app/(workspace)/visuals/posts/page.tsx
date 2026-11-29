@@ -89,6 +89,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translateUI } from "@/lib/i18n";
+import { formatUI } from "@/lib/i18n";
 
 const PLATFORMS: IntegrationPlatform[] = [
   "facebook",
@@ -834,9 +835,9 @@ export default function PostsPage() {
                     <LocalizedText text={"Content overview"} />
                   </p>
                   <p className='truncate text-xs text-zinc-500 dark:text-white/50'>
-                    {connected.length}{" "}
-                    <LocalizedText text={"connected channel"} />
-                    {connected.length === 1 ? "" : "s"}
+                    {connected.length === 1
+                      ? <LocalizedText text={"1 connected channel"} />
+                      : formatUI("{0} connected channels", connected.length)}
                   </p>
                 </div>
               </div>

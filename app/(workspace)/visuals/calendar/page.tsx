@@ -37,7 +37,7 @@ import React, {
   useState,
 } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { translateUI } from "@/lib/i18n";
+import { formatUI, translateUI } from "@/lib/i18n";
 
 type CalendarView = "dayGridMonth" | "timeGridWeek" | "timeGridDay";
 
@@ -431,8 +431,7 @@ export default function CalendarPage() {
                   <LocalizedText text={"Current view"} />
                 </p>
                 <p className='mt-1 truncate text-sm font-semibold'>
-                  {VIEW_OPTIONS.find((option) => option.value === currentView)
-                    ?.title || <LocalizedText text={"Month"} />}
+                  {tUI(VIEW_OPTIONS.find((option) => option.value === currentView)?.title || "Month")}
                 </p>
               </div>
             </div>
@@ -622,7 +621,7 @@ export default function CalendarPage() {
         <footer className='flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 px-4 py-3 text-xs text-zinc-500 dark:border-white/10 dark:text-white/45'>
           <span>
             {activeConnection
-              ? `Synced with ${activeConnection.accountName}`
+              ? formatUI("Synced with {0}", activeConnection.accountName)
               : <LocalizedText text={"Google Calendar is not connected"} />}
           </span>
         </footer>

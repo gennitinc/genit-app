@@ -5,6 +5,7 @@ import {
   type IntegrationIcon,
 } from "@/app/integrations/integrations-explorer";
 import { useLanguage } from "@/context/LanguageContext";
+import { uiLocale } from "@/lib/i18n";
 import { useComposioToolkits } from "@/hooks/use-integrations";
 import { isNativeOnlyComposioToolkit } from "@/lib/integrations-api";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -61,12 +62,12 @@ export function PluginsFlow({ className = "" }: { className?: string }) {
   return (
     <section className={`relative space-y-4 pt-6 ${className}`}>
       <h2 className='text-muted-foreground text-center text-sm tracking-tight md:text-base'>
-        {t("with over")} {total} {t("Productivity")}{" "}
+        {t("with over")} {total.toLocaleString(uiLocale())}{" "}
         <Link
           href='/plugins'
           className='text-foreground font-medium underline underline-offset-4'
         >
-          {t("Plugins")}
+          {t("productivity plugins")}
         </Link>
       </h2>
 

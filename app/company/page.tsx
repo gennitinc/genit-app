@@ -121,7 +121,7 @@ export default function CompanyPage() {
                   className='inline-flex items-center rounded-full bg-neutral-100 px-3 py-1.5 text-sm text-neutral-800 transition-colors hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800'
                   href={`/use-cases/${useCase.slug}`}
                 >
-                  {useCase.name}
+                  <LocalizedText text={useCase.name} />
                 </Link>
               ))}
             </div>

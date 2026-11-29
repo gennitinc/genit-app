@@ -294,7 +294,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                         {Array.from({ length: 28 }, (_, i) => i + 1).map(
                           (day) => (
                             <option key={day} value={day}>
-                              Day {day}
+                              <LocalizedText text={"Day"} />{" "}{day}
                             </option>
                           )
                         )}

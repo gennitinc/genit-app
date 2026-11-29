@@ -3,6 +3,7 @@
 import { apiResponse } from "@/utils/apiResponse";
 import { toast } from "sonner";
 import { useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 interface InpaintArgs {
   projectId: string;
@@ -46,13 +47,13 @@ export function useInpaint() {
         }
       );
 
-      toast.success("Inpainting started...");
+      toast.success(translateUI("Inpainting started..."));
       return response.data;
     } catch (error: any) {
       console.error("Inpaint error:", error);
       const errorMessage =
         error.response?.data?.message || error.message || "Inpaint failed";
-      toast.error("Inpaint failed", {
+      toast.error(translateUI("Inpaint failed"), {
         description: errorMessage,
       });
       throw error;

@@ -527,7 +527,9 @@ export function VoiceSelector({
     </button>
   );
 
-  const FullVoiceList = () => (
+  const FullVoiceList = () => {
+  const { t: tL } = useLanguage();
+  return (
     <div className='space-y-4'>
       {/* Tabs */}
       <div className='flex gap-2 border-b border-neutral-200 dark:border-neutral-700'>
@@ -741,7 +743,7 @@ export function VoiceSelector({
                     type='text'
                     value={voiceName}
                     onChange={(e) => setVoiceName(e.target.value)}
-                    placeholder='e.g., My Professional Voice'
+                    placeholder={tL("e.g., My Professional Voice")}
                     className='w-full rounded-lg border border-neutral-300 bg-neutral-100 px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-500 focus:border-transparent focus:ring-2 focus:ring-cyan-500 focus:outline-none dark:border-neutral-600 dark:bg-neutral-800 dark:text-white'
                   />
                 </div>
@@ -756,7 +758,7 @@ export function VoiceSelector({
                     onValueChange={setVoiceLanguage}
                   >
                     <SelectTrigger className='w-full border border-neutral-300 bg-neutral-100 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-white'>
-                      <SelectValue placeholder='Select language' />
+                      <SelectValue placeholder={tL("Select language")} />
                     </SelectTrigger>
                     <SelectContent>
                       {LANGUAGES.map((lang) => (
@@ -775,7 +777,7 @@ export function VoiceSelector({
                   </label>
                   <Select value={voiceAccent} onValueChange={setVoiceAccent}>
                     <SelectTrigger className='w-full border border-neutral-300 bg-neutral-100 text-sm text-neutral-900 dark:border-neutral-600 dark:bg-neutral-800 dark:text-white'>
-                      <SelectValue placeholder='Select accent' />
+                      <SelectValue placeholder={tL("Select accent")} />
                     </SelectTrigger>
                     <SelectContent>
                       {ACCENTS.map((accent) => (
@@ -845,6 +847,7 @@ export function VoiceSelector({
       )}
     </div>
   );
+};
 
   return (
     <div className='space-y-4'>

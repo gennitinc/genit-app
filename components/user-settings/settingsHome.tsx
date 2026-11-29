@@ -47,7 +47,7 @@ import { useToast } from "@/hooks/use-toast";
 import { LoadingFileLoader } from "@/utils/Loading";
 import { apiResponse } from "@/utils/apiResponse";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { UserIcon, PaintBoardIcon, ArrowDataTransferVerticalIcon, CreditCardIcon, Shield01Icon, SlidersHorizontalIcon, Tick02Icon, Key01Icon, Target01Icon, PlusSignIcon, Delete02Icon, RefreshIcon, BotIcon, Download01Icon, ArrowDown01Icon, Notification01Icon, ComputerIcon, Loading03Icon, Sun01Icon, MoonIcon } from "@hugeicons/core-free-icons";
+import { UserIcon, PaintBoardIcon, ArrowDataTransferVerticalIcon, CreditCardIcon, Shield01Icon, SlidersHorizontalIcon, Tick02Icon, Key01Icon, Target01Icon, PlusSignIcon, Delete02Icon, RefreshIcon, BotIcon, Download01Icon, ArrowDown01Icon, Notification01Icon, ComputerIcon, Loading03Icon } from "@hugeicons/core-free-icons";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -886,9 +886,7 @@ const SettingsHome = () => {
                           <LocalizedText text={"Secure reset"} />
                         </p>
                         <p className='mt-0.5 text-sm text-zinc-500 dark:text-zinc-400'>
-                          <LocalizedText
-                            text={"We’ll send a six-digit code to "}
-                          />
+                          <LocalizedText text={"We’ll send a six-digit code to"} />{" "}
                           {user?.email}.
                         </p>
                       </div>
@@ -2730,32 +2728,63 @@ const SettingsHome = () => {
                     </CardDescription>
                   </CardHeader>
                   <CardContent className='p-5'>
-                    <div className='grid grid-cols-3 gap-2 rounded-lg bg-zinc-100 p-1.5 dark:bg-white/[0.05]'>
+                    <div role='radiogroup' className='grid max-w-xl grid-cols-3 gap-3 sm:gap-4'>
                       {[
-                        { value: "light", label: t("Light"), icon: Sun01Icon },
-                        { value: "dark", label: t("Dark"), icon: MoonIcon },
-                        { value: "system", label: t("System"), icon: ComputerIcon },
+                        { value: "light", label: t("Light") },
+                        { value: "dark", label: t("Dark") },
+                        { value: "system", label: t("System") },
                       ].map((option) => {
-                        const Icon = option.icon;
                         const selected = theme === option.value;
+                        // Fixed colours: each card previews its own theme, whatever the page shows now.
+                        const preview = (mode: "light" | "dark", inset: string) => (
+                          <div className={`relative flex-1 ${mode === "dark" ? "bg-[#4a4a4a]" : "bg-[#f2f2f2]"}`}>
+                            <div
+                              className={`absolute bottom-0 right-0 top-[32%] rounded-tl-xl pl-3 pt-2.5 text-lg font-bold sm:text-xl ${
+                                mode === "dark" ? "bg-[#1a1a1a] text-white" : "bg-white text-zinc-950"
+                              }`}
+                              style={{ left: inset }}
+                            >
+                              Aa
+                            </div>
+                          </div>
+                        );
                         return (
                           <button
                             key={option.value}
                             type='button'
-                            aria-pressed={selected}
+                            role='radio'
+                            aria-checked={selected}
                             onClick={() =>
                               handleThemeChange(
                                 option.value as "light" | "dark" | "system"
                               )
                             }
-                            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-[background-color,color,box-shadow,transform] active:scale-[0.98] ${
-                              selected
-                                ? "bg-white text-zinc-950 shadow-sm dark:bg-zinc-800 dark:text-white"
-                                : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-                            }`}
+                            className='group flex flex-col gap-2 text-left focus-visible:outline-none'
                           >
-                            <HugeiconsIcon icon={Icon} className='size-4' />
-                            <span className='hidden sm:inline'>
+                            <span
+                              className={`relative flex aspect-[1.35] w-full overflow-hidden rounded-2xl border border-zinc-200 transition-transform group-active:scale-[0.98] dark:border-white/10 ${
+                                selected
+                                  ? "ring-[3px] ring-zinc-950 ring-offset-0 dark:ring-white"
+                                  : "group-hover:border-zinc-300 group-focus-visible:ring-2 group-focus-visible:ring-zinc-400 dark:group-hover:border-white/25"
+                              }`}
+                            >
+                              {option.value === "system" ? (
+                                <>
+                                  {preview("dark", "30%")}
+                                  {preview("light", "18%")}
+                                </>
+                              ) : (
+                                preview(option.value as "light" | "dark", "22%")
+                              )}
+                              {selected && (
+                                <span className='absolute bottom-2 right-2 flex size-6 items-center justify-center rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'>
+                                  <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={3} strokeLinecap='round' strokeLinejoin='round' className='size-3.5' aria-hidden>
+                                    <path d='M5 12.5l4.5 4.5L19 7.5' />
+                                  </svg>
+                                </span>
+                              )}
+                            </span>
+                            <span className='text-sm text-zinc-900 dark:text-zinc-100'>
                               <LocalizedText text={option.label} />
                             </span>
                           </button>
