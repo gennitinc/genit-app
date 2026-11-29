@@ -1,4 +1,5 @@
 import React from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 interface ShinyTextProps {
   text: string;
@@ -26,7 +27,7 @@ export const ShinyText: React.FC<ShinyTextProps> = ({
         animationDuration: animationDuration,
       }}
     >
-      {text}
+      <LocalizedText text={text} />
     </div>
   );
 };

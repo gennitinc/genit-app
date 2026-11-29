@@ -13,6 +13,15 @@ export const isLanguage = (value: unknown): value is Language =>
   languages.some(({ code }) => code === value);
 
 const es: Record<string, string> = {
+  "min read": "min de lectura",
+  Latest: "Recientes",
+  Announcements: "Anuncios",
+  Changelog: "Novedades",
+  "Inside Genit": "Dentro de Genit",
+  "Marketing hacks": "Trucos de marketing",
+  Reports: "Informes",
+  Tutorials: "Tutoriales",
+  Stories: "Historias",
   Language: "Idioma",
   English: "Inglés",
   Spanish: "Español",
@@ -452,6 +461,15 @@ const es: Record<string, string> = {
 };
 
 const fr: Record<string, string> = {
+  "min read": "min de lecture",
+  Latest: "Récents",
+  Announcements: "Annonces",
+  Changelog: "Nouveautés",
+  "Inside Genit": "Dans les coulisses de Genit",
+  "Marketing hacks": "Astuces marketing",
+  Reports: "Rapports",
+  Tutorials: "Tutoriels",
+  Stories: "Histoires",
   Language: "Langue",
   English: "Anglais",
   Spanish: "Espagnol",

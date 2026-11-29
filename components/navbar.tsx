@@ -172,7 +172,7 @@ export function Navbar({ title }: NavbarProps) {
             {/* Project name with visibility - Truncated on mobile */}
             <div className='flex min-w-0 items-center gap-1 sm:gap-2'>
               <span className='text-muted-foreground/50 group relative truncate text-xs font-medium lowercase sm:text-sm'>
-                {projectTitle || "Loading Project..."}
+                {projectTitle || <LocalizedText text={"Loading Project..."} />}
                 <div className='via-muted-foreground/50 absolute inset-x-0 -bottom-0.5 h-px bg-gradient-to-r from-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100'></div>
               </span>
               {/* Visibility Toggle - Simplified on mobile */}
@@ -303,7 +303,7 @@ export function Navbar({ title }: NavbarProps) {
             <DropdownMenuContent align='end' className='w-56'>
               <DropdownMenuItem onClick={handleCopyLink}>
                 <HugeiconsIcon icon={Copy01Icon} className='mr-2 h-4 w-4' />
-                {copiedLink ? "Copied!" : "Copy Link"}
+                {copiedLink ? <LocalizedText text={"Copied!"} /> : <LocalizedText text={"Copy Link"} />}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleShare("x")}>
                 <HugeiconsIcon icon={TwitterIcon} className='mr-2 h-4 w-4 text-neutral-700 dark:text-neutral-400' />

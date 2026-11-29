@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 export const FloatingDock = ({
   items,
@@ -177,7 +178,7 @@ function IconContainer({
               exit={{ opacity: 0, y: 2, x: "-50%" }}
               className='absolute -top-8 left-1/2 w-fit rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs whitespace-pre text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white'
             >
-              {title}
+              <LocalizedText text={title} />
             </motion.div>
           )}
         </AnimatePresence>

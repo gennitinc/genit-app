@@ -124,7 +124,7 @@ export default function AcceptInvitationPage() {
             <LocalizedText text={"Invitation unavailable"} />
           </h1>
           <p className='text-muted-foreground mt-2 text-sm'>
-            {error || "This invitation may have expired or been revoked."}
+            {error || <LocalizedText text={"This invitation may have expired or been revoked."} />}
           </p>
           <Button className='mt-6' onClick={() => router.push(hostHref("/"))}>
             <LocalizedText text={"Go to genit"} />
@@ -214,7 +214,7 @@ export default function AcceptInvitationPage() {
               className='w-full'
             >
               {accepting ? <LoadingFileLoader size={20} /> : null}
-              {isAuthed ? "Accept invitation" : "Sign in to accept"}
+              {isAuthed ? <LocalizedText text={"Accept invitation"} /> : <LocalizedText text={"Sign in to accept"} />}
             </Button>
             {!isAuthed && (
               <Button

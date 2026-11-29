@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import type { UIMessage } from "ai";
 import { type VariantProps, cva } from "class-variance-authority";
 import type { ComponentProps, HTMLAttributes } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
   from: UIMessage["role"];
@@ -71,6 +72,6 @@ export const MessageAvatar = ({
 }: MessageAvatarProps) => (
   <Avatar className={cn("ring-border size-8 ring-1", className)} {...props}>
     <AvatarImage alt='' className='mt-0 mb-0' src={src} />
-    <AvatarFallback>{name?.slice(0, 2) || "ME"}</AvatarFallback>
+    <AvatarFallback>{name?.slice(0, 2) || <LocalizedText text={"ME"} />}</AvatarFallback>
   </Avatar>
 );

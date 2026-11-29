@@ -338,7 +338,7 @@ const PresenterPage = () => {
                         ) : (
                           <HugeiconsIcon icon={SparklesIcon} className='mr-2' size={16} />
                         )}
-                        {isGenerating ? "Generating..." : "Generate Candidate"}
+                        {isGenerating ? <LocalizedText text={"Generating..."} /> : <LocalizedText text={"Generate Candidate"} />}
                       </Button>
                     </TabsContent>
                   </Tabs>

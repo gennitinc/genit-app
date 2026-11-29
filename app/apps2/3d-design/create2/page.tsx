@@ -143,7 +143,7 @@ const NavButton = ({
     )}
     {label && (
       <span className='text-[10px] font-medium tracking-wider uppercase'>
-        {label}
+        <LocalizedText text={label} />
       </span>
     )}
   </button>

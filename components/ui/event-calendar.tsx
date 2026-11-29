@@ -370,7 +370,7 @@ export const EventCalendar = forwardRef<
         <span className='gcal-event-dot' />
         <span className='gcal-event-copy'>
           <span className='gcal-event-time'>
-            {event.allDay || !start ? "All day" : formatTime(start)}
+            {event.allDay || !start ? <LocalizedText text={"All day"} /> : formatTime(start)}
           </span>
           <span className='gcal-event-title'>{event.title}</span>
           {event.extendedProps?.location && (

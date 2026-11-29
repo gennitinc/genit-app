@@ -399,7 +399,7 @@ export default function CalendarPage() {
                     <LocalizedText text={"Google Calendar"} />
                   </p>
                   <p className='truncate text-xs text-zinc-500 dark:text-white/50'>
-                    {activeConnection?.accountName || "Not connected"}
+                    {activeConnection?.accountName || <LocalizedText text={"Not connected"} />}
                   </p>
                 </div>
               </div>
@@ -432,7 +432,7 @@ export default function CalendarPage() {
                 </p>
                 <p className='mt-1 truncate text-sm font-semibold'>
                   {VIEW_OPTIONS.find((option) => option.value === currentView)
-                    ?.title || "Month"}
+                    ?.title || <LocalizedText text={"Month"} />}
                 </p>
               </div>
             </div>
@@ -623,7 +623,7 @@ export default function CalendarPage() {
           <span>
             {activeConnection
               ? `Synced with ${activeConnection.accountName}`
-              : "Google Calendar is not connected"}
+              : <LocalizedText text={"Google Calendar is not connected"} />}
           </span>
         </footer>
       </section>

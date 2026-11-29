@@ -1327,7 +1327,7 @@ export const SignupComp = () => {
                     <LocalizedText text={"Creating account..."} />
                   </div>
                 ) : (
-                  "Continue"
+                  <LocalizedText text={"Continue"} />
                 )}
               </Button>
             </form>

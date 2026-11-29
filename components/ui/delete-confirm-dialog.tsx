@@ -46,7 +46,7 @@ export function DeleteConfirmDialog({
               <LocalizedText text={"Warning!"} />
             </AlertDialogTitle>
             <AlertDialogDescription className='mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400'>
-              {description}
+              <LocalizedText text={description} />
             </AlertDialogDescription>
           </div>
         </div>

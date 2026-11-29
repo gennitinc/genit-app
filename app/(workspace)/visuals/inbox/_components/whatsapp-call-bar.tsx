@@ -69,7 +69,7 @@ export function WhatsAppCallBar() {
         </div>
         <div className='min-w-0 flex-1'>
           <p className='truncate text-sm font-medium'>
-            {state.customerName || "WhatsApp call"}
+            {state.customerName || <LocalizedText text={"WhatsApp call"} />}
           </p>
           <p
             className={`text-xs ${
@@ -125,7 +125,7 @@ export function WhatsAppCallBar() {
               ) : (
                 <HugeiconsIcon icon={Mic01Icon} className='mr-1.5 h-4 w-4' />
               )}
-              {state.muted ? "Unmute" : "Mute"}
+              {state.muted ? <LocalizedText text={"Unmute"} /> : <LocalizedText text={"Mute"} />}
             </Button>
           )}
           <Button

@@ -173,7 +173,7 @@ export function CampaignOverview({ campaign, linkedPosts, onNavigate }: Props) {
           <dl className='space-y-4'>
             {brief.map(([label, value]) => (
               <div key={label}>
-                <dt className='text-muted-foreground text-xs'>{label}</dt>
+                <dt className='text-muted-foreground text-xs'><LocalizedText text={label} /></dt>
                 <dd
                   className={cn(
                     "mt-0.5 text-sm leading-6 whitespace-pre-line",

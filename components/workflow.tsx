@@ -1511,7 +1511,7 @@ const GenittWorkflow = ({
                   disabled={!projectName.trim() || isCreating}
                   className='text-primary-foreground bg-indigo-600 hover:bg-indigo-600 hover:bg-indigo-700 hover:bg-indigo-700/90'
                 >
-                  {isCreating ? <LoadingFileLoader size={12} /> : "Create"}
+                  {isCreating ? <LoadingFileLoader size={12} /> : <LocalizedText text={"Create"} />}
                 </Button>
               </div>
             </div>

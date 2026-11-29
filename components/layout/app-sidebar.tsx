@@ -154,7 +154,7 @@ export function AppSidebar({
                   </div>
                   <div className='flex items-center gap-1 text-white/70'>
                     <HugeiconsIcon icon={SparklesIcon} className='h-3 w-3' strokeWidth={1.5} />
-                    <span>{user?.userPlan || "Basic"}</span>
+                    <span>{user?.userPlan || <LocalizedText text={"Basic"} />}</span>
                   </div>
                 </div>
 

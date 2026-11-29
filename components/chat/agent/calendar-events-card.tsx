@@ -122,7 +122,7 @@ export function CalendarEventsCard({
                   <div className='border-border/70 self-stretch border-l dark:border-white/10' />
                   <div className='min-w-0 flex-1'>
                     <div className='text-foreground truncate text-[13px] leading-snug font-medium'>
-                      {e.summary || "(no title)"}
+                      {e.summary || <LocalizedText text={"(no title)"} />}
                     </div>
                     <div className='mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5'>
                       {e.location && (

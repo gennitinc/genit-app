@@ -1,5 +1,6 @@
 import "./shiny-text.css";
 import React from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 interface ShinyTextProps {
   text: string;
@@ -21,7 +22,7 @@ const ShinyText = ({
       className={`shiny-text ${disabled ? "disabled" : ""} ${className}`}
       style={{ animationDuration }}
     >
-      {text}
+      <LocalizedText text={text} />
     </span>
   );
 };

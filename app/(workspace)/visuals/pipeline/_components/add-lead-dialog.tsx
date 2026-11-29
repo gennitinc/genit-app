@@ -117,7 +117,7 @@ export function AddLeadDialog({
               <LocalizedText text={"Cancel"} />
             </Button>
             <Button type='submit' disabled={create.isPending || !form.name.trim()}>
-              {create.isPending ? "Adding…" : "Add lead"}
+              {create.isPending ? <LocalizedText text={"Adding…"} /> : <LocalizedText text={"Add lead"} />}
             </Button>
           </DialogFooter>
         </form>

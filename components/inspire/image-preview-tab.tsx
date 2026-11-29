@@ -565,7 +565,7 @@ export function ImagePreviewTab({
                   ? new Date(
                       generatedImages[selectedImageIndex].createdAt
                     ).toLocaleTimeString()
-                  : "Just now"}
+                  : <LocalizedText text={"Just now"} />}
               </div>
             </div>
           </div>

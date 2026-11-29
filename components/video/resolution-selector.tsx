@@ -296,7 +296,7 @@ export function ResolutionSelector({
               </div>
               <div>
                 <p className='text-sm font-medium text-neutral-900 dark:text-white'>
-                  {currentResolution?.label || "Select Resolution"}
+                  {currentResolution?.label || <LocalizedText text={"Select Resolution"} />}
                 </p>
                 <p className='text-xs text-neutral-500 dark:text-neutral-400'>
                   <LocalizedText text={currentResolution?.description} />
@@ -328,7 +328,7 @@ export function ResolutionSelector({
               </div>
               <div>
                 <p className='text-sm font-medium text-neutral-900 dark:text-white'>
-                  {currentAspectRatio?.label || "Select Aspect Ratio"}
+                  {currentAspectRatio?.label || <LocalizedText text={"Select Aspect Ratio"} />}
                 </p>
                 <p className='text-xs text-neutral-500 dark:text-neutral-400'>
                   <LocalizedText text={currentAspectRatio?.description} />

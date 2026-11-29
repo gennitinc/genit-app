@@ -136,7 +136,7 @@ export function PipelineBoard({
               ))}
               {!items.length && (
                 <li className='text-muted-foreground px-1.5 py-6 text-center text-[11px]'>
-                  {searching ? "No matches" : "Drop a lead here"}
+                  {searching ? <LocalizedText text={"No matches"} /> : <LocalizedText text={"Drop a lead here"} />}
                 </li>
               )}
             </ol>

@@ -168,7 +168,7 @@ export const RecoverComp = () => {
                   <LocalizedText text={"Sending..."} />
                 </div>
               ) : (
-                "Send Reset Link"
+                <LocalizedText text={"Send Reset Link"} />
               )}
             </Button>
           </form>

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { GitCommitIcon, GitBranchIcon, Search01Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface VersionNode {
   id: number;
@@ -108,6 +109,7 @@ function VersionTreeNode({
 }
 
 export function HistoryPanel({ id, versionTree = [] }: HistoryPanelProps) {
+  const { t } = useLanguage();
   const [selectedVersion, setSelectedVersion] = useState<VersionNode | null>(
     null
   );
@@ -127,7 +129,7 @@ export function HistoryPanel({ id, versionTree = [] }: HistoryPanelProps) {
           <HugeiconsIcon icon={Search01Icon} className='absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400' />
           <Input
             className='border-zinc-700 bg-zinc-800 pl-10 text-zinc-200 placeholder:text-zinc-500'
-            placeholder='Search versions...'
+            placeholder={t("Search versions...")}
           />
         </div>
       </div>

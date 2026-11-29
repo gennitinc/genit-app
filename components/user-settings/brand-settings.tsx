@@ -673,7 +673,7 @@ function FontSelect({
       : FONT_OPTIONS;
   return (
     <div className='space-y-2'>
-      <Label>{label}</Label>
+      <Label><LocalizedText text={label} /></Label>
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger className='h-10 w-full rounded-xl border-zinc-200 bg-white dark:border-white/10 dark:bg-white/[0.04]'>
           <SelectValue placeholder={t("Select font")} />

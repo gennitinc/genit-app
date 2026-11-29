@@ -46,7 +46,7 @@ function SectionHeading({ id, label }: { id: string; label: string }) {
       className='group relative mt-12 mb-2 scroll-mt-20 text-2xl font-semibold text-white'
     >
       <a href={`#${id}`} className='relative'>
-        {label}
+        <LocalizedText text={label} />
         <AnchorIcon />
       </a>
     </h2>
@@ -108,7 +108,7 @@ export default function RemovalInstructionsPage() {
             <li>
               <LocalizedText
                 text={
-                  "How to revoke genit&apos;s access directly from the third-party platform (Facebook, Instagram, Meta Business, Threads, etc.)."
+                  "How to revoke genit's access directly from the third-party platform (Facebook, Instagram, Meta Business, Threads, etc.)."
                 }
               />
             </li>
@@ -252,7 +252,7 @@ export default function RemovalInstructionsPage() {
           <p className={P_CLASS}>
             <LocalizedText
               text={
-                "You can also revoke genit&apos;s access from your Meta account settings — this works even if you have lost access to genit."
+                "You can also revoke genit's access from your Meta account settings — this works even if you have lost access to genit."
               }
             />
           </p>
@@ -285,7 +285,7 @@ export default function RemovalInstructionsPage() {
               <em>
                 <LocalizedText
                   text={
-                    "&quot;Delete all posts, videos or events genit posted on your timeline.&quot;"
+                    "\"Delete all posts, videos or events genit posted on your timeline.\""
                   }
                 />
               </em>{" "}
@@ -322,7 +322,7 @@ export default function RemovalInstructionsPage() {
           <p className={P_CLASS}>
             <LocalizedText
               text={
-                "Instagram Business plugins live under the linked Facebook Page. To revoke them from Instagram&apos;s side:"
+                "Instagram Business plugins live under the linked Facebook Page. To revoke them from Instagram's side:"
               }
             />
           </p>
@@ -407,7 +407,7 @@ export default function RemovalInstructionsPage() {
           <p className={P_CLASS}>
             <LocalizedText
               text={
-                "This severs genit&apos;s ability to read or write any ad accounts, campaigns or insights under your Business Manager."
+                "This severs genit's ability to read or write any ad accounts, campaigns or insights under your Business Manager."
               }
             />
           </p>
@@ -496,14 +496,14 @@ export default function RemovalInstructionsPage() {
             <li>
               <LocalizedText text={"In the subject line, write"} />{" "}
               <strong className={STRONG_CLASS}>
-                <LocalizedText text={"&quot;Data deletion request&quot;"} />
+                <LocalizedText text={"\"Data deletion request\""} />
               </strong>
               .
             </li>
             <li>
               <LocalizedText
                 text={
-                  "In the body, tell us which connection(s) you want deleted, or say &quot;all data&quot; to delete everything."
+                  "In the body, tell us which connection(s) you want deleted, or say \"all data\" to delete everything."
                 }
               />
             </li>
@@ -532,14 +532,14 @@ export default function RemovalInstructionsPage() {
           <p className={P_CLASS}>
             <LocalizedText
               text={
-                "If anything in these steps doesn&apos;t work for you, or if you can&apos;t find the genit entry in the third-party platform&apos;s settings, please reach us at"
+                "If anything in these steps doesn't work for you, or if you can't find the genit entry in the third-party platform's settings, please reach us at"
               }
             />{" "}
             <a className={LINK_CLASS} href='mailto:hello@trygenit.com'>
               <LocalizedText text={"hello@trygenit.com"} />
             </a>{" "}
             <LocalizedText
-              text={"and we&apos;ll help you complete the removal manually."}
+              text={"and we'll help you complete the removal manually."}
             />
           </p>
         </div>

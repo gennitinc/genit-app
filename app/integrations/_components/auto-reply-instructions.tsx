@@ -66,7 +66,7 @@ export function AutoReplyInstructions({
           <Link href={hostHref("/chat/brain")} className='text-foreground underline'>
             <LocalizedText text={"Brand Brain"} />
           </Link>
-          <LocalizedText text={". If the answer isn&apos;t there, the AI hands the chat to your team instead of guessing."} />
+          <LocalizedText text={". If the answer isn't there, the AI hands the chat to your team instead of guessing."} />
         </p>
         <Button
           type='button'
@@ -76,7 +76,7 @@ export function AutoReplyInstructions({
           disabled={!dirty || update.isPending}
           onClick={save}
         >
-          {update.isPending ? "Saving…" : "Save"}
+          {update.isPending ? <LocalizedText text={"Saving…"} /> : <LocalizedText text={"Save"} />}
         </Button>
       </div>
     </div>

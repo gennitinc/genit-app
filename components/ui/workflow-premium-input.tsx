@@ -518,8 +518,8 @@ export function WorkflowPremiumInput({
                   )}
                 </span>
                 {isLoadingModels
-                  ? "Loading"
-                  : activeModel?.name || "Select Model"}
+                  ? <LocalizedText text={"Loading"} />
+                  : activeModel?.name || <LocalizedText text={"Select Model"} />}
                 <HugeiconsIcon icon={ArrowDown01Icon} className='h-3 w-3 opacity-50' />
               </button>
             </PopoverTrigger>
@@ -560,7 +560,7 @@ export function WorkflowPremiumInput({
               <PopoverTrigger asChild>
                 <button className='hover:bg-muted text-muted-foreground hover:text-foreground flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors'>
                   <HugeiconsIcon icon={ComputerIcon} className='h-3.5 w-3.5 opacity-70' />
-                  {aspectRatio === "auto" ? "Auto" : aspectRatio || "16:9"}
+                  {aspectRatio === "auto" ? <LocalizedText text={"Auto"} /> : aspectRatio || "16:9"}
                   <HugeiconsIcon icon={ArrowDown01Icon} className='h-3 w-3 opacity-50' />
                 </button>
               </PopoverTrigger>
@@ -608,7 +608,7 @@ export function WorkflowPremiumInput({
                 <h4 className='flex items-center gap-2 text-xs font-semibold'>
                   <HugeiconsIcon icon={Clock04Icon} className='h-3 w-3' />
                   {contentType === "all"
-                    ? "Combined History"
+                    ? <LocalizedText text={"Combined History"} />
                     : `${contentType.charAt(0).toUpperCase() + contentType.slice(1)} History`}
                 </h4>
               </div>

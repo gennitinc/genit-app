@@ -176,7 +176,7 @@ export function JoinReferralCard({
 
         <div className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white'>
-            <LocalizedText text={"Who it&apos;s for"} />
+            <LocalizedText text={"Who it's for"} />
           </h2>
           <ul className='mt-6 space-y-3 text-sm leading-7 text-neutral-700 dark:text-neutral-300'>
             <li className='border-l border-neutral-300 ps-4 dark:border-neutral-700'>

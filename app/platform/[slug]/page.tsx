@@ -108,7 +108,7 @@ export default async function CapabilityPage({
           </Link>
           <span className='text-neutral-300 dark:text-neutral-700'>/</span>
           <span className='text-neutral-900 dark:text-white'>
-            {capability.name}
+            <LocalizedText text={capability.name} />
           </span>
         </nav>
 
@@ -155,7 +155,7 @@ export default async function CapabilityPage({
                     key={outcome}
                     className='border-l border-neutral-300 ps-4 text-sm leading-7 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300'
                   >
-                    {outcome}
+                    <LocalizedText text={outcome} />
                   </li>
                 ))}
               </ul>
@@ -237,10 +237,10 @@ export default async function CapabilityPage({
             {capability.faq.map(({ question, answer }) => (
               <div key={question} className='py-6'>
                 <h3 className='font-semibold text-neutral-950 dark:text-white'>
-                  {question}
+                  <LocalizedText text={question} />
                 </h3>
                 <p className='mt-2 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                  {answer}
+                  <LocalizedText text={answer} />
                 </p>
               </div>
             ))}
@@ -264,7 +264,7 @@ export default async function CapabilityPage({
                 href={`/platform/${other.slug}`}
                 className='inline-flex items-center rounded-full bg-neutral-100 px-3.5 py-2 text-sm text-neutral-800 transition-colors hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800'
               >
-                {other.name}
+                <LocalizedText text={other.name} />
               </Link>
             ))}
           </div>

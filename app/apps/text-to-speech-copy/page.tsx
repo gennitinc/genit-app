@@ -196,10 +196,10 @@ function TextToSpeechPage() {
                 )}
               >
                 <h3 className='mb-1 truncate text-[13px] font-semibold'>
-                  {project.title}
+                  <LocalizedText text={project.title} />
                 </h3>
                 <p className='mb-2 line-clamp-2 text-[11px] leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]'>
-                  {project.description}
+                  <LocalizedText text={project.description} />
                 </p>
                 <div className='flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#9CA3AF]'>
                   <span>{project.sections}{" "}<LocalizedText text={"Sections"} /></span>

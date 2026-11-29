@@ -240,10 +240,10 @@ export function HttpRequestNode({ id, data }: NodeProps<HttpRequestNodeData>) {
                       "text-zinc-800 dark:text-neutral-200"
                   )}
                 >
-                  {data.method || "GET"}
+                  {data.method || <LocalizedText text={"GET"} />}
                 </span>
                 <span className='flex-1 truncate font-mono text-[9px] text-zinc-700 dark:text-neutral-300'>
-                  {data.url || "No URL set"}
+                  {data.url || <LocalizedText text={"No URL set"} />}
                 </span>
               </div>
               {headers.length > 0 && (

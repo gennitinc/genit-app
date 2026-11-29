@@ -655,7 +655,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                         ) : (
                           <HugeiconsIcon icon={Film01Icon} className='h-4 w-4' />
                         )}
-                        {mode === "image" ? "Image" : "Video"}
+                        {mode === "image" ? <LocalizedText text={"Image"} /> : <LocalizedText text={"Video"} />}
                       </button>
                     ))}
                   </div>
@@ -807,7 +807,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       aria-expanded={chatSettingsOpen}
                       className='max-w-[250px] truncate rounded-full bg-white/[0.05] px-4 py-2.5 text-xs text-zinc-400 transition-[background-color,color,transform] duration-150 hover:bg-white/[0.09] hover:text-white active:scale-[0.97]'
                     >
-                      {productionMode === "video" ? "Video" : "Image"} ·{" "}
+                      {productionMode === "video" ? <LocalizedText text={"Video"} /> : <LocalizedText text={"Image"} />} ·{" "}
                       {aspectRatio} · {targetLength}
                     </button>
                     <button
@@ -961,7 +961,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       ) : (
                         <HugeiconsIcon icon={Film01Icon} className='h-3.5 w-3.5' />
                       )}
-                      {mode === "image" ? "Image scenes" : "Video scenes"}
+                      {mode === "image" ? <LocalizedText text={"Image scenes"} /> : <LocalizedText text={"Video scenes"} />}
                     </button>
                   ))}
                 </div>
@@ -1077,8 +1077,8 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                   <>
                     <HugeiconsIcon icon={MagicWand02Icon} className='mr-2 h-4 w-4' />{" "}
                     {storyboard
-                      ? "Regenerate storyboard"
-                      : "Generate storyboard"}
+                      ? <LocalizedText text={"Regenerate storyboard"} />
+                      : <LocalizedText text={"Generate storyboard"} />}
                   </>
                 )}
               </Button>
@@ -1140,8 +1140,8 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                     <div className='flex flex-wrap items-center justify-end gap-2'>
                       <span className='rounded-full border border-white/10 bg-black/25 px-3 py-1.5 text-xs text-zinc-400'>
                         {productionMode === "video"
-                          ? "Video production"
-                          : "Image production"}
+                          ? <LocalizedText text={"Video production"} />
+                          : <LocalizedText text={"Image production"} />}
                       </span>
                       <Button
                         onClick={generateProduction}
@@ -1174,7 +1174,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                         ) : (
                           <>
                             <HugeiconsIcon icon={Download01Icon} className='mr-1.5 h-3.5 w-3.5' />
-                            {exportUrl ? "Download MP4" : "Export MP4"}
+                            {exportUrl ? <LocalizedText text={"Download MP4"} /> : <LocalizedText text={"Export MP4"} />}
                           </>
                         )}
                       </Button>
@@ -1278,7 +1278,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                             <div className='max-w-md px-6 text-center'>
                               <HugeiconsIcon icon={Film01Icon} className='mx-auto mb-4 h-9 w-9 text-zinc-700' />
                               <p className='text-sm font-medium text-zinc-300'>
-                                {activeScene?.scene.title || "Timeline preview"}
+                                {activeScene?.scene.title || <LocalizedText text={"Timeline preview"} />}
                               </p>
                               <p className='mt-2 text-xs leading-5 text-zinc-600'>
                                 <LocalizedText text={"Generate production assets to replace scene placeholders."} />
@@ -1303,7 +1303,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                           <LocalizedText text={"Current scene"} />
                         </p>
                         <h3 className='mt-2 text-sm font-semibold'>
-                          {activeScene?.scene.title || "No scene selected"}
+                          {activeScene?.scene.title || <LocalizedText text={"No scene selected"} />}
                         </h3>
                         <p className='mt-2 text-xs leading-5 text-zinc-500'>
                           {activeScene?.scene.description}
@@ -1331,7 +1331,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                           <p className='mt-2 text-xs leading-5 text-zinc-400'>
                             {activeScene?.scene.narration ||
                               activeScene?.scene.dialogue ||
-                              "No spoken audio in this scene."}
+                              <LocalizedText text={"No spoken audio in this scene."} />}
                           </p>
                         </div>
                       </aside>
@@ -1413,7 +1413,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                               className='mt-2 flex h-12 items-center gap-3'
                             >
                               <div className='flex w-[84px] shrink-0 items-center gap-2 text-[10px] font-medium text-zinc-500'>
-                                <HugeiconsIcon icon={TrackIcon} className='h-3.5 w-3.5' /> {label}
+                                <HugeiconsIcon icon={TrackIcon} className='h-3.5 w-3.5' /> <LocalizedText text={label} />
                               </div>
                               <div className='relative h-10 flex-1 overflow-hidden rounded-lg bg-white/[0.025]'>
                                 <div
@@ -1573,7 +1573,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                         ) : (
                           <HugeiconsIcon icon={Film01Icon} className='h-4 w-4' />
                         )}
-                        {mode === "image" ? "Image" : "Video"}
+                        {mode === "image" ? <LocalizedText text={"Image"} /> : <LocalizedText text={"Video"} />}
                       </button>
                     ))}
                   </div>
@@ -1622,7 +1622,7 @@ export default function YouTubeWorkflow({ slug }: { slug?: string }) {
                       className='flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-xs font-medium text-zinc-300 transition-[background-color,transform] duration-150 hover:bg-white/[0.08] active:scale-[0.97] disabled:opacity-40'
                     >
                       <HugeiconsIcon icon={Download01Icon} className='h-3.5 w-3.5' />
-                      {exportUrl ? "Download" : "Export"}
+                      {exportUrl ? <LocalizedText text={"Download"} /> : <LocalizedText text={"Export"} />}
                     </button>
                   </div>
                 </div>

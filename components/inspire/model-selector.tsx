@@ -187,7 +187,7 @@ export function ModelSelector({
                 </div>
               </div>
             ) : (
-              "Select a model"
+              <LocalizedText text={"Select a model"} />
             )}
           </SelectValue>
         </SelectTrigger>

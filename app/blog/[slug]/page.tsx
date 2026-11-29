@@ -3,7 +3,7 @@ import { BlogSocial } from "@/components/blog/blog-social";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
-import { LocalizedText } from "@/components/localized-text";
+import { LocalizedReadTime, LocalizedText } from "@/components/localized-text";
 import { apiResponse, clientUrl } from "@/utils/apiResponse";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -349,7 +349,7 @@ export default async function BlogPostPage(props: {
           className='group mb-10 inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-white'
         >
           <span className='transform transition-transform group-hover:-translate-x-1'>
-            <LocalizedText text={"&larr;"} />
+            <LocalizedText text={"←"} />
           </span>{" "}
           <LocalizedText text={"All posts"} />
         </Link>
@@ -360,7 +360,7 @@ export default async function BlogPostPage(props: {
             <span className='mb-4 text-xs font-semibold tracking-wider text-zinc-600 uppercase dark:text-zinc-400'>
               <LocalizedText text={"Published"} />
               {formatDate(post.publishedAt)} <LocalizedText text={"in"} />{" "}
-              <span className='text-cyan-500'>{post.category}</span>
+              <span className='text-cyan-500'><LocalizedText text={post.category} /></span>
             </span>
 
             <h1 className='mb-8 text-3xl leading-tight font-semibold tracking-tight text-black md:text-3xl dark:text-white'>
@@ -440,7 +440,7 @@ export default async function BlogPostPage(props: {
                 <LocalizedText text={"Reading time"} />
               </span>
               <span className='text-sm text-zinc-600 dark:text-zinc-400'>
-                {post.readTime}
+                <LocalizedReadTime value={post.readTime} />
               </span>
             </div>
 
@@ -461,7 +461,7 @@ export default async function BlogPostPage(props: {
                           {(idx + 1).toString().padStart(2, "0")}
                         </span>
 
-                        <span className='line-clamp-2'><LocalizedText text={h.text} /></span>
+                        <span className='line-clamp-2'>{h.text}</span>
                       </a>
                     </li>
                   ))}
@@ -509,7 +509,7 @@ export default async function BlogPostPage(props: {
                       <LocalizedText text={item.category} />
                     </span>
                     <h4 className='line-clamp-2 text-base leading-snug font-semibold text-black transition-colors dark:text-white'>
-                      <Link href={`/blog/${item.slug}`}><LocalizedText text={item.title} /></Link>
+                      <Link href={`/blog/${item.slug}`}>{item.title}</Link>
                     </h4>
                     <span className='mt-4 block text-[11px] text-zinc-500 dark:text-zinc-400'>
                       {new Date(item.publishedAt).toLocaleDateString(uiLocale(), {

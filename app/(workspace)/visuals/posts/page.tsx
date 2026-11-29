@@ -903,7 +903,7 @@ export default function PostsPage() {
                     : "text-zinc-500 hover:text-zinc-950 dark:text-white/55 dark:hover:text-white"
                 )}
               >
-                {label}{" "}
+                <LocalizedText text={label} />{" "}
                 <span className='ml-1 tabular-nums opacity-50'>{count}</span>
               </button>
             ))}
@@ -985,23 +985,23 @@ export default function PostsPage() {
             </div>
             <p className='mt-4 font-medium'>
               {view === "drafts"
-                ? "No drafts yet"
+                ? <LocalizedText text={"No drafts yet"} />
                 : view === "scheduled"
-                  ? "Nothing scheduled"
-                  : "No live posts found"}
+                  ? <LocalizedText text={"Nothing scheduled"} />
+                  : <LocalizedText text={"No live posts found"} />}
             </p>
             <p className='mt-1 max-w-sm text-sm text-zinc-500 dark:text-white/50'>
               {view === "drafts"
-                ? "Create a draft here, or generate content in chat and it will appear automatically."
+                ? <LocalizedText text={"Create a draft here, or generate content in chat and it will appear automatically."} />
                 : view === "scheduled"
-                  ? "Choose Scheduled while creating or editing a post to place it here."
+                  ? <LocalizedText text={"Choose Scheduled while creating or editing a post to place it here."} />
                   : liveQuery.isError
                     ? liveQuery.error instanceof Error
                       ? liveQuery.error.message
-                      : "Could not load posts from the connected accounts."
+                      : <LocalizedText text={"Could not load posts from the connected accounts."} />
                     : connected.length
-                      ? "No published posts were returned by the connected accounts."
-                      : "Connect a social account to bring its live posts into this workspace."}
+                      ? <LocalizedText text={"No published posts were returned by the connected accounts."} />
+                      : <LocalizedText text={"Connect a social account to bring its live posts into this workspace."} />}
             </p>
             {view !== "live" && (
               <Button
@@ -1099,10 +1099,10 @@ export default function PostsPage() {
                     </span>
                   </div>
                   <h2 className='mt-3 line-clamp-1 text-sm font-semibold'>
-                    {post.title || post.content || "Untitled post"}
+                    {post.title || post.content || <LocalizedText text={"Untitled post"} />}
                   </h2>
                   <p className='mt-1 line-clamp-2 min-h-10 text-xs leading-5 text-zinc-500 dark:text-white/50'>
-                    {post.content || "No caption yet"}
+                    {post.content || <LocalizedText text={"No caption yet"} />}
                   </p>
                   {view === "live" ? (
                     <div className='mt-4 flex items-center justify-between gap-3 border-t border-zinc-200 pt-3 dark:border-white/10'>
@@ -1138,7 +1138,7 @@ export default function PostsPage() {
                 {postsQuery.isFetchingNextPage ? (
                   <LoadingFileLoader size={18} />
                 ) : (
-                  "Loading more..."
+                  <LocalizedText text={"Loading more..."} />
                 )}
               </div>
             )}
@@ -1228,7 +1228,7 @@ export default function PostsPage() {
                 }
                 className='flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700 disabled:opacity-50'
               >
-                {removeMutation.isPending ? <LoadingFileLoader /> : "Delete"}
+                {removeMutation.isPending ? <LoadingFileLoader /> : <LocalizedText text={"Delete"} />}
               </button>
             </div>
           </div>
@@ -1299,10 +1299,10 @@ export default function PostsPage() {
                         </span>
                       </div>
                       <h4 className='text-foreground mt-2 line-clamp-1 text-sm font-semibold dark:text-white'>
-                        {detailPost?.title || "Untitled Post"}
+                        {detailPost?.title || <LocalizedText text={"Untitled Post"} />}
                       </h4>
                       <p className='text-muted-foreground mt-1 line-clamp-3 text-xs leading-5'>
-                        {detailPost?.content || "No caption"}
+                        {detailPost?.content || <LocalizedText text={"No caption"} />}
                       </p>
                     </div>
                   </div>
@@ -1428,7 +1428,7 @@ export default function PostsPage() {
                               className='rounded-lg border border-black/10 bg-black/[0.015] p-2.5 transition-all duration-200 hover:bg-black/[0.03] dark:border-white/[0.08] dark:bg-white/[0.02] dark:hover:bg-white/[0.04]'
                             >
                               <div className='text-muted-foreground flex items-center justify-between text-[11px]'>
-                                <span>{label}</span>
+                                <span><LocalizedText text={label} /></span>
                                 <HugeiconsIcon icon={Icon} className='h-3.5 w-3.5' />
                               </div>
                               <p className='text-foreground mt-1.5 text-lg font-semibold tracking-tight dark:text-white'>

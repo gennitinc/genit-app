@@ -711,7 +711,7 @@ export default function CreatorProfilePage() {
                     <DropdownMenuContent align='end' className='w-56'>
                       <DropdownMenuItem onClick={handleCopyLink}>
                         <HugeiconsIcon icon={Copy01Icon} className='mr-2 h-4 w-4' />
-                        {copiedLink ? "Copied!" : "Copy Link"}
+                        {copiedLink ? <LocalizedText text={"Copied!"} /> : <LocalizedText text={"Copy Link"} />}
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => handleShare("x")}>
                         <HugeiconsIcon icon={Cancel01Icon} className='mr-2 h-4 w-4' />
@@ -1154,7 +1154,7 @@ export default function CreatorProfilePage() {
                   <DropdownMenuContent align='end' className='w-56'>
                     <DropdownMenuItem onClick={handleCopyLink}>
                       <HugeiconsIcon icon={Copy01Icon} className='mr-2 h-4 w-4' />
-                      {copiedLink ? "Copied!" : "Copy Link"}
+                      {copiedLink ? <LocalizedText text={"Copied!"} /> : <LocalizedText text={"Copy Link"} />}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => handleShare("x")}>
                       <HugeiconsIcon icon={Cancel01Icon} className='mr-2 h-4 w-4' />
@@ -1335,9 +1335,9 @@ export default function CreatorProfilePage() {
                     {following ? (
                       <LoadingFileLoader size={20} />
                     ) : isFollowing ? (
-                      "Following"
+                      <LocalizedText text={"Following"} />
                     ) : (
-                      "Follow"
+                      <LocalizedText text={"Follow"} />
                     )}
                   </Button>
                 )}
@@ -1558,9 +1558,9 @@ export default function CreatorProfilePage() {
                     {following ? (
                       <LoadingFileLoader size={20} />
                     ) : isFollowing ? (
-                      "Following"
+                      <LocalizedText text={"Following"} />
                     ) : (
-                      "Follow"
+                      <LocalizedText text={"Follow"} />
                     )}
                   </Button>
                 )}

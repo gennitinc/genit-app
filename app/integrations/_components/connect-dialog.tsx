@@ -858,7 +858,7 @@ export function ConnectDialog({
                             <p className='text-foreground text-xs'>
                               <LocalizedText
                                 text={
-                                  "You&apos;re already signed in to Meta for"
+                                  "You're already signed in to Meta for"
                                 }
                               />{" "}
                               {platformName} <LocalizedText text={"as"} />{" "}
@@ -867,7 +867,7 @@ export function ConnectDialog({
                               </span>
                               <LocalizedText
                                 text={
-                                  ". We&apos;ll reuse that login when possible — you may not see a popup."
+                                  ". We'll reuse that login when possible — you may not see a popup."
                                 }
                               />
                             </p>

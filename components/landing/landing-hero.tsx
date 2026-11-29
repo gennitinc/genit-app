@@ -1192,7 +1192,7 @@ const LandingHero = () => {
                   >
                     {isUser ? (
                       <div className='bg-foreground/80 text-primary-foreground max-w-[80%] rounded-lg rounded-tr-sm px-4 py-2.5 shadow-sm'>
-                        <p className='text-sm'>{message.text}</p>
+                        <p className='text-sm'><LocalizedText text={message.text} /></p>
                       </div>
                     ) : (
                       <div className='max-w-[80%] space-y-2'>

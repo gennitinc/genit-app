@@ -330,7 +330,7 @@ const HistoryCard = ({
           <div className='min-w-0'>
             <p className='text-foreground truncate text-[11px] font-medium'>
               {job.bestAngles
-                ? "Auto — 10 Best Angles"
+                ? <LocalizedText text={"Auto — 10 Best Angles"} />
                 : `R:${job.rotation}° T:${job.tilt}°`}
             </p>
             <p className='text-muted-foreground text-[10px]'>
@@ -1048,7 +1048,7 @@ const AnglesReshapePage = () => {
                               onClick={handleGenerate}
                             >
                               <span className='text-sm'>
-                                {isGenerating ? "Generating..." : "Generate"}
+                                {isGenerating ? <LocalizedText text={"Generating..."} /> : <LocalizedText text={"Generate"} />}
                               </span>
                               {!isGenerating && (
                                 <HugeiconsIcon icon={SparklesIcon} className='size-4 text-white' />
@@ -1100,13 +1100,13 @@ const AnglesReshapePage = () => {
                       <div className='text-center'>
                         <p className='text-sm font-bold text-white'>
                           {bestAngles
-                            ? "Generating 10 best angles..."
-                            : "Generating..."}
+                            ? <LocalizedText text={"Generating 10 best angles..."} />
+                            : <LocalizedText text={"Generating..."} />}
                         </p>
                         <p className='mt-1 text-xs text-white/40'>
                           {bestAngles
-                            ? "This may take a minute"
-                            : "Processing your image"}
+                            ? <LocalizedText text={"This may take a minute"} />
+                            : <LocalizedText text={"Processing your image"} />}
                         </p>
                       </div>
                     </div>

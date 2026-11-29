@@ -393,7 +393,7 @@ export function IconLibrary({
                 </h3>
                 <p className='text-muted-foreground text-xs'>
                   {isSearching
-                    ? "Searching..."
+                    ? <LocalizedText text={"Searching..."} />
                     : `${displayedIcons.length}${hasMore ? "+" : ""} icons shown`}
                 </p>
               </div>

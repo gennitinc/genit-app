@@ -987,7 +987,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
                   ["Audio model ID", "audioModelId"],
                 ].map(([label, field]) => (
                   <div key={field}>
-                    <label className={labelCls}>{label}</label>
+                    <label className={labelCls}><LocalizedText text={label} /></label>
                     <input
                       type='text'
                       value={String(data[field] || "")}
@@ -1105,7 +1105,7 @@ export function ActionNode({ id, data }: NodeProps<ActionNodeData>) {
               </span>
               <span className='mt-0.5 block text-[9px] text-zinc-500 dark:text-neutral-400'>
                 {data.actionType === "composio_action"
-                  ? data.composioToolkit || "Choose an app"
+                  ? data.composioToolkit || <LocalizedText text={"Choose an app"} />
                   : subtypeConfig?.integration}
               </span>
               {data.actionType === "composio_action" &&

@@ -4,6 +4,7 @@ import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CubeIcon, Settings01Icon, LockIcon, SparklesIcon, Search01Icon } from "@hugeicons/core-free-icons";
 import { useLanguage } from "@/context/LanguageContext";
+import { LocalizedText } from "@/components/localized-text";
 
 function GlowingEffectDemo() {
   const { t: tUI } = useLanguage();
@@ -72,10 +73,10 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
             </div>
             <div className='space-y-3'>
               <h3 className='-tracking-4 pt-0.5 font-sans text-xl/[1.375rem] font-semibold text-balance text-black md:text-2xl/[1.875rem] dark:text-white'>
-                {title}
+                <LocalizedText text={title} />
               </h3>
               <h2 className='font-sans text-sm/[1.125rem] text-black md:text-base/[1.375rem] dark:text-neutral-400 [&_b]:md:font-semibold [&_strong]:md:font-semibold'>
-                {description}
+                <LocalizedText text={description} />
               </h2>
             </div>
           </div>

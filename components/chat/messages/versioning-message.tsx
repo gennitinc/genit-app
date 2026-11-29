@@ -989,7 +989,7 @@ export function VersioningMessage({
                           ) : (
                             <HugeiconsIcon icon={SentIcon} className='h-3.5 w-3.5' />
                           )}
-                          {isInpainting ? "Applying…" : "Apply"}
+                          {isInpainting ? <LocalizedText text={"Applying…"} /> : <LocalizedText text={"Apply"} />}
                         </Button>
                       </div>
                     </div>
@@ -1047,7 +1047,7 @@ export function VersioningMessage({
                           ) : (
                             <HugeiconsIcon icon={SparklesIcon} className='h-3 w-3' />
                           )}
-                          {publishing === item.id ? "Publishing..." : "Publish"}
+                          {publishing === item.id ? <LocalizedText text={"Publishing..."} /> : <LocalizedText text={"Publish"} />}
                         </Button>
                       )}
 
@@ -1064,11 +1064,11 @@ export function VersioningMessage({
                             className='h-7 w-fit gap-1.5 px-2 text-xs'
                           >
                             {isPublished || item.publishStatus === "published"
-                              ? "Published 🎉"
+                              ? <LocalizedText text={"Published 🎉"} />
                               : item.publishStatus === "pending"
-                                ? "Pending"
+                                ? <LocalizedText text={"Pending"} />
                                 : item.publishStatus === "rejected"
-                                  ? "Rejected"
+                                  ? <LocalizedText text={"Rejected"} />
                                   : ""}
                           </Badge>
                         </div>
@@ -1128,11 +1128,11 @@ export function VersioningMessage({
                           className='h-5 px-1.5 text-xs'
                         >
                           {isPublished || item.publishStatus === "published"
-                            ? "Published to Inspiration"
+                            ? <LocalizedText text={"Published to Inspiration"} />
                             : item.publishStatus === "pending"
-                              ? "Pending"
+                              ? <LocalizedText text={"Pending"} />
                               : item.publishStatus === "rejected"
-                                ? "Rejected"
+                                ? <LocalizedText text={"Rejected"} />
                                 : ""}
                         </Badge>
                       </div>
@@ -1150,7 +1150,7 @@ export function VersioningMessage({
                         ) : (
                           <HugeiconsIcon icon={SparklesIcon} className='h-3 w-3' />
                         )}
-                        {publishing === item.id ? "Publishing..." : "Publish"}
+                        {publishing === item.id ? <LocalizedText text={"Publishing..."} /> : <LocalizedText text={"Publish"} />}
                       </Button>
                     )}
                   </div>
@@ -1164,7 +1164,7 @@ export function VersioningMessage({
                   </div>
                   <div className='min-w-0 flex-1'>
                     <p className='text-foreground truncate text-xs font-semibold sm:text-sm'>
-                      {item.name || "Workflow Canvas"}
+                      {item.name || <LocalizedText text={"Workflow Canvas"} />}
                     </p>
                     <div className='text-muted-foreground mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs'>
                       <span className='inline-flex items-center gap-1 rounded bg-violet-500/10 px-1.5 py-0.5 font-medium text-violet-500'>
@@ -1207,8 +1207,8 @@ export function VersioningMessage({
                   >
                     <HugeiconsIcon icon={LayoutGridIcon} className='h-3.5 w-3.5' />
                     {focusedGenerationId === item.id
-                      ? "Viewing Canvas"
-                      : "View Canvas"}
+                      ? <LocalizedText text={"Viewing Canvas"} />
+                      : <LocalizedText text={"View Canvas"} />}
                   </Button>
                 </div>
               </div>
@@ -1220,7 +1220,7 @@ export function VersioningMessage({
                   </div>
                   <div className='min-w-0 flex-1'>
                     <p className='text-foreground truncate text-xs font-semibold sm:text-sm'>
-                      {item.name || "Automation Canvas"}
+                      {item.name || <LocalizedText text={"Automation Canvas"} />}
                     </p>
                     <div className='text-muted-foreground mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs'>
                       <span className='inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 font-medium text-amber-600'>
@@ -1263,8 +1263,8 @@ export function VersioningMessage({
                   >
                     <HugeiconsIcon icon={LayoutGridIcon} className='h-3.5 w-3.5' />
                     {focusedGenerationId === item.id
-                      ? "Viewing Canvas"
-                      : "View Canvas"}
+                      ? <LocalizedText text={"Viewing Canvas"} />
+                      : <LocalizedText text={"View Canvas"} />}
                   </Button>
                 </div>
               </div>
@@ -1280,7 +1280,7 @@ export function VersioningMessage({
                   <div className='mt-0.5 flex items-center gap-1'>
                     <HugeiconsIcon icon={File01Icon} className='text-muted-foreground h-3 w-3' />
                     <p className='text-muted-foreground text-xs'>
-                      {item.type || "File"} •
+                      {item.type || <LocalizedText text={"File"} />} •
                     </p>
                   </div>
                 </div>

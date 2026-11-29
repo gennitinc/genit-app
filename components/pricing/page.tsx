@@ -595,17 +595,17 @@ export default function PricingComponent({
 
                   <p className='text-muted-foreground mt-1 min-h-[40px] text-sm'>
                     {plan.name === "Basic" &&
-                      "Perfect for side projects and small teams"}
+                      <LocalizedText text={"Perfect for side projects and small teams"} />}
                     {plan.name === "Creator" &&
-                      "For individuals starting their creative journey"}
+                      <LocalizedText text={"For individuals starting their creative journey"} />}
                     {plan.name === "Studio" &&
-                      "Professional tools for serious builders"}
+                      <LocalizedText text={"Professional tools for serious builders"} />}
                     {plan.name === "Pro Studio" &&
-                      "High-volume production for scaling teams"}
+                      <LocalizedText text={"High-volume production for scaling teams"} />}
                     {plan.name === "Agency" &&
-                      "Full enterprise control and collaboration"}
+                      <LocalizedText text={"Full enterprise control and collaboration"} />}
                     {plan.name === "Enterprise" &&
-                      "For organizations that need full control"}
+                      <LocalizedText text={"For organizations that need full control"} />}
                   </p>
 
                   <div className='my-6'>
@@ -661,9 +661,9 @@ export default function PricingComponent({
                     {loadingPlan === plan.name ? (
                       <LoadingFileLoader size={20} />
                     ) : plan.id === "enterprise" ? (
-                      "Contact Sales"
+                      <LocalizedText text={"Contact Sales"} />
                     ) : (
-                      "Get Started"
+                      <LocalizedText text={"Get Started"} />
                     )}
                   </button>
 
@@ -706,7 +706,7 @@ export default function PricingComponent({
                               <HugeiconsIcon icon={Tick02Icon} className='h-2 w-2 stroke-[4px] text-white' />
                             </div>
                             <div className='text-muted-foreground text-sm font-medium'>
-                              {feature}
+                              <LocalizedText text={feature} />
                             </div>
                           </div>
                         </React.Fragment>

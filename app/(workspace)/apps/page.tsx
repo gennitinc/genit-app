@@ -222,9 +222,9 @@ const Apps = () => {
             {grouped.length === 0 ? (
               <div className='py-16 text-center'>
                 <p className='text-sm text-zinc-500 dark:text-zinc-400'>
-                  <LocalizedText text={"No apps match &ldquo;"} />
+                  <LocalizedText text={"No apps match “"} />
                   {query}
-                  <LocalizedText text={"&rdquo;."} />
+                  <LocalizedText text={"”."} />
                 </p>
               </div>
             ) : (

@@ -73,7 +73,7 @@ export function MessageActions({
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>{copied ? "Copied!" : "Copy"}</p>
+          <p>{copied ? <LocalizedText text={"Copied!"} /> : <LocalizedText text={"Copy"} />}</p>
         </TooltipContent>
       </Tooltip>
 
@@ -115,7 +115,7 @@ export function MessageActions({
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>{isLiked ? "Unlike" : "Like"}</p>
+          <p>{isLiked ? <LocalizedText text={"Unlike"} /> : <LocalizedText text={"Like"} />}</p>
         </TooltipContent>
       </Tooltip>
 
@@ -137,7 +137,7 @@ export function MessageActions({
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>{isDisliked ? "Remove dislike" : "Dislike"}</p>
+          <p>{isDisliked ? <LocalizedText text={"Remove dislike"} /> : <LocalizedText text={"Dislike"} />}</p>
         </TooltipContent>
       </Tooltip>
     </div>

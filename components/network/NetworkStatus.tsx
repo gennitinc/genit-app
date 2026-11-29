@@ -86,7 +86,7 @@ export function NetworkStatus({
               <HugeiconsIcon icon={Tick02Icon} className='size-16 text-white' />
             </motion.div>
             <h1 className='mb-4 text-xl font-bold text-green-600 dark:text-green-400'>
-              <LocalizedText text={"You&apos;re Back Online!"} />
+              <LocalizedText text={"You're Back Online!"} />
             </h1>
             <p className='mb-8 text-base text-gray-700 dark:text-gray-300'>
               <LocalizedText
@@ -127,19 +127,19 @@ export function NetworkStatus({
               )}
             </motion.div>
             <h1 className='mb-4 text-xl font-bold text-gray-900 dark:text-white'>
-              {isOnline ? "Data Fetch Error" : "Network Error"}
+              {isOnline ? <LocalizedText text={"Data Fetch Error"} /> : <LocalizedText text={"Network Error"} />}
             </h1>
             <p className='mb-8 text-base text-gray-700 dark:text-gray-300'>
               {isOnline
-                ? "We couldn't fetch your information."
-                : "Your network connection is currently offline."}
+                ? <LocalizedText text={"We couldn't fetch your information."} />
+                : <LocalizedText text={"Your network connection is currently offline."} />}
             </p>
             <Button
               onClick={handleRetry}
               disabled={isRetrying}
               className='transform rounded-full bg-white px-6 py-2 font-bold text-black transition-all duration-300 ease-in-out hover:scale-105 hover:bg-gray-100 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700'
             >
-              {isRetrying ? "Retrying..." : "Try Again"}
+              {isRetrying ? <LocalizedText text={"Retrying..."} /> : <LocalizedText text={"Try Again"} />}
             </Button>
             <motion.div
               initial={{ opacity: 0 }}
@@ -148,8 +148,8 @@ export function NetworkStatus({
               className='mt-8 text-sm text-gray-500 dark:text-gray-400'
             >
               {isOnline
-                ? "If the issue persists, please try again later."
-                : "Please check your internet connection."}
+                ? <LocalizedText text={"If the issue persists, please try again later."} />
+                : <LocalizedText text={"Please check your internet connection."} />}
             </motion.div>
           </motion.div>
         )}

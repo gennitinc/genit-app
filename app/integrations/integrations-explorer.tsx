@@ -754,9 +754,9 @@ export function IntegrationsExplorer({
       {grouped.length === 0 ? (
         <div className='py-16 text-center'>
           <p className='text-sm text-zinc-500 dark:text-zinc-400'>
-            <LocalizedText text={"No plugins match &ldquo;"} />
+            <LocalizedText text={"No plugins match “"} />
             {query}
-            <LocalizedText text={"&rdquo;."} />
+            <LocalizedText text={"”."} />
           </p>
         </div>
       ) : (

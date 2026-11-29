@@ -184,7 +184,7 @@ export function FilePreviewTooltip({
               <HugeiconsIcon icon={AlertCircleIcon} className='text-muted-foreground mx-auto mb-2 h-8 w-8' />
               <p className='text-muted-foreground text-sm'>
                 {previewData.error ||
-                  "Preview not available for this file type"}
+                  <LocalizedText text={"Preview not available for this file type"} />}
               </p>
               <p className='text-muted-foreground mt-1 text-xs'>
                 {(file.size / 1024 / 1024).toFixed(2)}{" "}

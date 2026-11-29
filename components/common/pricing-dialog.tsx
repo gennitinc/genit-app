@@ -164,7 +164,7 @@ function PricingCard({
           {tier.features.map((feature) => (
             <div key={feature} className='flex items-center text-sm'>
               <HugeiconsIcon icon={Tick02Icon} className='mr-2 h-4 w-4 text-blue-500' />
-              <span className='text-muted-foreground'>{feature}</span>
+              <span className='text-muted-foreground'><LocalizedText text={feature} /></span>
             </div>
           ))}
         </div>

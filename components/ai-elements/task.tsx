@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Search01Icon, ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import type { ComponentProps } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 export type TaskItemFileProps = ComponentProps<"div">;
 
@@ -67,7 +68,7 @@ export const TaskTrigger = ({
     {children ?? (
       <div className='text-muted-foreground hover:text-foreground flex w-full cursor-pointer items-center gap-2 text-sm transition-colors'>
         <HugeiconsIcon icon={Search01Icon} className='size-4' />
-        <p className='text-sm'>{title}</p>
+        <p className='text-sm'><LocalizedText text={title} /></p>
         <HugeiconsIcon icon={ArrowDown01Icon} className='size-4 transition-transform group-data-[state=open]:rotate-180' />
       </div>
     )}

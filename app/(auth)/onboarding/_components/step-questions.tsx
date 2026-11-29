@@ -99,7 +99,7 @@ export function StepQuestions({
           disabled={!canSubmit || isSubmitting}
           className='bg-cyan-600 px-6 text-white hover:bg-cyan-700'
         >
-          {isSubmitting ? "Saving..." : "Continue"}
+          {isSubmitting ? <LocalizedText text={"Saving..."} /> : <LocalizedText text={"Continue"} />}
         </Button>
       </div>
     </div>
@@ -126,7 +126,7 @@ function Section({
   return (
     <section>
       <h2 className='mb-4 text-sm font-medium text-neutral-900 dark:text-white'>
-        {title}
+        <LocalizedText text={title} />
       </h2>
 
       <div className='grid grid-cols-2 gap-3 md:grid-cols-3'>

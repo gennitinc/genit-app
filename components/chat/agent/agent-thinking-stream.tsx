@@ -4,6 +4,7 @@ import { Response } from "@/components/ai-elements/response";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { BrainIcon, ArrowDown01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 export function AgentThinkingStream({
   text,
@@ -43,7 +44,7 @@ export function AgentThinkingStream({
           }
         />
         <span className='text-foreground text-[12px] font-medium tracking-tight'>
-          {active ? "Thinking…" : "Thought process"}
+          {active ? <LocalizedText text={"Thinking…"} /> : <LocalizedText text={"Thought process"} />}
         </span>
         {active && (
           <span className='ml-0.5 inline-flex gap-0.5'>

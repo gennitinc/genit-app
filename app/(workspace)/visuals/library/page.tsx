@@ -232,7 +232,7 @@ export default function BlogLibraryPage() {
             <div className='flex flex-col items-center gap-3 text-zinc-500'>
               <HugeiconsIcon icon={File01Icon} className='h-14 w-14' />
               <span className='max-w-48 truncate text-xs font-medium uppercase'>
-                {selectedAsset.mimeType.split("/")[1] || "File"}
+                {selectedAsset.mimeType.split("/")[1] || <LocalizedText text={"File"} />}
               </span>
             </div>
           )}
@@ -291,7 +291,7 @@ export default function BlogLibraryPage() {
                   <span className='text-foreground font-medium dark:text-white/90'>
                     {dimensions
                       ? `${dimensions.width} × ${dimensions.height}px`
-                      : "Loading…"}
+                      : <LocalizedText text={"Loading…"} />}
                   </span>
                 </div>
               )}
@@ -308,7 +308,7 @@ export default function BlogLibraryPage() {
                         )
                           .toString()
                           .padStart(2, "0")}`
-                      : "Loading…"}
+                      : <LocalizedText text={"Loading…"} />}
                   </span>
                 </div>
               )}
@@ -346,8 +346,8 @@ export default function BlogLibraryPage() {
           </h1>
           <p className='mt-1 text-xs text-zinc-400'>
             {scope === "organization"
-              ? "Shared uploads and generated media for the active organization"
-              : "Your personal uploads and generated media"}
+              ? <LocalizedText text={"Shared uploads and generated media for the active organization"} />
+              : <LocalizedText text={"Your personal uploads and generated media"} />}
           </p>
         </div>
         <div className='flex flex-wrap items-center justify-end gap-2'>
@@ -399,7 +399,7 @@ export default function BlogLibraryPage() {
             }`}
           >
             <HugeiconsIcon icon={CheckmarkSquare02Icon} className='h-3.5 w-3.5' />
-            {selectionMode ? "Cancel" : "Select"}
+            {selectionMode ? <LocalizedText text={"Cancel"} /> : <LocalizedText text={"Select"} />}
           </button>
           <div className='flex rounded-md bg-zinc-100 p-1 dark:bg-zinc-900'>
             <button
@@ -655,7 +655,7 @@ export default function BlogLibraryPage() {
         >
           <DialogContent className='max-h-[94vh] max-w-3xl overflow-y-auto border-0 bg-transparent p-0 shadow-none'>
             <DialogTitle className='sr-only'>
-              {selectedAsset?.name || "Media"}
+              {selectedAsset?.name || <LocalizedText text={"Media"} />}
             </DialogTitle>
             {previewContent}
           </DialogContent>
@@ -667,7 +667,7 @@ export default function BlogLibraryPage() {
         >
           <DrawerContent className='max-h-[96vh] overflow-y-auto border-0 bg-transparent px-3 pb-3 shadow-none'>
             <DrawerTitle className='sr-only'>
-              {selectedAsset?.name || "Media"}
+              {selectedAsset?.name || <LocalizedText text={"Media"} />}
             </DrawerTitle>
             {previewContent}
           </DrawerContent>
@@ -733,7 +733,7 @@ export default function BlogLibraryPage() {
                 ) : deleteAssets.length > 1 ? (
                   `Delete ${deleteAssets.length} items`
                 ) : (
-                  "Delete"
+                  <LocalizedText text={"Delete"} />
                 )}
               </button>
             </div>

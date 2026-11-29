@@ -280,10 +280,10 @@ export const AuthMediaCarousel: React.FC<AuthMediaCarouselProps> = ({
         {/* Title and Description */}
         <div className='flex flex-col gap-5 transition-opacity duration-300'>
           <h2 className='text-4xl font-semibold -tracking-[1.2px] text-white'>
-            {currentMedia.testimonial.title}
+            <LocalizedText text={currentMedia.testimonial.title} />
           </h2>
           <p className='text-base text-white'>
-            {currentMedia.testimonial.description}
+            <LocalizedText text={currentMedia.testimonial.description} />
           </p>
         </div>
 
@@ -313,7 +313,7 @@ export const AuthMediaCarousel: React.FC<AuthMediaCarouselProps> = ({
             </div>
             {currentMedia.testimonial.reviewCount && (
               <span className='text-md font-medium text-white'>
-                {currentMedia.testimonial.reviewCount}
+                <LocalizedText text={currentMedia.testimonial.reviewCount} />
               </span>
             )}
           </div>

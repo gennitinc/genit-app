@@ -713,7 +713,7 @@ export default function TemplateGridAll() {
                         </div>
                       )}
                       <span className='text-xs font-medium text-white/80'>
-                        {t.userId?.username || t.author || "Creator"}
+                        {t.userId?.username || t.author || <LocalizedText text={"Creator"} />}
                       </span>
                       {t.userId?.isVerified && (
                         <svg
@@ -876,7 +876,7 @@ export default function TemplateGridAll() {
                             disabled={isGenerating}
                             aria-label={`Remove ${file.name}`}
                           >
-                            <LocalizedText text={"&times;"} />
+                            <LocalizedText text={"×"} />
                           </button>
                           {file.type && file.type.startsWith("image/") && (
                             <div className='pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 transform opacity-0 transition-opacity group-hover:opacity-100'>
@@ -1247,7 +1247,7 @@ export default function TemplateGridAll() {
                             disabled={isGenerating}
                             aria-label={`Remove ${file.name}`}
                           >
-                            <LocalizedText text={"&times;"} />
+                            <LocalizedText text={"×"} />
                           </button>
                           {file.type && file.type.startsWith("image/") && (
                             <div className='pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 transform opacity-0 transition-opacity group-hover:opacity-100'>

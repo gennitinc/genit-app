@@ -199,7 +199,7 @@ const Page = () => {
                     strokeLinejoin='round'
                   />
                 </svg>
-                <LocalizedText text={"Let&apos;s grow your brand"} />
+                <LocalizedText text={"Let's grow your brand"} />
               </Link>
               <Link
                 href='#pricing'

@@ -176,7 +176,7 @@ ${vertical.questions
               <span className='w-36 shrink-0 font-medium'><LocalizedText text={q.label} /></span>
               <span className='text-muted-foreground'>
                 {q.ask}
-                {!q.required && " (optional)"}
+                {!q.required && <LocalizedText text={" (optional)"} />}
               </span>
             </li>
           ))}
@@ -363,7 +363,7 @@ ${vertical.questions
 
       <div className='flex gap-2'>
         <Button onClick={submit} disabled={save.isPending}>
-          {save.isPending ? "Saving…" : "Save settings"}
+          {save.isPending ? <LocalizedText text={"Saving…"} /> : <LocalizedText text={"Save settings"} />}
         </Button>
       </div>
 
@@ -414,7 +414,7 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
   return (
     <div className='flex items-start justify-between gap-6'>
       <div>
-        <p className='text-sm font-medium'>{label}</p>
+        <p className='text-sm font-medium'><LocalizedText text={label} /></p>
         {hint && <p className='text-muted-foreground mt-0.5 text-xs'>{hint}</p>}
       </div>
       <div className='shrink-0 pt-0.5'>{children}</div>
@@ -425,7 +425,7 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <div className='space-y-1.5'>
-      <Label className='text-xs'>{label}</Label>
+      <Label className='text-xs'><LocalizedText text={label} /></Label>
       {children}
       {hint && <p className='text-muted-foreground text-[11px]'>{hint}</p>}
     </div>

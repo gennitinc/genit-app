@@ -288,8 +288,8 @@ export function CampaignPerformance({
           ) : (
             <Empty>
               {campaign.lastOptimizedAt
-                ? "Nothing to act on right now."
-                : "Run a review to get specific next steps for this campaign."}
+                ? <LocalizedText text={"Nothing to act on right now."} />
+                : <LocalizedText text={"Run a review to get specific next steps for this campaign."} />}
             </Empty>
           )}
         </Section>
@@ -417,7 +417,7 @@ function CopyField({
 }) {
   return (
     <div className='mt-4'>
-      {label && <p className='text-muted-foreground mb-1.5 text-xs'>{label}</p>}
+      {label && <p className='text-muted-foreground mb-1.5 text-xs'><LocalizedText text={label} /></p>}
       <div className='flex items-center gap-1 rounded-md bg-zinc-50 py-1 pr-1 pl-2.5 dark:bg-white/[0.04]'>
         <p className='text-muted-foreground min-w-0 flex-1 truncate font-mono text-[11px]'>
           {value}

@@ -70,7 +70,7 @@ export function DeleteConfirmation({
               onClick={handleConfirm}
               disabled={isDeleting}
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? <LocalizedText text={"Deleting..."} /> : <LocalizedText text={"Delete"} />}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -93,7 +93,7 @@ export function DeleteConfirmation({
             onClick={handleConfirm}
             disabled={isDeleting}
           >
-            {isDeleting ? "Deleting..." : "Delete"}
+            {isDeleting ? <LocalizedText text={"Deleting..."} /> : <LocalizedText text={"Delete"} />}
           </Button>
           <Button
             variant='outline'

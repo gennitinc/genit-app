@@ -279,7 +279,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
               ? `Launched ${new Date(campaign.outreach.launchedAt).toLocaleDateString()}`
               : launchBlocker
                 ? `To launch: ${launchBlocker.toLowerCase()}`
-                : "Ready to launch"}
+                : <LocalizedText text={"Ready to launch"} />}
           </span>
         </div>
         <div className='flex gap-2'>
@@ -303,7 +303,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
             title={launchBlocker || undefined}
           >
             {launching && <HugeiconsIcon icon={Loading03Icon} className='animate-spin' />}
-            {status === "running" ? "Send to new recipients" : "Launch"}
+            {status === "running" ? <LocalizedText text={"Send to new recipients"} /> : <LocalizedText text={"Launch"} />}
           </Button>
         </div>
       </div>
@@ -484,7 +484,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
                     className='grid grid-cols-[84px_minmax(0,1fr)] items-center gap-2'
                   >
                     <span className='text-muted-foreground text-sm'>
-                      {label}
+                      <LocalizedText text={label} />
                     </span>
                     <Select
                       value={senders[value] || "none"}
@@ -620,7 +620,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
               <SelectItem value='all'><LocalizedText text={"All statuses"} /></SelectItem>
               {RECIPIENT_STATUSES.map((item) => (
                 <SelectItem key={item} value={item} className='capitalize'>
-                  {item}
+                  <LocalizedText text={item} />
                 </SelectItem>
               ))}
             </SelectContent>
@@ -699,7 +699,7 @@ export function CampaignOutreach({ campaign, onChanged }: Props) {
         ) : (
           <Empty>
             {statusFilter === "all"
-              ? "No recipients yet. Add opted-in contacts on the right."
+              ? <LocalizedText text={"No recipients yet. Add opted-in contacts on the right."} />
               : `No ${statusFilter} recipients.`}
           </Empty>
         )}

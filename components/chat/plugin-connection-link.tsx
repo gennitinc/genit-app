@@ -120,7 +120,7 @@ function PluginConnectionControl({
           rel='noopener noreferrer'
         >
           <PluginLogo label={label} compact />
-          {label}
+          <LocalizedText text={label} />
         </a>
       </Button>
     );
@@ -143,7 +143,7 @@ function PluginConnectionControl({
           slug={toolkit.slug}
           compact
         />
-        {connected ? "Connected" : `Connect ${toolkit.name}`}
+        {connected ? <LocalizedText text={"Connected"} /> : `Connect ${toolkit.name}`}
       </Button>
       <ConnectDialog
         open={open}

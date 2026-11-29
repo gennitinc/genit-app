@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 type Tone = "neutral" | "success" | "error" | "warning" | "info";
 
@@ -49,7 +50,7 @@ export function AgentCard({
           </span>
         )}
         <span className='text-foreground text-[13px] leading-none font-medium tracking-tight'>
-          {title}
+          <LocalizedText text={title} />
         </span>
         {meta && (
           <span className='text-muted-foreground ml-auto truncate text-[11px] tabular-nums'>

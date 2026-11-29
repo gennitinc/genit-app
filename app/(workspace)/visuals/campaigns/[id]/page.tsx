@@ -138,7 +138,7 @@ export default function CampaignDetailPage() {
                   className='flex items-center gap-2 normal-case'
                 >
                   <span aria-hidden>·</span>
-                  {item}
+                  <LocalizedText text={item} />
                 </span>
               ))}
             </div>
@@ -164,7 +164,7 @@ export default function CampaignDetailPage() {
                 }
               >
                 <HugeiconsIcon icon={Message02Icon} />
-                {campaign.chatId ? "Open chat" : "Ask Genit"}
+                {campaign.chatId ? <LocalizedText text={"Open chat"} /> : <LocalizedText text={"Ask Genit"} />}
               </Link>
             </Button>
           </div>

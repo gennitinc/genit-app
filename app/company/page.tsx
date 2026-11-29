@@ -54,7 +54,7 @@ export default function CompanyPage() {
         <article className='space-y-14'>
           <header className='space-y-6'>
             <h1 className='text-3xl font-bold tracking-tight text-neutral-950 md:text-5xl dark:text-white'>
-              <LocalizedText text={"Marketing tools for teams that don&apos;t have a marketing department."} />
+              <LocalizedText text={"Marketing tools for teams that don't have a marketing department."} />
             </h1>
             <p className='text-base leading-8 text-pretty text-neutral-600 dark:text-neutral-400'>
               <LocalizedText text={"Genit is a workspace where a founder, a shop owner, or a two-person agency can make the graphics, write the posts, schedule them, answer the replies, and run the campaign, without stitching together a design app, a scheduler, an email tool, and three inboxes."} />
@@ -74,7 +74,7 @@ export default function CompanyPage() {
               <LocalizedText text={"Why we built it"} />
             </h2>
             <p className='text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-              <LocalizedText text={"AI made it cheap to generate a draft. It didn&apos;t make it cheaper to ship one. Small teams still copy text from one app, resize it in another, upload it to a third, and then lose track of the comments it gets. The work in between is where most of the time goes."} />
+              <LocalizedText text={"AI made it cheap to generate a draft. It didn't make it cheaper to ship one. Small teams still copy text from one app, resize it in another, upload it to a third, and then lose track of the comments it gets. The work in between is where most of the time goes."} />
             </p>
             <p className='text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
               <LocalizedText text={"So we put those steps in one place and connected them. A graphic you make in chat is already in your media library. A post you schedule shows up on the calendar. A reply to that post lands in the same inbox as your email. An AI agent can do any of those steps for you when you ask."} />
@@ -100,10 +100,10 @@ export default function CompanyPage() {
                   className='border-l border-neutral-300 ps-4 dark:border-neutral-700'
                 >
                   <h3 className='font-semibold text-neutral-950 dark:text-white'>
-                    {belief.title}
+                    <LocalizedText text={belief.title} />
                   </h3>
                   <p className='mt-1 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                    {belief.description}
+                    <LocalizedText text={belief.description} />
                   </p>
                 </div>
               ))}
@@ -112,7 +112,7 @@ export default function CompanyPage() {
 
           <section className='space-y-4'>
             <h2 className='text-xl font-semibold text-neutral-950 dark:text-white'>
-              <LocalizedText text={"What&apos;s in Genit today"} />
+              <LocalizedText text={"What's in Genit today"} />
             </h2>
             <div className='flex flex-wrap gap-2'>
               {useCases.map((useCase) => (

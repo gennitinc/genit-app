@@ -146,10 +146,10 @@ const AppCard = ({
           <div className='flex min-w-0 flex-1 flex-col justify-between gap-6 p-4 py-3 sm:py-4'>
             <div className='flex flex-col gap-1'>
               <h3 className='sm:text-md-semi text-font-primary text-base leading-6 font-semibold tracking-[-0.16px]'>
-                {title}
+                <LocalizedText text={title} />
               </h3>
               <p className='text-text-secondary line-clamp-2 overflow-hidden text-sm text-ellipsis'>
-                {description}
+                <LocalizedText text={description} />
               </p>
             </div>
             <TryNowButton />

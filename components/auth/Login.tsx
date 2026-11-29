@@ -1271,7 +1271,7 @@ export const LoginComp = () => {
                     <LocalizedText text={"Signing in..."} />
                   </div>
                 ) : (
-                  "Continue"
+                  <LocalizedText text={"Continue"} />
                 )}
               </Button>
             </form>

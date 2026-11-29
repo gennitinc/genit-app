@@ -1,6 +1,7 @@
 import { PointerHighlight } from "../ui/pointer-highlight";
 import CategoryAndSearch from "./category-and-search";
 import { cn } from "@/lib/utils";
+import { LocalizedText } from "@/components/localized-text";
 
 export default function Banner({
   title,
@@ -18,7 +19,7 @@ export default function Banner({
     if (!highlight) {
       return (
         <span className='from-foreground to-foreground/70 bg-gradient-to-br bg-clip-text text-transparent'>
-          {title}
+          <LocalizedText text={title} />
         </span>
       );
     }
@@ -28,7 +29,7 @@ export default function Banner({
       // Highlight not found in title, just return the title with gradient
       return (
         <span className='from-foreground to-foreground/70 bg-gradient-to-br bg-clip-text text-transparent'>
-          {title}
+          <LocalizedText text={title} />
         </span>
       );
     }
@@ -40,7 +41,7 @@ export default function Banner({
         </span>
         {index < parts.length - 1 && (
           <span className='inline-block'>
-            <PointerHighlight>{highlight}</PointerHighlight>
+            <PointerHighlight><LocalizedText text={highlight} /></PointerHighlight>
           </span>
         )}
       </span>
@@ -59,7 +60,7 @@ export default function Banner({
               {renderTitle()}
             </h1>
             <p className='text-muted-foreground max-w-xl text-center text-base leading-relaxed md:text-lg'>
-              {description}
+              <LocalizedText text={description} />
             </p>
           </div>
 

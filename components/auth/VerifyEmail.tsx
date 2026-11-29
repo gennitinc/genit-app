@@ -166,7 +166,7 @@ const VerifyEmailComp = () => {
                 disabled={otpValue.length !== 6 || isVerifying}
                 className='w-full'
               >
-                {isVerifying ? "Verifying..." : "Verify Email"}
+                {isVerifying ? <LocalizedText text={"Verifying..."} /> : <LocalizedText text={"Verify Email"} />}
               </Button>
 
               <Button
@@ -175,7 +175,7 @@ const VerifyEmailComp = () => {
                 disabled={isResending}
                 className='w-full'
               >
-                {isResending ? "Sending..." : "Resend Code"}
+                {isResending ? <LocalizedText text={"Sending..."} /> : <LocalizedText text={"Resend Code"} />}
               </Button>
             </div>
 

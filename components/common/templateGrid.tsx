@@ -574,7 +574,7 @@ export default function TemplateGrid() {
                       </div>
                     )}
                     <span className='text-xs font-medium text-white/80'>
-                      {t.userId?.username || t.author || "Creator"}
+                      {t.userId?.username || t.author || <LocalizedText text={"Creator"} />}
                     </span>
                     {t.userId?.isVerified && (
                       <svg
@@ -701,7 +701,7 @@ export default function TemplateGrid() {
                           <p className='text-foreground truncate text-xs font-medium'>
                             {file.name && file.name.length > 15
                               ? `${file.name.substring(0, 15)}...`
-                              : file.name || "Unknown file"}
+                              : file.name || <LocalizedText text={"Unknown file"} />}
                           </p>
                           <p className='text-muted-foreground text-xs'>
                             {formatFileSize(file.size)}
@@ -713,7 +713,7 @@ export default function TemplateGrid() {
                           disabled={isGenerating}
                           aria-label={`Remove ${file.name}`}
                         >
-                          <LocalizedText text={"&times;"} />
+                          <LocalizedText text={"×"} />
                         </button>
                         {file.type && file.type.startsWith("image/") && (
                           <div className='pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 transform opacity-0 transition-opacity group-hover:opacity-100'>
@@ -886,7 +886,7 @@ export default function TemplateGrid() {
                               {isGenerating || isSubmitting ? (
                                 <Loading size={14} />
                               ) : (
-                                "Recreate"
+                                <LocalizedText text={"Recreate"} />
                               )}
                             </span>
                           </button>
@@ -972,7 +972,7 @@ export default function TemplateGrid() {
                           <p className='text-foreground truncate text-xs font-medium'>
                             {file.name && file.name.length > 15
                               ? `${file.name.substring(0, 15)}...`
-                              : file.name || "Unknown file"}
+                              : file.name || <LocalizedText text={"Unknown file"} />}
                           </p>
                           <p className='text-muted-foreground text-xs'>
                             {formatFileSize(file.size)}
@@ -984,7 +984,7 @@ export default function TemplateGrid() {
                           disabled={isGenerating}
                           aria-label={`Remove ${file.name}`}
                         >
-                          <LocalizedText text={"&times;"} />
+                          <LocalizedText text={"×"} />
                         </button>
                         {file.type && file.type.startsWith("image/") && (
                           <div className='pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 transform opacity-0 transition-opacity group-hover:opacity-100'>
@@ -1157,7 +1157,7 @@ export default function TemplateGrid() {
                               {isGenerating || isSubmitting ? (
                                 <Loading size={14} />
                               ) : (
-                                "Recreate"
+                                <LocalizedText text={"Recreate"} />
                               )}
                             </span>
                           </button>
@@ -1241,7 +1241,7 @@ export default function TemplateGrid() {
                           <p className='text-foreground truncate text-xs font-medium'>
                             {file.name && file.name.length > 15
                               ? `${file.name.substring(0, 15)}...`
-                              : file.name || "Unknown file"}
+                              : file.name || <LocalizedText text={"Unknown file"} />}
                           </p>
                           <p className='text-muted-foreground text-xs'>
                             {formatFileSize(file.size)}
@@ -1253,7 +1253,7 @@ export default function TemplateGrid() {
                           disabled={isGenerating}
                           aria-label={`Remove ${file.name}`}
                         >
-                          <LocalizedText text={"&times;"} />
+                          <LocalizedText text={"×"} />
                         </button>
                         {file.type && file.type.startsWith("image/") && (
                           <div className='pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 transform opacity-0 transition-opacity group-hover:opacity-100'>
@@ -1426,7 +1426,7 @@ export default function TemplateGrid() {
                               {isGenerating || isSubmitting ? (
                                 <Loading size={14} />
                               ) : (
-                                "Recreate"
+                                <LocalizedText text={"Recreate"} />
                               )}
                             </span>
                           </button>

@@ -549,12 +549,12 @@ export default function AutomationPage() {
             <HugeiconsIcon icon={WorkflowSquare10Icon} className='h-5 w-5' />
           </div>
           <h2 className='text-sm font-semibold'>
-            {query ? "No automations found" : "Build your first automation"}
+            {query ? <LocalizedText text={"No automations found"} /> : <LocalizedText text={"Build your first automation"} />}
           </h2>
           <p className='mt-1.5 max-w-sm text-xs leading-relaxed text-zinc-500 dark:text-white/50'>
             {query
-              ? "Try another search term."
-              : "Describe what you want to automate in chat and Genit will help you build it."}
+              ? <LocalizedText text={"Try another search term."} />
+              : <LocalizedText text={"Describe what you want to automate in chat and Genit will help you build it."} />}
           </p>
           {!query && (
             <Button
@@ -595,7 +595,7 @@ export default function AutomationPage() {
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${automation.enabled ? "bg-emerald-500" : "bg-neutral-400 dark:bg-neutral-500"}`}
                       />
-                      {automation.enabled ? "Active" : "Paused"}
+                      {automation.enabled ? <LocalizedText text={"Active"} /> : <LocalizedText text={"Paused"} />}
                     </span>
                     <span className='text-[10px] text-zinc-500 dark:text-white/40'>
                       {relativeDate(automation.updatedAt)}
@@ -605,7 +605,7 @@ export default function AutomationPage() {
 
                 {/* Title */}
                 <h2 className='mb-1 line-clamp-2 text-sm font-semibold'>
-                  {title}
+                  <LocalizedText text={title} />
                 </h2>
                 <p className='text-[11px] text-zinc-500 dark:text-white/45'>
                   {nodeCount} {nodeCount === 1 ? "step" : "steps"}
@@ -633,7 +633,7 @@ export default function AutomationPage() {
                                 <IconSourceView icon={IconComponent} className='h-3.5 w-3.5' />
                               </div>
                               <span className='max-w-[48px] truncate text-center text-[8px] text-zinc-500 dark:text-white/40'>
-                                {label}
+                                <LocalizedText text={label} />
                               </span>
                             </div>
                             {!isLast && (
@@ -735,13 +735,13 @@ export default function AutomationPage() {
                     <HugeiconsIcon icon={IconComponent} className='h-4 w-4' />
                   </div>
                   <span className='rounded-md bg-zinc-200/70 px-2 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-white/10 dark:text-white/50'>
-                    {tmpl.badge}
+                    <LocalizedText text={tmpl.badge} />
                   </span>
                 </div>
 
-                <h3 className='text-sm font-semibold'>{tmpl.title}</h3>
+                <h3 className='text-sm font-semibold'><LocalizedText text={tmpl.title} /></h3>
                 <p className='mt-1 flex-1 text-xs leading-relaxed text-zinc-500 dark:text-white/50'>
-                  {tmpl.description}
+                  <LocalizedText text={tmpl.description} />
                 </p>
 
                 <div className='mt-4 border-t border-zinc-200 pt-3 dark:border-white/10'>
@@ -764,7 +764,7 @@ export default function AutomationPage() {
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         description={
           <>
-            “{deleteTarget?.title || "Untitled automation"}<LocalizedText text={"” and its workflow will be permanently deleted. This action cannot be undone."} />
+            “{deleteTarget?.title || <LocalizedText text={"Untitled automation"} />}<LocalizedText text={"” and its workflow will be permanently deleted. This action cannot be undone."} />
           </>
         }
         onConfirm={() => void handleDelete()}

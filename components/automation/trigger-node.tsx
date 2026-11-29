@@ -325,7 +325,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                   <LocalizedText text={"Webhook URL"} />
                 </label>
                 <div className='dark:border-neutral-850 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-mono text-[10px] break-all text-zinc-500 dark:bg-neutral-950 dark:text-neutral-400'>
-                  {data.webhookUrl || "Generated on save"}
+                  {data.webhookUrl || <LocalizedText text={"Generated on save"} />}
                 </div>
               </div>
             )}
@@ -460,7 +460,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                   ) : (
                     <HugeiconsIcon icon={PauseIcon} className='h-3.5 w-3.5' />
                   )}
-                  {data.isActive === false ? "Paused" : "Active"}
+                  {data.isActive === false ? <LocalizedText text={"Paused"} /> : <LocalizedText text={"Active"} />}
                 </button>
                 <button
                   onClick={() => data.onTestRun!(id)}
@@ -477,7 +477,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
                   ) : (
                     <HugeiconsIcon icon={PlayIcon} className='h-3.5 w-3.5' />
                   )}
-                  {data.isTesting ? "Simulating..." : "Dry Run"}
+                  {data.isTesting ? <LocalizedText text={"Simulating..."} /> : <LocalizedText text={"Dry Run"} />}
                 </button>
               </div>
             )}
@@ -513,7 +513,7 @@ export function TriggerNode({ id, data }: NodeProps<TriggerNodeData>) {
               )}
               {data.triggerType === "composio_event" && (
                 <p className='truncate pl-5 text-zinc-500 dark:text-neutral-400'>
-                  {data.composioToolkit || "Choose an app"}
+                  {data.composioToolkit || <LocalizedText text={"Choose an app"} />}
                   {data.composioTriggerSlug
                     ? ` · ${data.composioTriggerSlug}`
                     : ""}

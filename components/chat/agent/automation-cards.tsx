@@ -272,7 +272,7 @@ export function AutomationNodeCreatedCard({ data }: { data: any }) {
       <div className='space-y-2'>
         {/* Node title */}
         <div className='text-foreground text-[13.5px] leading-snug font-medium'>
-          {data?.title || "Untitled node"}
+          {data?.title || <LocalizedText text={"Untitled node"} />}
         </div>
 
         {/* Subtype badge */}
@@ -398,7 +398,7 @@ export function AutomationWorkflowSummaryCard({
                         />
                       )}
                       <span className='truncate'>
-                        {node.title || "Untitled node"}
+                        {node.title || <LocalizedText text={"Untitled node"} />}
                       </span>
                     </div>
                     <div className='text-muted-foreground mt-0.5 text-[10.5px] capitalize'>
@@ -418,7 +418,7 @@ export function AutomationWorkflowSummaryCard({
                 className='text-muted-foreground flex items-center gap-1.5 text-xs'
               >
                 <span className='truncate line-through'>
-                  {node.title || "Untitled node"}
+                  {node.title || <LocalizedText text={"Untitled node"} />}
                 </span>
                 <span className='shrink-0 text-[10.5px]'>
                   <LocalizedText text={"Removed"} />

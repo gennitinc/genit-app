@@ -332,7 +332,7 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
                     className='hidden h-11 shrink-0 items-center gap-2 rounded-xl border border-zinc-800 bg-black px-3 text-sm text-zinc-400 transition hover:border-zinc-700 hover:text-white sm:inline-flex'
                   >
                     <HugeiconsIcon icon={Copy01Icon} className='h-4 w-4' />
-                    {copied ? "Copied" : "Copy"}
+                    {copied ? <LocalizedText text={"Copied"} /> : <LocalizedText text={"Copy"} />}
                   </button>
                 </div>
 

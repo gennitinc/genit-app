@@ -346,9 +346,9 @@ export function CallDialog({
                           {call.mode === "meeting_link"
                             ? call.metadata?.meetingProvider ===
                               "microsoft_teams"
-                              ? "Microsoft Teams"
-                              : "Google Meet"
-                            : "WhatsApp voice"}{" "}
+                              ? <LocalizedText text={"Microsoft Teams"} />
+                              : <LocalizedText text={"Google Meet"} />
+                            : <LocalizedText text={"WhatsApp voice"} />}{" "}
                           · {call.callType}
                         </p>
                         <p

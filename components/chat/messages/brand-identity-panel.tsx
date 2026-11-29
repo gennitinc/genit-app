@@ -223,8 +223,8 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
             </p>
             <p className='text-muted-foreground mt-0.5 text-[10px] leading-tight'>
               {enabled
-                ? "genit will use your brand's voice, colors, and assets."
-                : "Generations will ignore your brand identity."}
+                ? <LocalizedText text={"genit will use your brand's voice, colors, and assets."} />
+                : <LocalizedText text={"Generations will ignore your brand identity."} />}
             </p>
           </div>
           <Switch
@@ -261,7 +261,7 @@ export function BrandIdentityPanel({ disabled }: { disabled?: boolean } = {}) {
                     : "text-muted-foreground hover:bg-neutral-100 dark:hover:bg-white/10"
                 )}
               >
-                {label}
+                <LocalizedText text={label} />
               </button>
             ))}
           </div>
@@ -423,7 +423,7 @@ function Section({
   return (
     <div>
       <p className='text-muted-foreground mb-1.5 text-[10px] font-semibold tracking-wider uppercase'>
-        {label}
+        <LocalizedText text={label} />
       </p>
       {children}
     </div>

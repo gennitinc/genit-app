@@ -68,7 +68,7 @@ export function LandingPlatformOverview() {
               <LocalizedText text={capability.eyebrow} />
             </p>
             <h3 className='mt-3 text-xl font-semibold group-hover:text-indigo-600'>
-              {capability.name}
+              <LocalizedText text={capability.name} />
             </h3>
             <p className='text-muted-foreground mt-3 text-sm leading-6'>
               <LocalizedText text={capability.description} />
@@ -102,9 +102,9 @@ export function LandingPlatformOverview() {
           {faq.map(({ question, answer }) => (
             <details key={question} className='py-5'>
               <summary className='cursor-pointer list-none text-lg font-semibold'>
-                {question}
+                <LocalizedText text={question} />
               </summary>
-              <p className='text-muted-foreground mt-3 leading-7'>{answer}</p>
+              <p className='text-muted-foreground mt-3 leading-7'><LocalizedText text={answer} /></p>
             </details>
           ))}
         </div>

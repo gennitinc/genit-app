@@ -41,7 +41,7 @@ export default function UseCasesPage() {
               className='group flex flex-col bg-white p-7 transition-colors hover:bg-neutral-50 dark:bg-neutral-950 dark:hover:bg-neutral-900'
             >
               <h2 className='flex items-center justify-between text-lg font-semibold text-neutral-950 dark:text-white'>
-                <span>{useCase.name}</span>
+                <span><LocalizedText text={useCase.name} /></span>
                 <span className='text-neutral-400 transition-transform group-hover:translate-x-1'>
                   →
                 </span>

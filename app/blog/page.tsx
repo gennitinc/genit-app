@@ -2,7 +2,7 @@
 
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
-import { LocalizedText } from "@/components/localized-text";
+import { LocalizedReadTime, LocalizedText } from "@/components/localized-text";
 import Loading, { LoadingFileLoader } from "@/utils/Loading";
 import { apiResponse } from "@/utils/apiResponse";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -144,7 +144,7 @@ export default function BlogIndex() {
                         : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/50 dark:hover:text-zinc-200"
                     }`}
                   >
-                    {cat}
+                    <LocalizedText text={cat} />
                   </button>
                 );
               })}
@@ -188,10 +188,10 @@ export default function BlogIndex() {
 
                       <div className='flex flex-grow flex-col p-6'>
                         <span className='mb-3 block text-xs font-semibold tracking-wider text-cyan-500 uppercase'>
-                          {post.category}
+                          <LocalizedText text={post.category} />
                         </span>
                         <h2 className='mb-3 text-xl leading-snug font-semibold tracking-tight text-black transition-colors dark:text-white'>
-                          <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                          <Link href={`/blog/${post.slug}`}><LocalizedText text={post.title} /></Link>
                         </h2>
                         <p className='mb-6 line-clamp-3 flex-grow text-sm text-zinc-600 dark:text-zinc-400'>
                           {post.excerpt}
@@ -199,7 +199,7 @@ export default function BlogIndex() {
                         <div className='mt-auto flex flex-col gap-4 border-t border-zinc-200 pt-4 dark:border-zinc-800/60'>
                           <div className='flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400'>
                             <span>{formatDate(post.publishedAt)}</span>
-                            <span>{post.readTime}</span>
+                            <span><LocalizedReadTime value={post.readTime} /></span>
                           </div>
 
                           <div className='flex items-center gap-4 text-xs font-medium text-zinc-400 dark:text-zinc-500'>

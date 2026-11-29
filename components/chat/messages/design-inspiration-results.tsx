@@ -241,7 +241,7 @@ export function DesignInspirationResults({
             ) : (
               <HugeiconsIcon icon={PauseIcon} className='h-3 w-3' />
             )}
-            {isCountdownPaused ? "Play" : "Pause"}
+            {isCountdownPaused ? <LocalizedText text={"Play"} /> : <LocalizedText text={"Pause"} />}
           </Button>
         </div>
       )}
@@ -315,7 +315,7 @@ export function DesignInspirationResults({
                         )}
                       </button>
                       <span className='absolute bottom-2 left-2 rounded-full bg-black/65 px-2 py-0.5 text-[8px] font-medium tracking-wide text-white/75 uppercase'>
-                        {pin.isRecommended ? "Recommended" : "Inspiration"}
+                        {pin.isRecommended ? <LocalizedText text={"Recommended"} /> : <LocalizedText text={"Inspiration"} />}
                       </span>
                       <button
                         type='button'
@@ -347,8 +347,8 @@ export function DesignInspirationResults({
         <div className='mt-4'>
           <p className='text-muted-foreground text-[11px]'>
             {hasAnySelection
-              ? "Your selected inspiration will guide the next design."
-              : "Results are ranked by relevance. Tap any inspiration to use it."}
+              ? <LocalizedText text={"Your selected inspiration will guide the next design."} />
+              : <LocalizedText text={"Results are ranked by relevance. Tap any inspiration to use it."} />}
           </p>
         </div>
       </div>
@@ -390,7 +390,7 @@ export function DesignInspirationResults({
                     <div className='mt-3 flex w-full items-center justify-center'>
                       <div className='text-center'>
                         <p className='line-clamp-1 text-[11px] text-white/60'>
-                          {pin.alt || "Design Concept"}
+                          {pin.alt || <LocalizedText text={"Design Concept"} />}
                         </p>
                         <p className='mt-0.5 font-mono text-[9px] tracking-widest text-white/25'>
                           {idx + 1} / {safeResults.length}

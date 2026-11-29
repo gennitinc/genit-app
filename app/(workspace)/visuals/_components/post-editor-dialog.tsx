@@ -1107,18 +1107,18 @@ export function PostEditorDialog({
           <HugeiconsIcon icon={File02Icon} className='h-4 w-4' />
         )}
         {isSaving
-          ? "Saving…"
+          ? <LocalizedText text={"Saving…"} />
           : form.status === "published"
-            ? "Publish"
+            ? <LocalizedText text={"Publish"} />
             : form.status === "scheduled"
               ? editing
-                ? "Reschedule"
-                : "Schedule"
+                ? <LocalizedText text={"Reschedule"} />
+                : <LocalizedText text={"Schedule"} />
               : editing
-                ? "Save draft"
+                ? <LocalizedText text={"Save draft"} />
                 : form.platforms.length > 1
                   ? `Save ${form.platforms.length} drafts`
-                  : "Save draft"}
+                  : <LocalizedText text={"Save draft"} />}
       </Button>
     </>
   );
@@ -1133,10 +1133,10 @@ export function PostEditorDialog({
           <DialogHeader className='space-y-3 border-b border-white/[0.06] px-6 pt-5 pb-4 text-left'>
             <div className='flex items-center justify-between gap-4'>
               <DialogTitle className='text-[15px] font-semibold text-white'>
-                {editing ? "Edit post" : "New post"}
+                {editing ? <LocalizedText text={"Edit post"} /> : <LocalizedText text={"New post"} />}
               </DialogTitle>
               <DialogDescription className='sr-only'>
-                {description}
+                <LocalizedText text={description} />
               </DialogDescription>
               <button
                 type='button'
@@ -1170,9 +1170,9 @@ export function PostEditorDialog({
       <DrawerContent className='h-[94dvh] max-h-[94dvh] overflow-hidden rounded-t-2xl border-t border-white/[0.08] bg-[#0c0c0e] p-0 text-white shadow-2xl'>
         <DrawerHeader className='space-y-3 border-b border-white/[0.06] px-4 pt-2 pb-4 text-left'>
           <DrawerTitle className='text-[15px] font-semibold text-white'>
-            {editing ? "Edit post" : "New post"}
+            {editing ? <LocalizedText text={"Edit post"} /> : <LocalizedText text={"New post"} />}
           </DrawerTitle>
-          <DrawerDescription className='sr-only'>{description}</DrawerDescription>
+          <DrawerDescription className='sr-only'><LocalizedText text={description} /></DrawerDescription>
           {destinations}
         </DrawerHeader>
         <div className='min-h-0 flex-1 overflow-y-auto px-4 py-5'>

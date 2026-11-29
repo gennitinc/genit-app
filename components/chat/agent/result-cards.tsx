@@ -113,7 +113,7 @@ function VideoTranscriptCard({ data }: { data: any }) {
             ) : (
               <HugeiconsIcon icon={Copy01Icon} className='h-3 w-3' />
             )}
-            {copied ? "Copied" : "Copy transcript"}
+            {copied ? <LocalizedText text={"Copied"} /> : <LocalizedText text={"Copy transcript"} />}
           </button>
         </div>
       }
@@ -124,7 +124,7 @@ function VideoTranscriptCard({ data }: { data: any }) {
           data?.characterCount || transcript.length
         ).toLocaleString()}{" "}
         characters
-        {data?.truncated ? " · shortened for analysis" : ""}
+        {data?.truncated ? <LocalizedText text={" · shortened for analysis"} /> : ""}
       </div>
       <div className='text-foreground/90 max-h-80 overflow-y-auto text-[12.5px] leading-relaxed whitespace-pre-wrap'>
         {transcript}
@@ -193,7 +193,7 @@ export function PostListCard({ data }: { data: any }) {
       {items.length === 0 ? (
         <div className='text-muted-foreground text-[12.5px]'>
           <LocalizedText text={"No"} />
-          {label}
+          <LocalizedText text={label} />
           <LocalizedText text={"s found."} />
         </div>
       ) : (
@@ -206,7 +206,7 @@ export function PostListCard({ data }: { data: any }) {
                   p.text ||
                   p.title ||
                   p.snippet?.title ||
-                  "(no title)"}
+                  <LocalizedText text={"(no title)"} />}
               </div>
               {(p.permalink_url || p.permalink || p.url) && (
                 <div className='mt-1'>
@@ -243,7 +243,7 @@ export function CommentsListCard({ data }: { data: any }) {
           {items.slice(0, 5).map((c, i) => (
             <li key={c.id || i} className='px-3.5 py-2.5'>
               <div className='text-foreground text-[12.5px] font-medium'>
-                {c.from?.name || c.username || c.author || "User"}
+                {c.from?.name || c.username || c.author || <LocalizedText text={"User"} />}
               </div>
               <div className='text-muted-foreground mt-0.5 line-clamp-2 text-[12.5px] leading-relaxed'>
                 {c.message || c.text}
@@ -366,7 +366,7 @@ export function EmailListCard({ data }: { data: any }) {
           {items.slice(0, 5).map((m, i) => (
             <li key={m.id || i} className='px-3.5 py-2.5'>
               <div className='text-foreground line-clamp-1 text-[12.5px] font-medium'>
-                {m.subject || "(no subject)"}
+                {m.subject || <LocalizedText text={"(no subject)"} />}
               </div>
               <div className='text-muted-foreground mt-0.5 line-clamp-1 text-[11.5px]'>
                 <span className='text-foreground/80'>{m.from || m.sender}</span>
@@ -510,7 +510,7 @@ export function CampaignListCard({ data }: { data: any }) {
               />
               <div className='min-w-0 flex-1'>
                 <div className='text-foreground line-clamp-1 text-[12.5px] font-medium'>
-                  {c.name || c.campaign_name || "Untitled"}
+                  {c.name || c.campaign_name || <LocalizedText text={"Untitled"} />}
                 </div>
               </div>
               {c.status && (
@@ -767,7 +767,7 @@ export function GeneratedDesignCard({ data }: { data: any }) {
     >
       <div className='text-foreground text-[13.5px] font-medium'>
         {data.name ||
-          (isGeneratedImage ? "Image generated" : "Design generated")}
+          (isGeneratedImage ? <LocalizedText text={"Image generated"} /> : <LocalizedText text={"Design generated"} />)}
       </div>
       {isVideo ? (
         <video
@@ -818,15 +818,15 @@ export function GeneratedDesignCard({ data }: { data: any }) {
             )}
             {publishing
               ? published
-                ? "Unpublishing..."
-                : "Publishing..."
+                ? <LocalizedText text={"Unpublishing..."} />
+                : <LocalizedText text={"Publishing..."} />
               : published
-                ? "Published 🎉"
-                : "Publish"}
+                ? <LocalizedText text={"Published 🎉"} />
+                : <LocalizedText text={"Publish"} />}
           </Button>
           <ExternalLinkInline href={getFullUrl(data.url)}>
             <LocalizedText text={"Open"} />
-            {isVideo ? "Video" : "Image"}
+            {isVideo ? <LocalizedText text={"Video"} /> : <LocalizedText text={"Image"} />}
           </ExternalLinkInline>
         </div>
       )}
@@ -910,7 +910,7 @@ export function DesignInspirationCard({ data }: { data: any }) {
                       <div className='mt-3 flex w-full items-center justify-center'>
                         <div className='text-center'>
                           <p className='line-clamp-1 text-[11px] text-white/60'>
-                            {item.alt || "Design Concept"}
+                            {item.alt || <LocalizedText text={"Design Concept"} />}
                           </p>
                           <p className='mt-0.5 font-mono text-[9px] tracking-widest text-white/25'>
                             {idx + 1} / {items.length}
@@ -969,7 +969,7 @@ export function GtmCampaignCard({ data }: { data: any }) {
                   .map(([label, value]) => (
                     <div key={label}>
                       <dt className='text-muted-foreground text-[10.5px] uppercase'>
-                        {label}
+                        <LocalizedText text={label} />
                       </dt>
                       <dd className='text-foreground mt-0.5'>{value}</dd>
                     </div>
@@ -1073,7 +1073,7 @@ export function GtmOutboundCard({ data }: { data: any }) {
       <div className='grid grid-cols-2 gap-2 text-[12.5px]'>
         {Object.entries(stats).map(([label, value]) => (
           <div key={label} className='rounded-md border px-2.5 py-2'>
-            <div className='text-muted-foreground capitalize'>{label}</div>
+            <div className='text-muted-foreground capitalize'><LocalizedText text={label} /></div>
             <div className='text-foreground mt-0.5 font-semibold'>
               {String(value)}
             </div>
@@ -1111,7 +1111,7 @@ export function GtmAttributionCard({ data }: { data: any }) {
         ].map(([label, value]) => (
           <div key={label}>
             <dt className='text-muted-foreground text-[10.5px] tracking-[0.04em] uppercase'>
-              {label}
+              <LocalizedText text={label} />
             </dt>
             <dd className='text-foreground mt-0.5 text-[15px] font-semibold'>
               {value}

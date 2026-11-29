@@ -12,6 +12,7 @@ import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { BrainIcon, ArrowDown01Icon, CircleIcon } from "@hugeicons/core-free-icons";
 import type { ComponentProps } from "react";
 import { createContext, memo, useContext } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 type ChainOfThoughtContextValue = {
   isOpen: boolean;
@@ -85,7 +86,7 @@ export const ChainOfThoughtHeader = memo(
         >
           <HugeiconsIcon icon={BrainIcon} className='size-4' />
           <span className='flex-1 text-left'>
-            {children ?? "Chain of Thought"}
+            {children ?? <LocalizedText text={"Chain of Thought"} />}
           </span>
           <HugeiconsIcon icon={ArrowDown01Icon}
             className={cn(
@@ -137,9 +138,9 @@ export const ChainOfThoughtStep = memo(
           <div className='bg-border absolute top-7 bottom-0 left-1/2 -mx-px w-px' />
         </div>
         <div className='flex-1 space-y-2'>
-          <div>{label}</div>
+          <div><LocalizedText text={label} /></div>
           {description && (
-            <div className='text-muted-foreground text-xs'>{description}</div>
+            <div className='text-muted-foreground text-xs'><LocalizedText text={description} /></div>
           )}
           {children}
         </div>

@@ -72,7 +72,7 @@ const SliderControl = ({
     <div className='flex items-center gap-1.5'>
       {/* Label */}
       <span className='w-[90px] shrink-0 truncate text-[10px] text-neutral-400 dark:text-neutral-500'>
-        {label}
+        <LocalizedText text={label} />
       </span>
 
       {/* Minus */}
@@ -877,7 +877,7 @@ const SkinEnhancerPage = () => {
                               onClick={handleEnhance}
                             >
                               <span className='text-sm'>
-                                {isGenerating ? "Enhancing..." : "Enhance"}
+                                {isGenerating ? <LocalizedText text={"Enhancing..."} /> : <LocalizedText text={"Enhance"} />}
                               </span>
                               {!isGenerating && (
                                 <HugeiconsIcon icon={SparklesIcon} className='size-4 text-white' />

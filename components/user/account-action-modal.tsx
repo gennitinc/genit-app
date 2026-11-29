@@ -14,6 +14,7 @@ import { LoadingFileLoader } from "@/utils/Loading";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Alert02Icon } from "@hugeicons/core-free-icons";
 import { ReactNode } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 type AccountActionModalProps = {
   open: boolean;
@@ -54,10 +55,10 @@ export const AccountActionModal = ({
             >
               {icon || <HugeiconsIcon icon={Alert02Icon} className='h-5 w-5' />}
             </span>
-            <DialogTitle>{title}</DialogTitle>
+            <DialogTitle><LocalizedText text={title} /></DialogTitle>
           </div>
           <DialogDescription className='text-left'>
-            {description}
+            <LocalizedText text={description} />
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className='flex flex-col justify-center gap-2 md:flex-row md:items-center'>

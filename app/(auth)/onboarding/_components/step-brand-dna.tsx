@@ -170,7 +170,7 @@ export function StepBrandDna({
 
         <p className='onb-animate-in onb-stagger-2 mt-2 text-sm text-neutral-600 sm:text-base dark:text-neutral-300'>
           <LocalizedText
-            text={"Review and tweak anything that doesn&apos;t feel right."}
+            text={"Review and tweak anything that doesn't feel right."}
           />
         </p>
 
@@ -187,7 +187,7 @@ export function StepBrandDna({
             onClick={onContinue}
             className='bg-indigo-600 font-medium text-white hover:bg-indigo-600 hover:bg-indigo-700 hover:bg-indigo-700/90 md:px-10'
           >
-            <LocalizedText text={"Save &amp; Continue"} />
+            <LocalizedText text={"Save & Continue"} />
             <HugeiconsIcon icon={ArrowRight02Icon} className='ml-1 size-4' />
           </Button>
         </div>
@@ -408,7 +408,7 @@ function Card({
   return (
     <div className='rounded-lg border border-neutral-200 bg-neutral-50 p-5 dark:border-white/10 dark:bg-white/[0.03]'>
       <Label className='mb-3 block text-[10px] tracking-widest text-neutral-500 uppercase dark:text-neutral-400'>
-        {title}
+        <LocalizedText text={title} />
       </Label>
       {children}
     </div>
@@ -430,7 +430,7 @@ function FontSelect({
       : FONT_OPTIONS;
   return (
     <div>
-      <Label className='mb-1 block text-xs text-neutral-500'>{label}</Label>
+      <Label className='mb-1 block text-xs text-neutral-500'><LocalizedText text={label} /></Label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}

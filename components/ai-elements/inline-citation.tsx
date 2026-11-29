@@ -24,6 +24,7 @@ import {
   useState,
 } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { LocalizedText } from "@/components/localized-text";
 
 export type InlineCitationProps = ComponentProps<"span">;
 
@@ -258,14 +259,14 @@ export const InlineCitationSource = ({
 }: InlineCitationSourceProps) => (
   <div className={cn("space-y-1", className)} {...props}>
     {title && (
-      <h4 className='truncate text-sm leading-tight font-medium'>{title}</h4>
+      <h4 className='truncate text-sm leading-tight font-medium'><LocalizedText text={title} /></h4>
     )}
     {url && (
       <p className='text-muted-foreground truncate text-xs break-all'>{url}</p>
     )}
     {description && (
       <p className='text-muted-foreground line-clamp-3 text-sm leading-relaxed'>
-        {description}
+        <LocalizedText text={description} />
       </p>
     )}
     {children}

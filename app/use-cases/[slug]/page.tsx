@@ -95,7 +95,7 @@ export default async function UseCasePage({
           </Link>
           <span className='text-neutral-300 dark:text-neutral-700'>/</span>
           <span className='text-neutral-900 dark:text-white'>
-            {useCase.name}
+            <LocalizedText text={useCase.name} />
           </span>
         </nav>
 
@@ -104,14 +104,14 @@ export default async function UseCasePage({
             <LocalizedText text={useCase.title} />
           </h1>
           <p className='mt-6 text-base leading-8 text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400'>
-            {useCase.intro}
+            <LocalizedText text={useCase.intro} />
           </p>
           <div className='mt-8 flex flex-wrap items-center gap-4'>
             <Link
               href={hostHref(useCase.appHref)}
               className='rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-neutral-950'
             >
-              {useCase.appLabel}
+              <LocalizedText text={useCase.appLabel} />
             </Link>
             <Link
               href='/pricing'
@@ -145,7 +145,7 @@ export default async function UseCasePage({
 
         <section className='mt-20 border-t border-neutral-200 pt-14 dark:border-neutral-800'>
           <h2 className='text-2xl font-bold tracking-tight text-neutral-950 dark:text-white'>
-            <LocalizedText text={"What&apos;s included"} />
+            <LocalizedText text={"What's included"} />
           </h2>
           <div className='mt-8 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2'>
             {useCase.details.map((detail) => (
@@ -171,7 +171,7 @@ export default async function UseCasePage({
                 key={example}
                 className='border-l border-neutral-300 ps-4 text-sm leading-7 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300'
               >
-                {example}
+                <LocalizedText text={example} />
               </li>
             ))}
           </ul>
@@ -185,10 +185,10 @@ export default async function UseCasePage({
             {useCase.faq.map(({ question, answer }) => (
               <div key={question} className='py-6'>
                 <h3 className='font-semibold text-neutral-950 dark:text-white'>
-                  {question}
+                  <LocalizedText text={question} />
                 </h3>
                 <p className='mt-2 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                  {answer}
+                  <LocalizedText text={answer} />
                 </p>
               </div>
             ))}
@@ -208,7 +208,7 @@ export default async function UseCasePage({
                   className='rounded-xl border border-neutral-200 p-5 transition-colors hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900'
                 >
                   <span className='font-semibold text-neutral-950 dark:text-white'>
-                    {item.name}
+                    <LocalizedText text={item.name} />
                   </span>
                   <p className='mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-400'>
                     <LocalizedText text={item.description} />

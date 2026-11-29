@@ -106,7 +106,7 @@ export function AutoModeDialog({
             disabled={approving}
             className='flex-1 rounded-md bg-indigo-600 text-white hover:bg-indigo-500 active:scale-[0.97] sm:flex-none'
           >
-            {approving ? "Turning on…" : "Approve & turn on"}
+            {approving ? <LocalizedText text={"Turning on…"} /> : <LocalizedText text={"Approve & turn on"} />}
           </Button>
         </div>
       </div>

@@ -491,7 +491,7 @@ export function CalendarEventPanel({
                   className='rounded-xl bg-violet-600 text-white hover:bg-violet-700'
                 >
                   {saving && <LoadingFileLoader size={20} />}
-                  {event ? "Save changes" : "Create event"}
+                  {event ? <LocalizedText text={"Save changes"} /> : <LocalizedText text={"Create event"} />}
                 </Button>
               </div>
             </form>
@@ -508,10 +508,10 @@ export function CalendarEventPanel({
       <div className='relative z-10 flex flex-col gap-4 rounded-lg bg-white p-5 shadow-sm ring-1 ring-black/5 dark:bg-[#0a0a0a] dark:ring-white/10'>
         <div className='flex flex-col gap-1 border-b border-black/5 pb-4 dark:border-white/10'>
           <DialogTitle className='text-foreground text-xl font-semibold tracking-tight dark:text-white'>
-            {title}
+            <LocalizedText text={title} />
           </DialogTitle>
           <DialogDescription className='text-muted-foreground text-sm dark:text-white/70'>
-            {description}
+            <LocalizedText text={description} />
           </DialogDescription>
         </div>
         {content}
@@ -523,7 +523,7 @@ export function CalendarEventPanel({
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className='max-h-[94vh] max-w-xl overflow-y-auto border-0 bg-transparent p-0 shadow-none'>
-          <DialogTitle className='sr-only'>{title}</DialogTitle>
+          <DialogTitle className='sr-only'><LocalizedText text={title} /></DialogTitle>
           {panelUI}
         </DialogContent>
       </Dialog>
@@ -533,7 +533,7 @@ export function CalendarEventPanel({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className='max-h-[96vh] overflow-y-auto border-0 bg-transparent px-3 pb-3 shadow-none'>
-        <DrawerTitle className='sr-only'>{title}</DrawerTitle>
+        <DrawerTitle className='sr-only'><LocalizedText text={title} /></DrawerTitle>
         {panelUI}
       </DrawerContent>
     </Drawer>

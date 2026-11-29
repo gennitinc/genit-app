@@ -201,7 +201,7 @@ export default function VisualsHomePage() {
         <div className='w-full md:flex-1'>
           <h1 className='font-instrument-serif text-2xl font-semibold tracking-tight sm:text-3xl'>
             <LocalizedText text={"Hello "} />
-            {current?.businessName || user?.username || "User"} 👋
+            {current?.businessName || user?.username || <LocalizedText text={"User"} />} 👋
           </h1>
           {/* Connected plugins on the left, each leaning slightly clockwise; the add button sits at the far right on small screens and right after the icons on desktop. */}
           <div className='mt-4 flex w-full items-center justify-between gap-3 lg:justify-start'>

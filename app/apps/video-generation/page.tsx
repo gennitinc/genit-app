@@ -148,9 +148,9 @@ function PresetSlider({
               <div className='pointer-events-none absolute inset-0 bg-black/30' />
               <figcaption className='absolute bottom-0 left-0 z-10 w-full pr-1.5 pb-3 pl-3 text-white'>
                 <p className='w-full truncate text-[10px] font-semibold uppercase'>
-                  {slide.title}
+                  <LocalizedText text={slide.title} />
                 </p>
-                <p className='text-[10px] text-white/80'>{slide.description}</p>
+                <p className='text-[10px] text-white/80'><LocalizedText text={slide.description} /></p>
               </figcaption>
             </figure>
           </div>
@@ -1789,7 +1789,7 @@ function VideoGenerationPage() {
                           )}
                           <span>
                             <LocalizedText text={"Generate"} />{" "}
-                            {generationMode === "image" ? "Image" : "Video"}
+                            {generationMode === "image" ? <LocalizedText text={"Image"} /> : <LocalizedText text={"Video"} />}
                           </span>
                         </>
                       )}

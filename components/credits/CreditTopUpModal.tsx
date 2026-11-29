@@ -149,7 +149,7 @@ export default function CreditTopUpModal({
             </Button>
             <Button onClick={handleSubmit} disabled={loading || !isValidAmount}>
               {loading
-                ? "Redirecting..."
+                ? <LocalizedText text={"Redirecting..."} />
                 : `Continue with $${amount.toLocaleString()}`}
             </Button>
           </div>

@@ -19,6 +19,7 @@ import { Sun01Icon, MoonIcon, ComputerIcon, CreditCardIcon, Settings01Icon, User
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 const UserPopOver = () => {
   const { t } = useLanguage();
@@ -88,7 +89,7 @@ const UserPopOver = () => {
               <AvatarFallback>{user?.username[0]}</AvatarFallback>
             </Avatar>
             <p className='text-foreground text-sm font-medium'>
-              {user?.username || "Loading..."}
+              {user?.username || <LocalizedText text={"Loading..."} />}
             </p>
           </Link>
           {/* Preferences */}
@@ -183,7 +184,7 @@ const UserPopOver = () => {
               >
                 <HugeiconsIcon icon={Icon} className='text-muted-foreground group-hover:text-accent-foreground h-4 w-4 transition-colors' />
                 <span className='text-sm transition-transform duration-200 group-hover:translate-x-0.5'>
-                  {label}
+                  <LocalizedText text={label} />
                 </span>
               </Link>
             ))}

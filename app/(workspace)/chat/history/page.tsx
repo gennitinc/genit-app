@@ -569,7 +569,7 @@ function ChatHistoryPage() {
                     <span>
                       {selectedProjectIds.size
                         ? `${selectedProjectIds.size} selected`
-                        : "Select all"}
+                        : <LocalizedText text={"Select all"} />}
                     </span>
                   </label>
                   <Button
@@ -623,13 +623,13 @@ function ChatHistoryPage() {
                   <HugeiconsIcon icon={Message01Icon} className='text-muted-foreground mx-auto mb-3 h-8 w-8' />
                   <h3 className='text-foreground mb-1 text-sm font-medium'>
                     {searchQuery
-                      ? "No results found"
-                      : "No projects or conversations yet"}
+                      ? <LocalizedText text={"No results found"} />
+                      : <LocalizedText text={"No projects or conversations yet"} />}
                   </h3>
                   <p className='text-muted-foreground text-xs'>
                     {searchQuery
-                      ? "Try searching for a different term"
-                      : "Start a conversation, generate an image/video, or create a presentation to see it here"}
+                      ? <LocalizedText text={"Try searching for a different term"} />
+                      : <LocalizedText text={"Start a conversation, generate an image/video, or create a presentation to see it here"} />}
                   </p>
                 </div>
               ) : (

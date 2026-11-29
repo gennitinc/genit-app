@@ -370,7 +370,7 @@ export function OrgSwitcher({
         <>
           <div className='ml-2 grid flex-1 text-left text-sm leading-tight'>
             <span className='truncate font-semibold'>
-              {current?.businessName || "Create workspace"}
+              {current?.businessName || <LocalizedText text={"Create workspace"} />}
             </span>
             <span className='text-muted-foreground truncate text-xs'>
               {user?.username || user?.email}
@@ -646,7 +646,7 @@ export function OrgSwitcher({
                               isActive ? "opacity-100" : "opacity-0"
                             )}
                           />
-                          {isActive ? "Current organization" : "Switch to this"}
+                          {isActive ? <LocalizedText text={"Current organization"} /> : <LocalizedText text={"Switch to this"} />}
                         </DropdownMenuItem>
                         <DropdownMenuSeparator className='bg-border' />
                         <DropdownMenuLabel className='text-muted-foreground text-xs'>

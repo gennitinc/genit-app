@@ -303,7 +303,7 @@ export function AIMessage({
                             className='w-fit'
                           >
                             <Link href='/plugins'>
-                              {isReconnect ? "Reconnect / Manage" : "Connect"}{" "}
+                              {isReconnect ? <LocalizedText text={"Reconnect / Manage"} /> : <LocalizedText text={"Connect"} />}{" "}
                               <PluginName name={integrationToConnect} />
                             </Link>
                           </Button>

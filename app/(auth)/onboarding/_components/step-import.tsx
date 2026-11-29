@@ -213,7 +213,7 @@ export function StepImport({
                   <LocalizedText text={"Skipping..."} />
                 </>
               ) : (
-                "Skip for now"
+                <LocalizedText text={"Skip for now"} />
               )}
             </button>
           )}
@@ -245,7 +245,7 @@ function SourceIcon({
         {icon}
       </span>
       <span className='text-[10px] tracking-wider text-neutral-500 uppercase dark:text-neutral-400'>
-        {label}
+        <LocalizedText text={label} />
       </span>
     </div>
   );
@@ -256,7 +256,7 @@ function Feature({ icon, label }: { icon: React.ReactNode; label: string }) {
     <div className='inline-flex items-center gap-2'>
       {icon}
       <span className='font-medium text-neutral-600 dark:text-neutral-300'>
-        {label}
+        <LocalizedText text={label} />
       </span>
     </div>
   );
@@ -491,7 +491,7 @@ function ManualSetup({
                   <LocalizedText text={"Upload your logo"} />
                 </p>
                 <p className='text-xs text-neutral-500 dark:text-neutral-400'>
-                  <LocalizedText text={"PNG, SVG, JPG &middot; max 5MB"} />
+                  <LocalizedText text={"PNG, SVG, JPG · max 5MB"} />
                 </p>
               </>
             )}
@@ -538,7 +538,7 @@ function ManualSetup({
               <LocalizedText text={"Social profiles"} />{" "}
               <span className='text-neutral-500 dark:text-neutral-400'>
                 <LocalizedText
-                  text={"(any one if you don&apos;t have a website)"}
+                  text={"(any one if you don't have a website)"}
                 />
               </span>
             </Label>
@@ -636,7 +636,7 @@ function DarkField({
   return (
     <div>
       <Label className='mb-2 block text-neutral-600 dark:text-neutral-300'>
-        {label}
+        <LocalizedText text={label} />
       </Label>
       <div className='relative'>
         {icon && (
@@ -677,7 +677,7 @@ function SocialField({
     <div>
       <Label className='mb-1.5 flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400'>
         <span style={{ color }}>{icon}</span>
-        {label}
+        <LocalizedText text={label} />
       </Label>
       <Input
         value={value}

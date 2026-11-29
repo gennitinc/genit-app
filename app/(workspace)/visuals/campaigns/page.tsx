@@ -158,7 +158,7 @@ export default function CampaignsPage() {
           <p className='text-muted-foreground mt-1 text-sm'>
             {summary.totalCampaigns
               ? `${summary.totalCampaigns} campaign${summary.totalCampaigns === 1 ? "" : "s"} · ${summary.activeCampaigns} running`
-              : "Plan, publish and measure campaigns in one place."}
+              : <LocalizedText text={"Plan, publish and measure campaigns in one place."} />}
           </p>
         </div>
         <div className='flex gap-2'>

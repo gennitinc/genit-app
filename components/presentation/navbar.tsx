@@ -137,7 +137,7 @@ export function PresentationNavbar({
             {/* Project name with visibility - Truncated on mobile */}
             <div className='flex max-w-[200px] min-w-0 items-center gap-1 sm:max-w-[300px] sm:gap-2'>
               <span className='text-muted-foreground/50 group relative block truncate text-xs font-medium sm:text-sm'>
-                {projectTitle || "Loading Project..."}
+                {projectTitle || <LocalizedText text={"Loading Project..."} />}
                 <div className='via-muted-foreground/50 absolute inset-x-0 -bottom-0.5 h-px bg-gradient-to-r from-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100'></div>
               </span>
               {/* Visibility Toggle - Simplified on mobile */}
@@ -218,7 +218,7 @@ export function PresentationNavbar({
                   className='flex items-center gap-1.5 text-sm'
                 >
                   <HugeiconsIcon icon={Download01Icon} className='h-4 w-4' />
-                  {isExporting ? "Exporting..." : "Export"}
+                  {isExporting ? <LocalizedText text={"Exporting..."} /> : <LocalizedText text={"Export"} />}
                 </Button>
                 <div className='bg-background border-border invisible absolute top-full right-0 z-[9999] mt-1 w-40 rounded-lg border opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100'>
                   {onExportPPTX && (

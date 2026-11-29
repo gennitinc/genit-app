@@ -5,7 +5,7 @@ import ts from "typescript";
 const root = process.cwd();
 const sourceRoots = ["app", "components"];
 const targets = ["es", "fr"];
-const maxBatchCharacters = 4_000;
+const maxBatchCharacters = 1_500;
 const concurrency = 6;
 
 async function sourceFiles(directory) {
@@ -30,7 +30,7 @@ const dataCopyProperties = new Set([
   "title", "label", "description", "subtitle", "text", "heading", "cta",
   "desc", "tagline", "badge", "category", "caption", "placeholder",
   "buttonText", "ctaText", "subheading", "summary", "question", "answer",
-  "eyebrow", "tag",
+  "eyebrow", "tag", "reviewCount",
 ]);
 const looksLikeCopy = (text) =>
   text.length > 1 &&
@@ -92,6 +92,14 @@ function collectTranslationKeys(source, filename) {
           const text = literalText(attribute.initializer.expression);
           if (text) keys.add(text);
         }
+      }
+    }
+
+    // Lists of copy rendered item by item (pricing features, bullet points).
+    if (ts.isArrayLiteralExpression(node)) {
+      for (const element of node.elements) {
+        const text = literalText(element);
+        if (looksLikeCopy(text) && /^[A-Z0-9].* /.test(text)) keys.add(text);
       }
     }
 
@@ -236,6 +244,20 @@ for (const filename of files) {
   for (const key of collectTranslationKeys(source, filename)) keys.add(key);
 }
 
+// Content modules whose every prose string is page copy.
+const contentModules = ["lib/use-cases.ts", "lib/marketing-capabilities.ts"];
+for (const filename of contentModules) {
+  const source = await fs.readFile(path.join(root, filename), "utf8");
+  const file = ts.createSourceFile(filename, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const visit = (node) => {
+    if (ts.isPropertyAssignment(node) && ["slug", "appHref", "related"].includes(node.name.getText(file))) return;
+    const text = literalText(node);
+    if (looksLikeCopy(text) && /^[A-Z0-9"“]/.test(text)) keys.add(text);
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+}
+
 const manual = collectManualTranslations(
   await fs.readFile(path.join(root, "lib/i18n.ts"), "utf8")
 );
@@ -249,16 +271,27 @@ for (const language of targets) {
     .sort((a, b) => a.localeCompare(b));
   const chunks = batches(missing);
   console.log(`${language}: ${missing.length} missing keys in ${chunks.length} batches`);
-  const translations = await mapConcurrent(chunks, async (chunk, index) => {
+  const save = () =>
+    fs.writeFile(
+      outputPath,
+      `${JSON.stringify(
+        Object.fromEntries(
+          Object.entries(existing).sort(([a], [b]) => a.localeCompare(b))
+        ),
+        null,
+        2
+      )}\n`
+    );
+  let done = 0;
+  // Save as batches land so an interrupted run keeps its progress.
+  await mapConcurrent(chunks, async (chunk) => {
     const translated = await translateBatch(language, chunk);
-    console.log(`${language}: ${index + 1}/${chunks.length}`);
-    return translated;
-  });
-  chunks.forEach((chunk, chunkIndex) => {
     chunk.forEach((key, keyIndex) => {
-      const value = translations[chunkIndex][keyIndex];
-      if (value) existing[key] = value;
+      if (translated[keyIndex]) existing[key] = translated[keyIndex];
     });
+    done += 1;
+    console.log(`${language}: ${done}/${chunks.length}`);
+    if (done % 5 === 0) await save();
   });
   const ordered = Object.fromEntries(
     Object.entries(existing).sort(([a], [b]) => a.localeCompare(b))

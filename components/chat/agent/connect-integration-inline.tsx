@@ -72,7 +72,7 @@ export function ConnectIntegrationInline({
           <HugeiconsIcon icon={SecurityCheckIcon} className='h-3 w-3' />
           <span>
             <LocalizedText text={"Connect securely"} />
-            {toolkitSlug ? " through Composio" : ` to ${pluginName}`}.
+            {toolkitSlug ? <LocalizedText text={" through Composio"} /> : ` to ${pluginName}`}.
           </span>
         </div>
         <div className='mt-3'>

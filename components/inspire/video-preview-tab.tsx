@@ -545,7 +545,7 @@ export function VideoPreviewTab({
                   <LocalizedText text={"Prompt"} />
                 </p>
                 <p className='line-clamp-2 text-sm text-neutral-900 dark:text-white'>
-                  {generatedVideos[selectedVideoIndex]?.prompt || "No prompt"}
+                  {generatedVideos[selectedVideoIndex]?.prompt || <LocalizedText text={"No prompt"} />}
                 </p>
               </div>
             </div>
@@ -572,7 +572,7 @@ export function VideoPreviewTab({
                   ? new Date(
                       generatedVideos[selectedVideoIndex].createdAt
                     ).toLocaleTimeString()
-                  : "Just now"}
+                  : <LocalizedText text={"Just now"} />}
               </div>
             </div>
           </div>

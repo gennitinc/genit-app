@@ -51,6 +51,7 @@ import { UserIcon, PaintBoardIcon, ArrowDataTransferVerticalIcon, CreditCardIcon
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { translateUI } from "@/lib/i18n";
 
 type DeviceSession = {
   _id: string;
@@ -182,7 +183,7 @@ const SettingsHome = () => {
       .catch(() => {
         setSessionsError(true);
         toast({
-          title: "Could not load device sessions",
+          title: translateUI("Could not load device sessions"),
           variant: "destructive",
         });
       })
@@ -233,12 +234,12 @@ const SettingsHome = () => {
         current.filter((item) => item._id !== session._id)
       );
       toast({
-        title: "Device disconnected",
+        title: translateUI("Device disconnected"),
         description: `${session.browser} on ${session.os} must sign in again.`,
       });
     } catch (error: any) {
       toast({
-        title: "Could not disconnect device",
+        title: translateUI("Could not disconnect device"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -261,8 +262,8 @@ const SettingsHome = () => {
     const nextUsername = username.trim();
     if (!user?._id || nextUsername.length < 2) {
       toast({
-        title: "Enter a valid username",
-        description: "Use at least 2 characters.",
+        title: translateUI("Enter a valid username"),
+        description: translateUI("Use at least 2 characters."),
         variant: "destructive",
       });
       return;
@@ -277,10 +278,10 @@ const SettingsHome = () => {
           ? { ...current, username: response.data.user.username }
           : current
       );
-      toast({ title: "Account updated" });
+      toast({ title: translateUI("Account updated") });
     } catch (error: any) {
       toast({
-        title: "Could not update account",
+        title: translateUI("Could not update account"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -297,7 +298,7 @@ const SettingsHome = () => {
       router.push(`/reset-password?email=${encodeURIComponent(user.email)}`);
     } catch (error: any) {
       toast({
-        title: "Could not send reset code",
+        title: translateUI("Could not send reset code"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -311,13 +312,13 @@ const SettingsHome = () => {
       setTheme(newTheme);
       await updateUserPreferences({ theme: newTheme });
       toast({
-        title: "Theme updated",
-        description: "Your theme preference has been saved.",
+        title: translateUI("Theme updated"),
+        description: translateUI("Your theme preference has been saved."),
       });
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to update theme preference.",
+        title: translateUI("Error"),
+        description: translateUI("Failed to update theme preference."),
         variant: "destructive",
       });
     }
@@ -330,13 +331,13 @@ const SettingsHome = () => {
     try {
       await updateUserPreferences({ [key]: value });
       toast({
-        title: "Preference updated",
-        description: "Your preference has been saved.",
+        title: translateUI("Preference updated"),
+        description: translateUI("Your preference has been saved."),
       });
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to update preference.",
+        title: translateUI("Error"),
+        description: translateUI("Failed to update preference."),
         variant: "destructive",
       });
     }
@@ -349,8 +350,8 @@ const SettingsHome = () => {
       window.location.assign(response.data.customerPortalUrl);
     } catch {
       toast({
-        title: "Could not open billing portal",
-        description: "Please try again in a moment.",
+        title: translateUI("Could not open billing portal"),
+        description: translateUI("Please try again in a moment."),
         variant: "destructive",
       });
     } finally {
@@ -364,7 +365,7 @@ const SettingsHome = () => {
     try {
       await updateOrganization(currentOrg._id, updates);
       toast({
-        title: "Genit Auto updated",
+        title: translateUI("Genit Auto updated"),
         description:
           updates.autoModeEnabled === false
             ? "The marketing loop has stopped."
@@ -373,8 +374,8 @@ const SettingsHome = () => {
       return true;
     } catch {
       toast({
-        title: "Error",
-        description: "Could not update Genit Auto.",
+        title: translateUI("Error"),
+        description: translateUI("Could not update Genit Auto."),
         variant: "destructive",
       });
       return false;
@@ -412,7 +413,7 @@ const SettingsHome = () => {
       });
     } catch {
       toast({
-        title: "Could not update action",
+        title: translateUI("Could not update action"),
         variant: "destructive",
       });
     }
@@ -421,7 +422,7 @@ const SettingsHome = () => {
   const addAutoGoal = async () => {
     if (!goalTitle.trim() || !Number.isFinite(goalTarget) || goalTarget < 0) {
       toast({
-        title: "Goal needs a title and target",
+        title: translateUI("Goal needs a title and target"),
         variant: "destructive",
       });
       return;
@@ -459,7 +460,7 @@ const SettingsHome = () => {
       experimentLift > 100
     ) {
       toast({
-        title: "Choose two different campaigns",
+        title: translateUI("Choose two different campaigns"),
         variant: "destructive",
       });
       return;
@@ -500,12 +501,12 @@ const SettingsHome = () => {
       await apiResponse.post("/apps/automation/auto/allocation/apply");
       await fetchAutomationRuns();
       toast({
-        title: "Allocation applied",
-        description: "The planned GTM campaign budgets were updated.",
+        title: translateUI("Allocation applied"),
+        description: translateUI("The planned GTM campaign budgets were updated."),
       });
     } catch (error: any) {
       toast({
-        title: "Could not apply allocation",
+        title: translateUI("Could not apply allocation"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -519,7 +520,7 @@ const SettingsHome = () => {
       );
       await fetchAutomationRuns();
     } catch {
-      toast({ title: "Could not acknowledge alert", variant: "destructive" });
+      toast({ title: translateUI("Could not acknowledge alert"), variant: "destructive" });
     }
   };
 
@@ -528,12 +529,12 @@ const SettingsHome = () => {
       await apiResponse.post("/apps/automation/auto/missions/compile");
       await fetchAutomationRuns();
       toast({
-        title: "Missions compiled",
-        description: "Review and approve each mission before it runs.",
+        title: translateUI("Missions compiled"),
+        description: translateUI("Review and approve each mission before it runs."),
       });
     } catch (error: any) {
       toast({
-        title: "Could not compile missions",
+        title: translateUI("Could not compile missions"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -551,11 +552,11 @@ const SettingsHome = () => {
       await fetchAutomationRuns();
       toast({
         title: decision === "approve" ? "Mission approved" : "Mission retried",
-        description: "The next specialist step is queued.",
+        description: translateUI("The next specialist step is queued."),
       });
     } catch (error: any) {
       toast({
-        title: "Could not update mission",
+        title: translateUI("Could not update mission"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -580,7 +581,7 @@ const SettingsHome = () => {
       });
     } catch (error: any) {
       toast({
-        title: "Could not update mission",
+        title: translateUI("Could not update mission"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -598,10 +599,10 @@ const SettingsHome = () => {
         { content: missionEdits[stepId] ?? fallback }
       );
       await fetchAutomationRuns();
-      toast({ title: "Mission output saved" });
+      toast({ title: translateUI("Mission output saved") });
     } catch (error: any) {
       toast({
-        title: "Could not save output",
+        title: translateUI("Could not save output"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -611,7 +612,7 @@ const SettingsHome = () => {
   const createMissionDraft = async (missionId: string) => {
     const integrationId = missionDraftAccounts[missionId];
     if (!integrationId) {
-      toast({ title: "Choose a publishing account", variant: "destructive" });
+      toast({ title: translateUI("Choose a publishing account"), variant: "destructive" });
       return;
     }
     try {
@@ -620,10 +621,10 @@ const SettingsHome = () => {
         { integrationId }
       );
       await fetchAutomationRuns();
-      toast({ title: "Channel draft created" });
+      toast({ title: translateUI("Channel draft created") });
     } catch (error: any) {
       toast({
-        title: "Could not create draft",
+        title: translateUI("Could not create draft"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -637,10 +638,10 @@ const SettingsHome = () => {
         { content: draftEdits[draft._id] ?? draft.content }
       );
       await fetchAutomationRuns();
-      toast({ title: "Draft saved" });
+      toast({ title: translateUI("Draft saved") });
     } catch (error: any) {
       toast({
-        title: "Could not save draft",
+        title: translateUI("Could not save draft"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -660,11 +661,11 @@ const SettingsHome = () => {
       await fetchAutomationRuns();
       toast({
         title: scheduled ? "Publishing scheduled" : "Publishing approved",
-        description: "The external action is now in the governed run ledger.",
+        description: translateUI("The external action is now in the governed run ledger."),
       });
     } catch (error: any) {
       toast({
-        title: "Could not queue publishing",
+        title: translateUI("Could not queue publishing"),
         description: error?.response?.data?.message,
         variant: "destructive",
       });
@@ -750,7 +751,7 @@ const SettingsHome = () => {
               </div>
             </div>
             <nav
-              aria-label='Settings'
+              aria-label={t("Settings")}
               className='scrollbar-hide mt-3 flex gap-1 overflow-x-auto border-b border-zinc-200 pb-2 md:flex-col md:overflow-visible md:border-0 md:pb-0 dark:border-white/10'
             >
               {settingsTabs.map((tab) => {
@@ -792,7 +793,7 @@ const SettingsHome = () => {
                   {activeTabDetails.label}
                 </h2>
                 <p className='mt-0.5 text-sm text-zinc-500 dark:text-zinc-400'>
-                  {activeTabDetails.description}
+                  <LocalizedText text={activeTabDetails.description} />
                 </p>
               </div>
             </div> */}
@@ -843,8 +844,8 @@ const SettingsHome = () => {
                         </span>
                         <span className='font-medium text-zinc-900 dark:text-zinc-100'>
                           {user?.emailVerified
-                            ? "Email verified"
-                            : "Email verification pending"}
+                            ? <LocalizedText text={"Email verified"} />
+                            : <LocalizedText text={"Email verification pending"} />}
                         </span>
                       </div>
                       <Button
@@ -934,7 +935,7 @@ const SettingsHome = () => {
                       }
                       className='shrink-0'
                     >
-                      {currentOrg?.autoModeEnabled ? "Running" : "Paused"}
+                      {currentOrg?.autoModeEnabled ? <LocalizedText text={"Running"} /> : <LocalizedText text={"Paused"} />}
                     </Badge>
                   </div>
                 </CardHeader>
@@ -953,7 +954,7 @@ const SettingsHome = () => {
                       </p>
                     </div>
                     <Switch
-                      aria-label='Run Genit Auto autonomously'
+                      aria-label={t("Run Genit Auto autonomously")}
                       className='active:scale-[0.97]'
                       checked={currentOrg?.autoModeEnabled ?? false}
                       disabled={savingAuto}
@@ -990,7 +991,7 @@ const SettingsHome = () => {
                         </Label>
                         <Input
                           id='auto-goal-title'
-                          placeholder='e.g. Reach 500 campaign clicks'
+                          placeholder={t("e.g. Reach 500 campaign clicks")}
                           value={goalTitle}
                           onChange={(event) => setGoalTitle(event.target.value)}
                           className='bg-background hover:bg-background h-10'
@@ -1182,7 +1183,7 @@ const SettingsHome = () => {
                         </Label>
                         <Input
                           id='auto-experiment-title'
-                          placeholder='e.g. Homepage CTA test'
+                          placeholder={t("e.g. Homepage CTA test")}
                           value={experimentTitle}
                           onChange={(event) =>
                             setExperimentTitle(event.target.value)
@@ -1258,7 +1259,7 @@ const SettingsHome = () => {
                             id='auto-variant-a'
                             className='bg-background h-10 w-full'
                           >
-                            <SelectValue placeholder='Choose campaign' />
+                            <SelectValue placeholder={t("Choose campaign")} />
                           </SelectTrigger>
                           <SelectContent>
                             {autoCampaigns.map((campaign) => (
@@ -1281,7 +1282,7 @@ const SettingsHome = () => {
                             id='auto-variant-b'
                             className='bg-background h-10 w-full'
                           >
-                            <SelectValue placeholder='Choose campaign' />
+                            <SelectValue placeholder={t("Choose campaign")} />
                           </SelectTrigger>
                           <SelectContent>
                             {autoCampaigns.map((campaign) => (
@@ -1462,7 +1463,7 @@ const SettingsHome = () => {
                             <div key={metric} className='rounded-lg border p-3'>
                               <p className='text-muted-foreground text-xs capitalize'>
                                 {metric === "conversionValue"
-                                  ? "Conversion value"
+                                  ? <LocalizedText text={"Conversion value"} />
                                   : metric}
                               </p>
                               <p className='text-lg font-semibold'>
@@ -1698,10 +1699,10 @@ const SettingsHome = () => {
                                       }
                                     >
                                       <SelectTrigger
-                                        aria-label='Publishing account'
+                                        aria-label={t("Publishing account")}
                                         className='h-9 min-w-52 rounded-xl border-zinc-200 bg-white dark:border-white/10 dark:bg-white/[0.04]'
                                       >
-                                        <SelectValue placeholder='Choose account' />
+                                        <SelectValue placeholder={t("Choose account")} />
                                       </SelectTrigger>
                                       <SelectContent>
                                         {publishingIntegrations.map(
@@ -1797,7 +1798,7 @@ const SettingsHome = () => {
                                             />
                                           </Button>
                                           <Input
-                                            aria-label='Schedule publishing time'
+                                            aria-label={t("Schedule publishing time")}
                                             type='datetime-local'
                                             className='w-auto'
                                             value={draftRunAt[draft._id] || ""}
@@ -2046,8 +2047,8 @@ const SettingsHome = () => {
                     {automationRuns.length === 0 ? (
                       <p className='text-muted-foreground rounded-lg border p-4 text-sm'>
                         {loadingRuns
-                          ? "Loading runs…"
-                          : "No automation runs yet."}
+                          ? <LocalizedText text={"Loading runs…"} />
+                          : <LocalizedText text={"No automation runs yet."} />}
                       </p>
                     ) : (
                       <div className='divide-y rounded-lg border'>
@@ -2140,7 +2141,7 @@ const SettingsHome = () => {
                       }
                     >
                       <SelectTrigger
-                        aria-label='Marketing loop timer'
+                        aria-label={t("Marketing loop timer")}
                         className='h-10 w-full rounded-xl border-zinc-200 bg-white sm:w-48 dark:border-white/10 dark:bg-white/[0.04]'
                       >
                         <SelectValue />
@@ -2174,7 +2175,7 @@ const SettingsHome = () => {
                       {new Date(currentOrg.autoModeLastRunAt).toLocaleString()}
                       {currentOrg.autoModeLastError
                         ? ` · ${currentOrg.autoModeLastError}`
-                        : " · Completed successfully"}
+                        : <LocalizedText text={" · Completed successfully"} />}
                     </p>
                   )}
                   <p className='text-muted-foreground text-xs'>
@@ -2200,13 +2201,13 @@ const SettingsHome = () => {
                             <LocalizedText text={"Current plan"} />
                           </p>
                           <p className='mt-1 text-xl font-semibold text-zinc-950 dark:text-white'>
-                            {user?.userPlan || "Basic"}
+                            {user?.userPlan || <LocalizedText text={"Basic"} />}
                           </p>
                           <p className='mt-1 text-sm text-zinc-500 dark:text-zinc-400'>
                             {user?.userPlan === Plan.BASIC
-                              ? "Free plan"
+                              ? <LocalizedText text={"Free plan"} />
                               : currentOrg?.businessPlan ||
-                                "Active subscription"}
+                                <LocalizedText text={"Active subscription"} />}
                           </p>
                         </div>
                         <Badge className='bg-emerald-50 text-emerald-700 hover:bg-emerald-50 dark:bg-emerald-500/10 dark:text-emerald-300'>
@@ -2292,8 +2293,8 @@ const SettingsHome = () => {
                                     ? `Invoice #${rec.invoiceNumber}`
                                     : rec.description ||
                                       (rec.type === "credit_topup"
-                                        ? "Credit top up"
-                                        : "Subscription")}
+                                        ? <LocalizedText text={"Credit top up"} />
+                                        : <LocalizedText text={"Subscription"} />)}
                                 </p>
                                 <Badge variant='outline' className='capitalize'>
                                   {rec.status}
@@ -2661,7 +2662,7 @@ const SettingsHome = () => {
                           <LocalizedText text={"Signing out..."} />
                         </>
                       ) : (
-                        "Sign out"
+                        <LocalizedText text={"Sign out"} />
                       )}
                     </Button>
                   </CardContent>
@@ -2694,7 +2695,7 @@ const SettingsHome = () => {
                           <LocalizedText text={"Deleting..."} />
                         </>
                       ) : (
-                        "Delete account"
+                        <LocalizedText text={"Delete account"} />
                       )}
                     </Button>
                   </CardContent>
@@ -2820,8 +2821,8 @@ const SettingsHome = () => {
         onClose={() => setIsSignOutModalOpen(false)}
         onConfirm={signOut}
         loading={isSigningOut}
-        title='Sign out?'
-        description="You'll need to enter your credentials the next time you want to use genit."
+        title={t("Sign out?")}
+        description={t("You'll need to enter your credentials the next time you want to use genit.")}
         confirmLabel='Sign out'
       />
       <AccountActionModal
@@ -2829,8 +2830,8 @@ const SettingsHome = () => {
         onClose={() => setIsDeleteModalOpen(false)}
         onConfirm={deleteAccount}
         loading={isDeletingAccount}
-        title='Delete account'
-        description='This action removes all of your projects, assets, and history. This cannot be undone.'
+        title={t("Delete account")}
+        description={t("This action removes all of your projects, assets, and history. This cannot be undone.")}
         confirmLabel='Delete account'
         variant='destructive'
       />

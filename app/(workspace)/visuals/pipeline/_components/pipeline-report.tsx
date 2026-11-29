@@ -59,7 +59,7 @@ export function PipelineReportView({ onOpen }: { onOpen: (id: string) => void })
             <li key={step.stage} className='grid grid-cols-[9rem_1fr_7rem] items-center gap-3 text-sm'>
               <span className='flex items-center gap-1.5'>
                 <span aria-hidden className={cn("size-1.5 rounded-full", STAGE_DOT[step.stage])} />
-                {step.stage === "new" ? "Enquiries" : STAGE_LABEL[step.stage]}
+                {step.stage === "new" ? <LocalizedText text={"Enquiries"} /> : STAGE_LABEL[step.stage]}
               </span>
               <div className='h-6 rounded bg-zinc-100 dark:bg-white/5'>
                 <div

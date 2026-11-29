@@ -260,7 +260,7 @@ function ToolCallView({
         tone='success'
       >
         <div className='text-foreground text-[13.5px] leading-snug font-medium'>
-          {data.summary || "(no title)"}
+          {data.summary || <LocalizedText text={"(no title)"} />}
         </div>
         {data.htmlLink && (
           <a

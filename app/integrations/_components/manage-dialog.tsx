@@ -515,9 +515,9 @@ export function ManageDialog({
                             }
                           />
                           {connectionActive
-                            ? "Active"
+                            ? <LocalizedText text={"Active"} />
                             : telegramBusinessPending
-                              ? "Authorization pending"
+                              ? <LocalizedText text={"Authorization pending"} />
                               : conn.status}
                         </span>
                       </div>
@@ -765,8 +765,8 @@ export function ManageDialog({
                               className='h-7 bg-red-500 px-2 text-[11px] text-white hover:bg-red-600'
                             >
                               {disconnectOne.isPending
-                                ? "Disconnecting…"
-                                : "Confirm"}
+                                ? <LocalizedText text={"Disconnecting…"} />
+                                : <LocalizedText text={"Confirm"} />}
                             </Button>
                           </>
                         )}
@@ -847,7 +847,7 @@ export function ManageDialog({
                           className='h-7 bg-red-500 px-2 text-[11px] text-white hover:bg-red-600'
                         >
                           {disconnectIdentity.isPending
-                            ? "Revoking…"
+                            ? <LocalizedText text={"Revoking…"} />
                             : `Yes, revoke ${platformName}`}
                         </Button>
                       </div>

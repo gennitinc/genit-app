@@ -384,7 +384,7 @@ export default function ReferralDashboard() {
                     {stats.activeSupporters}
                   </p>
                   <p className='text-muted-foreground text-xs'>
-                    <LocalizedText text={"Supporting &gt; 7 days"} />
+                    <LocalizedText text={"Supporting > 7 days"} />
                   </p>
                 </div>
               </div>
@@ -395,7 +395,7 @@ export default function ReferralDashboard() {
                     {stats.expiringSupporters}
                   </p>
                   <p className='text-muted-foreground text-xs'>
-                    <LocalizedText text={"Expiring &lt; 7 days"} />
+                    <LocalizedText text={"Expiring < 7 days"} />
                   </p>
                 </div>
               </div>

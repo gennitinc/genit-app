@@ -494,9 +494,9 @@ export function ImageLibrary({
                     ? `${uploadedImages.length} uploaded`
                     : activeTab === "library"
                       ? searchQuery.trim()
-                        ? "Search results"
-                        : "Popular images"
-                      : "Generate with AI"}
+                        ? <LocalizedText text={"Search results"} />
+                        : <LocalizedText text={"Popular images"} />
+                      : <LocalizedText text={"Generate with AI"} />}
                 </p>
               </div>
             </div>
@@ -658,8 +658,8 @@ export function ImageLibrary({
                   <HugeiconsIcon icon={Image01Icon} className='text-muted-foreground mb-2 h-8 w-8 opacity-50' />
                   <p className='text-muted-foreground text-sm'>
                     {activeTab === "upload"
-                      ? "No images uploaded yet"
-                      : "No images found. Try a different search term."}
+                      ? <LocalizedText text={"No images uploaded yet"} />
+                      : <LocalizedText text={"No images found. Try a different search term."} />}
                   </p>
                 </div>
               ) : (

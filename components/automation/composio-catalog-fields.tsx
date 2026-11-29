@@ -198,7 +198,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
 
       <div>
         <label className={labelCls}>
-          {mode === "trigger" ? "Event" : "Action"}
+          {mode === "trigger" ? <LocalizedText text={"Event"} /> : <LocalizedText text={"Action"} />}
         </label>
         {mode === "action" && toolkit && (
           <div className='relative mb-1.5'>
@@ -253,8 +253,8 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
           <p className='mt-1.5 text-[10px] text-zinc-500'>
             {loadError ||
               (mode === "trigger"
-                ? "This app does not expose an event trigger. Use Schedule or Webhook with its actions."
-                : "No actions match this search.")}
+                ? <LocalizedText text={"This app does not expose an event trigger. Use Schedule or Webhook with its actions."} />
+                : <LocalizedText text={"No actions match this search."} />)}
           </p>
         )}
       </div>
@@ -273,13 +273,13 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
                 checked={Boolean(values[key])}
                 onChange={(event) => updateValue(key, event.target.checked)}
               />
-              {label}
+              <LocalizedText text={label} />
             </label>
           );
         if (Array.isArray(fieldSchema.enum))
           return (
             <div key={key}>
-              <label className={labelCls}>{label}</label>
+              <label className={labelCls}><LocalizedText text={label} /></label>
               <select
                 className={inputCls}
                 value={valueForInput(values[key], fieldSchema)}
@@ -297,7 +297,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
         const multiline = ["object", "array"].includes(fieldSchema.type);
         return (
           <div key={key}>
-            <label className={labelCls}>{label}</label>
+            <label className={labelCls}><LocalizedText text={label} /></label>
             {multiline ? (
               <textarea
                 className={cn(inputCls, "min-h-16 resize-y font-mono")}
@@ -334,7 +334,7 @@ export function ComposioCatalogFields({ mode, data, onChange }: Props) {
           )}
         >
           {data.composioStatus === "active"
-            ? "Listening for events"
+            ? <LocalizedText text={"Listening for events"} />
             : data.composioError || data.composioStatus}
         </div>
       )}

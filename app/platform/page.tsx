@@ -123,10 +123,10 @@ export default function PlatformPage() {
                   </span>
                   <div>
                     <h3 className='font-semibold text-neutral-950 dark:text-white'>
-                      {name}
+                      <LocalizedText text={name} />
                     </h3>
                     <p className='mt-1 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                      {description}
+                      <LocalizedText text={description} />
                     </p>
                   </div>
                 </li>
@@ -162,7 +162,7 @@ export default function PlatformPage() {
                 className='group flex flex-col bg-white p-7 transition-colors hover:bg-neutral-50 sm:p-8 dark:bg-neutral-950 dark:hover:bg-neutral-900'
               >
                 <h3 className='flex items-center justify-between text-lg font-semibold text-neutral-950 dark:text-white'>
-                  <span>{capability.name}</span>
+                  <span><LocalizedText text={capability.name} /></span>
                   <span className='text-neutral-400 transition-transform group-hover:translate-x-1'>
                     →
                   </span>

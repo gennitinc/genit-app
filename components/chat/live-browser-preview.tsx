@@ -232,7 +232,7 @@ export function LiveBrowserPreview({
                         <LocalizedText text={label} />
                       </span>
                       <span className='text-muted-foreground text-xs'>
-                        {description}
+                        <LocalizedText text={description} />
                       </span>
                     </div>
                   </DropdownMenuRadioItem>

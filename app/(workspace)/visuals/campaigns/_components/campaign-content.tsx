@@ -113,7 +113,7 @@ export function CampaignContent({ campaignId, posts, total, loading }: Props) {
                         </div>
                         <div className='min-w-0'>
                           <p className='truncate font-medium'>
-                            {post.title || post.content || "Untitled post"}
+                            {post.title || post.content || <LocalizedText text={"Untitled post"} />}
                           </p>
                           {post.accountName && (
                             <p className='text-muted-foreground truncate text-xs'>

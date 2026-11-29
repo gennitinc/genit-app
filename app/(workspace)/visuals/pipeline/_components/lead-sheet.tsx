@@ -115,7 +115,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
             <SheetHeader className='border-b p-6 pb-4'>
               <SheetTitle className='pr-6'>{lead.fullName}</SheetTitle>
               <SheetDescription className='text-xs'>
-                {[lead.email, lead.phone].filter(Boolean).join(" · ") || "No contact details yet"}
+                {[lead.email, lead.phone].filter(Boolean).join(" · ") || <LocalizedText text={"No contact details yet"} />}
               </SheetDescription>
               <div className='flex flex-wrap items-center gap-2 pt-2'>
                 <Select
@@ -180,14 +180,14 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                   <Fact label={t("First reply")}>
                     {lead.firstResponseAt
                       ? `after ${formatMinutes((new Date(lead.firstResponseAt).getTime() - new Date(lead.createdAt).getTime()) / 60_000)}`
-                      : "Not yet"}
+                      : <LocalizedText text={"Not yet"} />}
                   </Fact>
                   <Fact label={t("Follow-up")}>
                     {lead.followUp?.nextAt
                       ? `Next ${relativeTime(lead.followUp.nextAt)}`
                       : lead.followUp?.stoppedReason
                         ? STOP_REASON[lead.followUp.stoppedReason] || lead.followUp.stoppedReason
-                        : "None planned"}
+                        : <LocalizedText text={"None planned"} />}
                     {lead.followUp?.count ? ` · ${lead.followUp.count} sent` : ""}
                   </Fact>
                   {lead.attribution?.utmCampaign || lead.attribution?.adId ? (
@@ -281,7 +281,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                   />
                 </div>
                 <Button className='mt-3' size='sm' onClick={saveDetails} disabled={!dirty || save.isPending}>
-                  {save.isPending ? "Saving…" : "Save"}
+                  {save.isPending ? <LocalizedText text={"Saving…"} /> : <LocalizedText text={"Save"} />}
                 </Button>
               </Block>
 
@@ -300,12 +300,12 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                       >
                         <p className='text-muted-foreground mb-0.5 flex items-center gap-1 text-[10px]'>
                           {message.senderType === "bot" ? <HugeiconsIcon icon={BotIcon} className='size-3' /> : message.senderType === "agent" ? <HugeiconsIcon icon={UserIcon} className='size-3' /> : null}
-                          {message.senderType === "customer" ? lead.fullName : message.senderType === "bot" ? "AI assistant" : "Teammate"}
+                          {message.senderType === "customer" ? lead.fullName : message.senderType === "bot" ? <LocalizedText text={"AI assistant"} /> : <LocalizedText text={"Teammate"} />}
                           {message.metadata?.ai?.followUp ? ` · follow-up ${message.metadata.ai.followUp}` : ""}
                           {" · "}
                           {new Date(message.createdAt).toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" })}
                         </p>
-                        <p className='whitespace-pre-wrap'>{message.content || "(attachment)"}</p>
+                        <p className='whitespace-pre-wrap'>{message.content || <LocalizedText text={"(attachment)"} />}</p>
                       </li>
                     ))}
                   </ol>
@@ -320,7 +320,7 @@ export function LeadSheet({ leadId, onClose }: { leadId: string; onClose: () => 
                         <span aria-hidden className={cn("size-1.5 shrink-0 translate-y-[-1px] rounded-full", STAGE_DOT[entry.stage])} />
                         <span className='font-medium'>{STAGE_LABEL[entry.stage]}</span>
                         <span className='text-muted-foreground truncate'>
-                          {entry.by === "agent" ? "by AI" : entry.by === "user" ? "by teammate" : ""}
+                          {entry.by === "agent" ? <LocalizedText text={"by AI"} /> : entry.by === "user" ? <LocalizedText text={"by teammate"} /> : ""}
                           {entry.note ? ` · ${entry.note}` : ""}
                         </span>
                         <span className='text-muted-foreground ml-auto shrink-0'>{relativeTime(entry.at)}</span>
@@ -341,7 +341,7 @@ function Block({ title, meta, children }: { title: string; meta?: ReactNode; chi
   return (
     <section>
       <div className='mb-2.5 flex items-baseline gap-2'>
-        <h3 className='text-sm font-semibold'>{title}</h3>
+        <h3 className='text-sm font-semibold'><LocalizedText text={title} /></h3>
         {meta && <p className='text-muted-foreground truncate text-xs'>{meta}</p>}
       </div>
       {children}
@@ -352,7 +352,7 @@ function Block({ title, meta, children }: { title: string; meta?: ReactNode; chi
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className='min-w-0'>
-      <dt className='text-muted-foreground'>{label}</dt>
+      <dt className='text-muted-foreground'><LocalizedText text={label} /></dt>
       <dd className='truncate'>{children}</dd>
     </div>
   );

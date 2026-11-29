@@ -142,7 +142,7 @@ export function ContactDetails({
                   key={label}
                   className='rounded-full bg-indigo-500/10 px-2.5 py-1 text-xs text-indigo-600'
                 >
-                  {label}
+                  <LocalizedText text={label} />
                 </span>
               ))}
             </div>
@@ -166,7 +166,7 @@ export function ContactDetails({
             />
           ) : (
             <p className='text-muted-foreground text-xs leading-5 whitespace-pre-wrap'>
-              {notes || "No notes yet"}
+              {notes || <LocalizedText text={"No notes yet"} />}
             </p>
           )}
         </section>
@@ -214,7 +214,7 @@ function Detail({
 }) {
   return (
     <div>
-      <p className='mb-2 font-medium'>{label}</p>
+      <p className='mb-2 font-medium'><LocalizedText text={label} /></p>
       {editing ? (
         <Input
           value={value}
@@ -224,7 +224,7 @@ function Detail({
         />
       ) : (
         <p className='text-muted-foreground text-xs break-words'>
-          {value || "Not provided"}
+          {value || <LocalizedText text={"Not provided"} />}
         </p>
       )}
       {editing && disabled && hint && (

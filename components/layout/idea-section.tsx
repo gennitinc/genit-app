@@ -1103,7 +1103,7 @@ export function IdeaSection() {
                           <p className='text-foreground truncate text-xs font-medium'>
                             {file.name && file.name.length > 15
                               ? `${file.name.substring(0, 15)}...`
-                              : file.name || "Unknown file"}
+                              : file.name || <LocalizedText text={"Unknown file"} />}
                           </p>
                           <p className='text-muted-foreground text-xs'>
                             {formatFileSize(file.size)}
@@ -1115,7 +1115,7 @@ export function IdeaSection() {
                           disabled={isGenerating}
                           aria-label={`Remove ${file.name}`}
                         >
-                          <LocalizedText text={"&times;"} />
+                          <LocalizedText text={"×"} />
                         </button>
                         {file.type && file.type.startsWith("image/") && (
                           <div className='pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 transform opacity-0 transition-opacity group-hover:opacity-100'>

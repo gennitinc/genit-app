@@ -2,6 +2,7 @@
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
+import { LocalizedText } from "@/components/localized-text";
 
 export const LayoutTextFlip = ({
   text = "Build Amazing",
@@ -28,7 +29,7 @@ export const LayoutTextFlip = ({
         layoutId='subtext'
         className='text-2xl font-bold tracking-tight drop-shadow-lg md:text-4xl'
       >
-        {text}
+        <LocalizedText text={text} />
       </motion.span>
 
       <motion.span

@@ -127,7 +127,7 @@ function CommentItem({
       <div className='min-w-0 flex-1'>
         <div className='rounded-lg bg-black/[0.03] px-3 py-2 dark:bg-white/[0.04]'>
           <p className='text-[11px] font-semibold'>
-            {comment.authorName || "Unknown"}
+            {comment.authorName || <LocalizedText text={"Unknown"} />}
           </p>
           <p className='mt-0.5 text-xs leading-5 break-words whitespace-pre-wrap'>
             {comment.text}

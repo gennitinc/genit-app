@@ -101,7 +101,7 @@ export function PromptNode({ id, data }: NodeProps<PromptNodeData>) {
             </h4>
             <div className='max-h-[70px] overflow-y-auto rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[10px] text-zinc-600 dark:border-neutral-800/50 dark:bg-neutral-950 dark:text-neutral-400'>
               <p className='leading-relaxed whitespace-pre-line text-zinc-700 dark:text-neutral-300'>
-                {data.instruction || "No instructions defined yet."}
+                {data.instruction || <LocalizedText text={"No instructions defined yet."} />}
               </p>
             </div>
           </div>

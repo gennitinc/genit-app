@@ -108,7 +108,7 @@ function TTSSlider({
         title={tooltip}
       >
         <span className='text-muted-foreground/50 group-hover/label:text-foreground text-[11px] font-bold tracking-tight uppercase transition-colors'>
-          {label}
+          <LocalizedText text={label} />
         </span>
       </div>
 
@@ -686,7 +686,7 @@ function TextToSpeechPage() {
                           )}
                         </div>
                         <span className='truncate'>
-                          {selectedVoice?.name || "Select voice"}
+                          {selectedVoice?.name || <LocalizedText text={"Select voice"} />}
                         </span>
                       </span>
                       <HugeiconsIcon icon={ArrowRight01Icon} className='text-muted-foreground/40 h-4 w-4 flex-shrink-0' />

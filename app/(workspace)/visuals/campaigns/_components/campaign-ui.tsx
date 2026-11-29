@@ -108,7 +108,7 @@ export function Section({
     <section className={cn("border-t pt-5", className)}>
       <div className='mb-4 flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2'>
         <div className='flex min-w-0 items-baseline gap-3'>
-          <h2 className='text-sm font-semibold'>{title}</h2>
+          <h2 className='text-sm font-semibold'><LocalizedText text={title} /></h2>
           {meta && (
             <p className='text-muted-foreground truncate text-xs'>{meta}</p>
           )}

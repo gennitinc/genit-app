@@ -41,6 +41,7 @@ import {
   useState,
 } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { LocalizedText } from "@/components/localized-text";
 
 type AttachmentsContext = {
   files: (FileUIPart & { id: string })[];
@@ -179,7 +180,7 @@ export const PromptInputActionAddAttachments = ({
         attachments.openFileDialog();
       }}
     >
-      <HugeiconsIcon icon={Image01Icon} className='mr-2 size-4' /> {label}
+      <HugeiconsIcon icon={Image01Icon} className='mr-2 size-4' /> <LocalizedText text={label} />
     </DropdownMenuItem>
   );
 };

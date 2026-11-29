@@ -525,7 +525,7 @@ function SocialPostEmbed({ embed }: { embed: SocialEmbed }) {
         className='text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 px-1 text-xs font-semibold'
       >
         <PlatformIcon platform={embed.platform} className='h-3.5 w-3.5' />
-        <LocalizedText text={"Open in"} />{" "}{embed.label}
+        <LocalizedText text={"Open in"} />{" "}<LocalizedText text={embed.label} />
       </a>
     </div>
   );
@@ -571,7 +571,7 @@ function UnsharedContent({
         <span className='absolute inset-0 bg-white/25 backdrop-blur-xl dark:bg-black/35' />
         <span className='relative inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/25 px-4 py-2 text-sm font-bold text-white shadow-lg backdrop-blur-md transition-transform hover:scale-[1.03]'>
           <PlatformIcon platform={platform} className='h-4 w-4' />
-          {target ? `Open in ${target.label}` : "Shared post"}
+          {target ? `Open in ${target.label}` : <LocalizedText text={"Shared post"} />}
         </span>
       </a>
       <div className='flex items-center gap-3 px-4 pt-3'>
@@ -593,7 +593,7 @@ function UnsharedContent({
       <p className='text-muted-foreground px-4 pt-2 pb-3 text-xs'>
         {target
           ? `${target.label} only shows this one in its own app. Click to open the chat there.`
-          : "Only its own app can show this one."}
+          : <LocalizedText text={"Only its own app can show this one."} />}
       </p>
     </div>
   );
@@ -1811,7 +1811,7 @@ export default function InboxPage() {
                         ["drafts", "Drafts"],
                       ].map(([value, label]) => (
                         <DropdownMenuRadioItem key={value} value={value}>
-                          {label}
+                          <LocalizedText text={label} />
                         </DropdownMenuRadioItem>
                       ))}
                     </DropdownMenuRadioGroup>
@@ -2207,8 +2207,8 @@ export default function InboxPage() {
                       >
                         <HugeiconsIcon icon={CheckmarkCircle02Icon} className='mr-2 h-4 w-4' />
                         {selectedConversationIds.has(conversation._id)
-                          ? "Deselect"
-                          : "Select"}
+                          ? <LocalizedText text={"Deselect"} />
+                          : <LocalizedText text={"Select"} />}
                       </ContextMenuItem>
                       <ContextMenuItem
                         disabled={!conversation.unreadCount}
@@ -2241,8 +2241,8 @@ export default function InboxPage() {
                       >
                         <HugeiconsIcon icon={ArchiveIcon} className='mr-2 h-4 w-4' />
                         {conversation.status === "resolved"
-                          ? "Unarchive"
-                          : "Archive"}
+                          ? <LocalizedText text={"Unarchive"} />
+                          : <LocalizedText text={"Archive"} />}
                       </ContextMenuItem>
                       <ContextMenuItem
                         onSelect={() =>
@@ -2258,7 +2258,7 @@ export default function InboxPage() {
                         ) : (
                           <HugeiconsIcon icon={PinIcon} className='mr-2 h-4 w-4' />
                         )}
-                        {conversation.isPinned ? "Unpin" : "Pin"}
+                        {conversation.isPinned ? <LocalizedText text={"Unpin"} /> : <LocalizedText text={"Pin"} />}
                       </ContextMenuItem>
                       <ContextMenuItem
                         onSelect={() =>
@@ -2271,7 +2271,7 @@ export default function InboxPage() {
                       >
                         <HugeiconsIcon icon={UnavailableIcon} className='mr-2 h-4 w-4' />
                         <span className='truncate'>
-                          {conversation.isBlocked ? "Unblock" : "Block"}{" "}
+                          {conversation.isBlocked ? <LocalizedText text={"Unblock"} /> : <LocalizedText text={"Block"} />}{" "}
                           {conversation.customerName}
                         </span>
                       </ContextMenuItem>
@@ -2285,7 +2285,7 @@ export default function InboxPage() {
                         }
                       >
                         <HugeiconsIcon icon={NotificationOff01Icon} className='mr-2 h-4 w-4' />
-                        {conversation.isMuted ? "Unmute" : "Mute"}
+                        {conversation.isMuted ? <LocalizedText text={"Unmute"} /> : <LocalizedText text={"Mute"} />}
                       </ContextMenuItem>
                       <ContextMenuSeparator />
                       <ContextMenuItem
@@ -2498,7 +2498,7 @@ export default function InboxPage() {
                         ) : (
                           <HugeiconsIcon icon={PinIcon} className='mr-2 h-4 w-4' />
                         )}
-                        {activeConversation.isPinned ? "Unpin" : "Pin"}
+                        {activeConversation.isPinned ? <LocalizedText text={"Unpin"} /> : <LocalizedText text={"Pin"} />}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onSelect={() =>
@@ -2510,7 +2510,7 @@ export default function InboxPage() {
                         }
                       >
                         <HugeiconsIcon icon={UnavailableIcon} className='mr-2 h-4 w-4' />
-                        {activeConversation.isBlocked ? "Unblock" : "Block"}
+                        {activeConversation.isBlocked ? <LocalizedText text={"Unblock"} /> : <LocalizedText text={"Block"} />}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onSelect={() =>
@@ -2522,7 +2522,7 @@ export default function InboxPage() {
                         }
                       >
                         <HugeiconsIcon icon={NotificationOff01Icon} className='mr-2 h-4 w-4' />
-                        {activeConversation.isMuted ? "Unmute" : "Mute"}
+                        {activeConversation.isMuted ? <LocalizedText text={"Unmute"} /> : <LocalizedText text={"Mute"} />}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onSelect={() => setShowDetails(true)}>
@@ -2800,7 +2800,7 @@ export default function InboxPage() {
                               className='max-w-xs truncate px-1 text-right text-[10px] text-red-600'
                               title={message.error}
                             >
-                              <LocalizedText text={"Message wasn&apos;t sent"} />
+                              <LocalizedText text={"Message wasn't sent"} />
                             </span>
                           )}
                         </div>
@@ -2925,7 +2925,7 @@ export default function InboxPage() {
                   <div className='mx-auto max-w-3xl rounded-lg bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950/40 dark:text-amber-100'>
                     <LocalizedText
                       text={
-                        "Telegram Business replies are available for 24 hours after the customer&apos;s latest message. Wait for the customer to message the business account again before replying."
+                        "Telegram Business replies are available for 24 hours after the customer's latest message. Wait for the customer to message the business account again before replying."
                       }
                     />
                   </div>
@@ -3187,7 +3187,7 @@ export default function InboxPage() {
               onClick={confirmDelete}
               className='bg-red-600 text-white hover:bg-red-700'
             >
-              {deleteMutation.isPending ? "Deleting…" : "Delete conversation"}
+              {deleteMutation.isPending ? <LocalizedText text={"Deleting…"} /> : <LocalizedText text={"Delete conversation"} />}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -3223,7 +3223,7 @@ export default function InboxPage() {
               disabled={clearMutation.isPending}
               className='bg-red-600 text-white hover:bg-red-700'
             >
-              {clearMutation.isPending ? "Clearing…" : "Clear chat"}
+              {clearMutation.isPending ? <LocalizedText text={"Clearing…"} /> : <LocalizedText text={"Clear chat"} />}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -3254,7 +3254,7 @@ export default function InboxPage() {
               disabled={bulkBusy}
               className='bg-red-600 text-white hover:bg-red-700'
             >
-              {bulkBusy ? "Deleting…" : "Delete selected"}
+              {bulkBusy ? <LocalizedText text={"Deleting…"} /> : <LocalizedText text={"Delete selected"} />}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -3286,7 +3286,7 @@ export default function InboxPage() {
               disabled={deleteMessageMutation.isPending}
               className='bg-red-600 text-white hover:bg-red-700'
             >
-              {deleteMessageMutation.isPending ? "Deleting…" : "Delete message"}
+              {deleteMessageMutation.isPending ? <LocalizedText text={"Deleting…"} /> : <LocalizedText text={"Delete message"} />}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -8,6 +8,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { CircleArrowUp02Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { Handle, type NodeProps, Position } from "reactflow";
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface AIGenerateNodeData {
   title: string;
@@ -35,6 +36,7 @@ const labelCls =
   "block mb-1 text-[9px] font-medium text-zinc-500 dark:text-neutral-400 uppercase tracking-wider";
 
 export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
+  const { t } = useLanguage();
   const isEdit = data.isEditMode;
   const contentLabel =
     AI_CONTENT_TYPES.find((c) => c.id === data.contentType)?.label ||
@@ -110,7 +112,7 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
                   data.onNodeDataChange(id, { title: e.target.value })
                 }
                 className={inputCls}
-                placeholder='AI Generation Step'
+                placeholder={t("AI Generation Step")}
               />
             </div>
 
@@ -240,7 +242,7 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
                   data.onNodeDataChange(id, { prompt: e.target.value })
                 }
                 className={cn(inputCls, "min-h-[60px] resize-none")}
-                placeholder='Describe what to generate...'
+                placeholder={t("Describe what to generate...")}
               />
             </div>
             <div>
@@ -268,7 +270,7 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
                     })
                   }
                   className={inputCls}
-                  placeholder='e.g. daily-product-stories'
+                  placeholder={t("e.g. daily-product-stories")}
                 />
               </div>
             )}
@@ -302,8 +304,8 @@ export function AIGenerateNode({ id, data }: NodeProps<AIGenerateNodeData>) {
               {data.dynamicMode && data.dynamicMode !== "static" && (
                 <p className='text-[10px] text-violet-600 dark:text-violet-400'>
                   {data.dynamicMode === "continue_series"
-                    ? "Continues previous installment"
-                    : "Creates a new concept every run"}
+                    ? <LocalizedText text={"Continues previous installment"} />
+                    : <LocalizedText text={"Creates a new concept every run"} />}
                 </p>
               )}
             </div>

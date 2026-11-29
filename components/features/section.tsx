@@ -11,6 +11,7 @@ import {
   IconShoppingBagCheck,
   IconTerminal2,
 } from "@tabler/icons-react";
+import { LocalizedText } from "@/components/localized-text";
 
 export function FeaturesSection() {
   const features = [
@@ -99,11 +100,11 @@ const Feature = ({
       <div className='relative z-10 mb-2 px-10 text-lg font-bold'>
         <div className='absolute inset-y-0 left-0 h-6 w-1 origin-center rounded-tr-full rounded-br-full bg-neutral-300 transition-all duration-200 group-hover/feature:h-8 group-hover/feature:bg-blue-500 dark:bg-neutral-700' />
         <span className='inline-block text-neutral-800 transition duration-200 group-hover/feature:translate-x-2 dark:text-neutral-100'>
-          {title}
+          <LocalizedText text={title} />
         </span>
       </div>
       <p className='relative z-10 max-w-xs px-10 text-sm text-neutral-600 dark:text-neutral-300'>
-        {description}
+        <LocalizedText text={description} />
       </p>
     </div>
   );

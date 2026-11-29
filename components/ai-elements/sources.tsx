@@ -75,7 +75,7 @@ export const Source = ({ href, title, children, ...props }: SourceProps) => (
     {children ?? (
       <>
         <HugeiconsIcon icon={Book01Icon} className='h-4 w-4' />
-        <span className='block font-medium'>{title}</span>
+        <span className='block font-medium'><LocalizedText text={title} /></span>
       </>
     )}
   </a>

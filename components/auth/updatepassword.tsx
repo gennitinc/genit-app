@@ -319,7 +319,7 @@ export function UpdatePasswordComp() {
                   <LocalizedText text={"Updating..."} />
                 </div>
               ) : (
-                "Update Password"
+                <LocalizedText text={"Update Password"} />
               )}
             </Button>
           </form>

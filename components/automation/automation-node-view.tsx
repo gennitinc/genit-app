@@ -106,7 +106,7 @@ export function AutomationNodeView({
           {data.title || meta.label}
         </h3>
         <p className='mt-1 truncate text-[10px] text-zinc-500 capitalize'>
-          {subtitle}
+          <LocalizedText text={subtitle} />
         </p>
       </div>
 

@@ -200,7 +200,7 @@ export function BlogComments({ postId }: BlogCommentsProps) {
                 <span className='text-sm font-semibold text-black dark:text-white'>
                   {comment.userId?.firstName ||
                     comment.userId?.username ||
-                    "User"}
+                    <LocalizedText text={"User"} />}
                 </span>
                 <span className='text-xs text-zinc-500 dark:text-zinc-400'>
                   {formatDistanceToNow(new Date(comment.createdAt), {

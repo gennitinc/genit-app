@@ -9,6 +9,7 @@ import {
   ToastViewport,
 } from "@/components/ui/toast";
 import { useToast } from "@/components/ui/use-toast";
+import { LocalizedText } from "@/components/localized-text";
 
 export function Toaster() {
   const { toasts } = useToast();
@@ -18,8 +19,8 @@ export function Toaster() {
       {toasts.map(({ id, title, description, action, ...props }) => (
         <Toast key={id} {...props}>
           <div className='grid gap-1'>
-            {title && <ToastTitle>{title}</ToastTitle>}
-            {description && <ToastDescription>{description}</ToastDescription>}
+            {title && <ToastTitle><LocalizedText text={title} /></ToastTitle>}
+            {description && <ToastDescription><LocalizedText text={description} /></ToastDescription>}
           </div>
           {action}
           <ToastClose />
