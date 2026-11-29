@@ -402,8 +402,7 @@ export function LandingNavbar() {
 
               {profile ? (
                 <div className='flex items-center gap-2'>
-                  {/* Desktop only: on phones the avatar already leads to the app. */}
-                  <Link
+                                    <Link
                     href={hostHref("/visuals")}
                     className='hidden h-10 items-center justify-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-cyan-500/30 focus-visible:outline-hidden lg:inline-flex'
                   >
@@ -456,27 +455,16 @@ export function LandingNavbar() {
 
           {/* Mobile/Tablet Menu Section */}
           <div className='flex items-center gap-2 lg:hidden'>
-            {currentUser ? (
-              <UserPopOver />
-            ) : (
-              // <div className='flex items-center gap-2'>
-              //   <Link
-              //     className='text-gray-9 [&_svg]:text-gray-9 hover:text-gray-10 focus-visible:ring-gray-a2 relative hidden h-10 items-center justify-center gap-0 rounded-lg border border-transparent bg-transparent px-4 text-sm font-semibold transition duration-200 ease-in-out select-none focus-visible:ring-4 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-70 md:flex'
-              //     data-state='closed'
-              //     href='/signin'
-              //   >
-              //     {t("Sign in")}
-              //   </Link>
-              //   <Link
-              //     className='hover:shadow-button focus-visible:ring-primary/30 relative inline-flex h-10 items-center justify-center gap-0 rounded-lg border border-indigo-400/60 bg-indigo-600 px-4 text-sm font-semibold !text-white shadow-[0_6px_20px_rgba(79,70,229,0.28)] outline-hidden backdrop-blur-[25px] transition-all duration-200 ease-in-out select-none hover:bg-indigo-700 focus-visible:ring-4 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-30'
-              //     href='/signup'
-              //   >
-              //     <span>{t("Start for $0")}</span>
-              //     <ArrowRight className='ml-1 h-4 w-4' />
-              //   </Link>
-              // </div>
-              <div className=''></div>
-            )}
+            {profile ? (
+              <Link
+                href={hostHref("/visuals")}
+                className='inline-flex h-8 items-center justify-center rounded-lg bg-indigo-600 px-3 text-xs font-semibold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-cyan-500/30 focus-visible:outline-hidden'
+              >
+                <span>{t("Switch to app")}</span>
+                <HugeiconsIcon icon={ArrowRight02Icon} className='ml-1 h-3.5 w-3.5' />
+              </Link>
+            ) : null}
+            {currentUser ? <UserPopOver /> : null}
 
             <LanguageSelect
               iconOnly
