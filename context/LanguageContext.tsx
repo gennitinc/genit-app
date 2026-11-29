@@ -13,6 +13,12 @@ import {
 } from "@/lib/i18n";
 import { Loading03Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  LANGUAGE_COOKIE,
+  PENDING_LANGUAGE_COOKIE,
+  readSharedCookie,
+  writeSharedCookie,
+} from "@/lib/domains";
 import { toast } from "sonner";
 import React, {
   createContext,
@@ -33,6 +39,12 @@ type LanguageContextValue = {
   tc: (text: string, context: string) => string;
 };
 
+/** Saves the choice in this browser and in the cookie the site and app share. */
+function remember(language: Language) {
+  window.localStorage.setItem(STORAGE_KEY, language);
+  writeSharedCookie(LANGUAGE_COOKIE, language);
+}
+
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const fallbackLanguageContext: LanguageContextValue = {
@@ -50,19 +62,37 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   // Keep the non-hook translator in step during render so children see it.
   setActiveLanguage(language);
 
+  // The cookie shared by the site and the app comes first, so a choice made
+  // on either host carries over to the other.
   useEffect(() => {
+    const shared = readSharedCookie(LANGUAGE_COOKIE);
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (isLanguage(stored)) setLanguageState(stored);
+    if (isLanguage(shared)) setLanguageState(shared);
+    else if (isLanguage(stored)) setLanguageState(stored);
   }, []);
 
   // The account's language wins (it is shared with the mobile app) and becomes
-  // this browser's saved choice too.
+  // this browser's saved choice too. The exception is a language picked on the
+  // site since the last visit, where the session can't reach the account: it
+  // is newer, so it is saved to the account here.
   useEffect(() => {
-    const preferred = user?.preferences?.language;
+    if (!user) return;
+    const pending = readSharedCookie(PENDING_LANGUAGE_COOKIE);
+    if (isLanguage(pending)) {
+      writeSharedCookie(PENDING_LANGUAGE_COOKIE, null);
+      if (pending !== user.preferences?.language) {
+        remember(pending);
+        setLanguageState(pending);
+        void Promise.resolve(updateUserPreferences({ language: pending })).catch(() => {});
+        return;
+      }
+    }
+    const preferred = user.preferences?.language;
     if (!isLanguage(preferred)) return;
     setLanguageState(preferred);
-    window.localStorage.setItem(STORAGE_KEY, preferred);
-  }, [user?.preferences?.language]);
+    remember(preferred);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.preferences?.language, Boolean(user)]);
 
   // Storage is written only when a language is chosen or adopted from the
   // account, never from the initial "en" render: writing it here would
@@ -97,7 +127,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
             return;
           }
         }
-        window.localStorage.setItem(STORAGE_KEY, nextLanguage);
+        remember(nextLanguage);
+        // Signed out here but signed in to the app (the site can't reach the
+        // session): leave the choice for the app to save to the account.
+        writeSharedCookie(PENDING_LANGUAGE_COOKIE, user ? null : nextLanguage);
         window.location.reload();
       })();
     },

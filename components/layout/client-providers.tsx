@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthenticatedContextProvider } from "@/context/AuthenticatedContext";
 import { ProjectProvider } from "@/context/DesignProject";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { LANGUAGE_COOKIE, readSharedCookie } from "@/lib/domains";
 import MixpanelProvider from "@/provider/MixpanelProver";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -18,7 +19,9 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
   // Google draws its sign-in button itself, so it gets the UI language here.
   // A language change reloads the page, so reading it once is enough.
   const [googleLocale] = useState(() =>
-    typeof window === "undefined" ? undefined : (window.localStorage.getItem("genit-language") ?? undefined)
+    typeof window === "undefined"
+      ? undefined
+      : (readSharedCookie(LANGUAGE_COOKIE) ?? window.localStorage.getItem("genit-language") ?? undefined)
   );
 
   return (

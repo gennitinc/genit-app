@@ -71,6 +71,34 @@ export function clearSignedInProfile() {
   document.cookie = `${SIGNED_IN_PROFILE_COOKIE}=; Max-Age=0${profileCookieAttributes()}`;
 }
 
+/**
+ * The interface language, shared by the site and the app (Domain=.trygenit.com)
+ * so both hosts open in the same one. Each host keeps it in step.
+ */
+export const LANGUAGE_COOKIE = "genit_language";
+/**
+ * A language chosen on the site while the app's session is out of reach.
+ * The app saves it to the account on its next load, then clears it.
+ */
+export const PENDING_LANGUAGE_COOKIE = "genit_language_pending";
+
+export function readSharedCookie(name: string): string | null {
+  if (typeof document === "undefined") return null;
+  const raw = document.cookie
+    .split("; ")
+    .find((part) => part.startsWith(`${name}=`))
+    ?.slice(name.length + 1);
+  return raw ? decodeURIComponent(raw) : null;
+}
+
+export function writeSharedCookie(name: string, value: string | null) {
+  if (typeof document === "undefined") return;
+  document.cookie =
+    value == null
+      ? `${name}=; Max-Age=0${profileCookieAttributes()}`
+      : `${name}=${encodeURIComponent(value)}; Max-Age=${365 * 24 * 60 * 60}${profileCookieAttributes()}`;
+}
+
 const APP_PATHS = [
   "/signin",
   "/signup",
