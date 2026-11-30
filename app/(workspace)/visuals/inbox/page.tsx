@@ -982,6 +982,18 @@ export default function InboxPage() {
   const manageConnections = manageFor
     ? connectionsForIntegration(manageFor, byPlatform)
     : [];
+  // Inbox channels with no account yet, offered in the account picker so
+  // they can be connected from the inbox.
+  const unconnectedIntegrations = inboxIntegrations.filter((integration) => {
+    const status = resolveStatus(
+      integration,
+      connectionsForIntegration(integration, byPlatform),
+      isMetaSurface(integration.platform)
+        ? identityBySurface.has(integration.platform)
+        : false
+    );
+    return status !== "connected" && status !== "partial";
+  });
   const accounts = useMemo(
     () =>
       integrations
@@ -1729,15 +1741,32 @@ export default function InboxPage() {
                   </DropdownMenuRadioItem>
                 ))}
               </DropdownMenuRadioGroup>
-              {!integrationsLoading && accounts.length === 0 && (
+              {!integrationsLoading && unconnectedIntegrations.length > 0 && (
                 <>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild>
-                    <Link href='/plugins'>
-                      <HugeiconsIcon icon={PlusSignIcon} className='mr-2 h-4 w-4' />
-                      <LocalizedText text={"Connect a channel"} />
-                    </Link>
-                  </DropdownMenuItem>
+                  <DropdownMenuLabel className='text-muted-foreground text-xs font-normal'>
+                    <LocalizedText text={"Not connected"} />
+                  </DropdownMenuLabel>
+                  {unconnectedIntegrations.map((integration) => (
+                    <DropdownMenuItem
+                      key={integration.appSlug || integration.platform}
+                      className='cursor-pointer'
+                      onSelect={() => setConnectFor(integration)}
+                    >
+                      <IconSourceView
+                        icon={integration.icon}
+                        className='mr-2 h-4 w-4'
+                      />
+                      <span className='min-w-0 flex-1 truncate'>
+                        {integration.name}
+                      </span>
+                      <HugeiconsIcon
+                        icon={PlusSignIcon}
+                        className='text-muted-foreground h-4 w-4 shrink-0'
+                        aria-label={tUI("Connect")}
+                      />
+                    </DropdownMenuItem>
+                  ))}
                 </>
               )}
             </DropdownMenuContent>

@@ -71,6 +71,7 @@ import { GradientFrame } from "@/utils/gradient-frame";
 import {
   useInfiniteQuery,
   useMutation,
+  useQueries,
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
@@ -283,43 +284,34 @@ function MediaPreview({ post }: { post: DisplayPost }) {
 // Every connected account is read through the same server endpoint; the
 // server picks the platform adapter. Each post is attributed to the
 // connection that fetched it, never to a provider-supplied id, so one
-// account's posts cannot surface under another.
-async function fetchLivePosts(
-  connections: SocialConnection[]
-): Promise<{ posts: DisplayPost[]; failures: LiveFetchFailure[] }> {
-  const results = await Promise.allSettled(
-    connections.map((connection) =>
-      listRemoteSocialPosts(connection._id, 50)
-    )
-  );
-  const failures: LiveFetchFailure[] = [];
-  const posts = results.flatMap((result, index) => {
-    const connection = connections[index];
-    if (result.status === "fulfilled")
-      return result.value.map((post) => ({
-        ...post,
-        remote: true,
-        integration: connection._id,
-        platform: connection.platform,
-        accountName: connection.accountName,
-      }));
-    // Do not make one unavailable provider hide posts from every other
-    // connected account; report which account failed instead.
-    console.error(
-      `[Visuals/Posts] Could not fetch ${connection.platform} posts for ${connection.accountName}:`,
-      result.reason
-    );
-    failures.push({
-      integrationId: connection._id,
+// account's posts cannot surface under another. Accounts are fetched
+// independently so each one's posts appear as soon as it answers.
+async function fetchConnectionPosts(
+  connection: SocialConnection
+): Promise<DisplayPost[]> {
+  try {
+    const posts = await listRemoteSocialPosts(connection._id, 50);
+    return posts.map((post) => ({
+      ...post,
+      remote: true,
+      integration: connection._id,
       platform: connection.platform,
       accountName: connection.accountName,
-      message: errorMessage(result.reason),
-    });
-    return [];
-  });
-  if (!posts.length && failures.length === connections.length && failures[0])
-    throw new Error(failures[0].message);
-  return { posts, failures };
+    }));
+  } catch (error) {
+    console.error(
+      `[Visuals/Posts] Could not fetch ${connection.platform} posts for ${connection.accountName}:`,
+      error
+    );
+    throw error;
+  }
+}
+
+// When the post went live. Platform posts carry it in createdAt; Genit's
+// own records set publishedAt.
+function postTime(post: DisplayPost) {
+  const time = Date.parse(post.publishedAt || post.createdAt || "");
+  return Number.isNaN(time) ? 0 : time;
 }
 
 function mergeMetrics(
@@ -419,18 +411,42 @@ export default function PostsPage() {
         : undefined,
     enabled: Boolean(orgId),
   });
-  const liveQuery = useQuery({
-    queryKey: [
-      "connected-social-posts",
-      orgId || "none",
-      ...liveConnections.map(
-        (item) => `${item._id}:${item.accountId}:${item.updatedAt}`
-      ),
-    ],
-    queryFn: () => fetchLivePosts(liveConnections),
-    enabled: Boolean(orgId && liveConnections.length > 0),
-    staleTime: 60_000,
+  const liveQueries = useQueries({
+    queries: liveConnections.map((connection) => ({
+      queryKey: [
+        "connected-social-posts",
+        orgId || "none",
+        connection._id,
+        connection.accountId,
+        connection.updatedAt,
+      ],
+      queryFn: () => fetchConnectionPosts(connection),
+      enabled: Boolean(orgId),
+      staleTime: 60_000,
+    })),
   });
+  const livePosts = liveQueries.flatMap((query) => query.data || []);
+  // One unavailable provider must not hide posts from the other accounts;
+  // report which account failed instead.
+  const liveFailures: LiveFetchFailure[] = liveQueries.flatMap(
+    (query, index) =>
+      query.isError
+        ? [
+            {
+              integrationId: liveConnections[index]._id,
+              platform: liveConnections[index].platform,
+              accountName: liveConnections[index].accountName,
+              message: errorMessage(query.error),
+            },
+          ]
+        : []
+  );
+  const livePending = liveQueries.some((query) => query.isLoading);
+  const liveFetching = liveQueries.some((query) => query.isFetching);
+  const liveAllFailed =
+    liveQueries.length > 0 && liveQueries.every((query) => query.isError);
+  const refetchLive = () =>
+    Promise.all(liveQueries.map((query) => query.refetch()));
   const analyticsQuery = useQuery({
     queryKey: [
       "post-analytics",
@@ -475,9 +491,9 @@ export default function PostsPage() {
   const drafts = workspacePosts.filter(
     (post) => post.status !== "published" && post.status !== "scheduled"
   );
-  const live = useMemo(() => {
+  const live = (() => {
     const combined: DisplayPost[] = [
-      ...(liveQuery.data?.posts || []).filter((post) =>
+      ...livePosts.filter((post) =>
         activeConnectionIds.has(String(post.integration))
       ),
       ...workspacePosts.filter(
@@ -487,7 +503,7 @@ export default function PostsPage() {
           activeConnectionIds.has(String(post.integration))
       ),
     ];
-    return combined.filter(
+    const unique = combined.filter(
       (post, index) =>
         combined.findIndex((candidate) =>
           post.externalId && candidate.externalId
@@ -498,7 +514,10 @@ export default function PostsPage() {
             : post._id === candidate._id
         ) === index
     );
-  }, [activeConnectionIds, liveQuery.data, workspacePosts]);
+    // One timeline across every platform, newest first, rather than one
+    // platform's posts followed by the next.
+    return unique.sort((a, b) => postTime(b) - postTime(a));
+  })();
   const viewPosts: DisplayPost[] =
     view === "live" ? live : view === "scheduled" ? scheduled : drafts;
   const visible: DisplayPost[] = viewPosts.filter((post) => {
@@ -745,10 +764,12 @@ export default function PostsPage() {
     });
     setEditorOpen(true);
   }
+  // Show posts as soon as any source has some; only block an empty list.
   const loading =
     integrationsLoading ||
-    postsQuery.isLoading ||
-    (view === "live" && (connectionsQuery.isLoading || liveQuery.isLoading));
+    (visible.length === 0 &&
+      (postsQuery.isLoading ||
+        (view === "live" && (connectionsQuery.isLoading || livePending))));
   // Provider analytics can omit counts the post list already returned.
   const detailMetrics = analyticsQuery.data
     ? mergeMetrics(analyticsQuery.data, detailPost?.metrics)
@@ -939,10 +960,10 @@ export default function PostsPage() {
                 variant='outline'
                 size='icon'
                 className='h-10 w-10 shrink-0 rounded-xl border-zinc-200 bg-white text-zinc-700 transition-[background-color,transform] duration-150 hover:bg-zinc-100 active:scale-[0.96] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/10'
-                onClick={() => liveQuery.refetch()}
+                onClick={() => refetchLive()}
                 aria-label={tUI("Refresh live posts")}
               >
-                {liveQuery.isFetching ? (
+                {liveFetching ? (
                   <div className=''>
                     <LoadingFileLoader />{" "}
                   </div>
@@ -956,9 +977,9 @@ export default function PostsPage() {
           </div>
         </div>
 
-        {view === "live" && Boolean(liveQuery.data?.failures.length) && (
+        {view === "live" && liveFailures.length > 0 && (
           <div className='mx-4 mt-4 space-y-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 md:mx-5 dark:text-amber-200'>
-            {liveQuery.data?.failures.map((failure) => (
+            {liveFailures.map((failure) => (
               <p key={failure.integrationId}>
                 <span className='font-medium'>
                   {LABEL[failure.platform] || failure.platform} ·{" "}
@@ -996,10 +1017,9 @@ export default function PostsPage() {
                 ? <LocalizedText text={"Create a draft here, or generate content in chat and it will appear automatically."} />
                 : view === "scheduled"
                   ? <LocalizedText text={"Choose Scheduled while creating or editing a post to place it here."} />
-                  : liveQuery.isError
-                    ? liveQuery.error instanceof Error
-                      ? liveQuery.error.message
-                      : <LocalizedText text={"Could not load posts from the connected accounts."} />
+                  : liveAllFailed
+                    ? liveFailures[0]?.message ||
+                      <LocalizedText text={"Could not load posts from the connected accounts."} />
                     : connected.length
                       ? <LocalizedText text={"No published posts were returned by the connected accounts."} />
                       : <LocalizedText text={"Connect a social account to bring its live posts into this workspace."} />}
