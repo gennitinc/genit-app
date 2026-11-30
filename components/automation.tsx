@@ -1539,26 +1539,17 @@ export default function AutomationWorkflow({
           {/* Auto-save indicator */}
           <div className='bg-border h-5 w-px' />
           {workflowReady !== null && (
-            <div
+            <span
               className={cn(
-                "flex items-center gap-1 rounded px-1.5 py-1 text-[10px] font-medium",
-                workflowReady
-                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                  : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                "h-2 w-2 rounded-full",
+                workflowReady ? "bg-green-400" : "bg-yellow-400"
               )}
               title={
                 workflowReady
                   ? "All fields and connections are verified; this workflow can run"
                   : "Saved as a draft; complete the highlighted configuration before it can run"
               }
-            >
-              {workflowReady ? (
-                <HugeiconsIcon icon={Tick02Icon} className='h-3 w-3 rounded-full' />
-              ) : (
-                <HugeiconsIcon icon={Alert02Icon} className='h-3 w-3 rounded-full' />
-              )}
-              {workflowReady ? "" : ""}
-            </div>
+            />
           )}
           {validationCount > 0 && (
             <div
