@@ -1,4 +1,6 @@
 import { marketingCapabilities } from "@/lib/marketing-capabilities";
+import { freeToolComparisons, freeToolUseCases } from "@/lib/free-tools/content";
+import { freeTools } from "@/lib/free-tools/tools";
 import { useCases } from "@/lib/use-cases";
 import { apiResponse } from "@/utils/apiResponse";
 import type { MetadataRoute } from "next";
@@ -22,6 +24,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/docs",
     ...marketingCapabilities.map(({ slug }) => `/platform/${slug}`),
     ...useCases.map(({ slug }) => `/use-cases/${slug}`),
+    "/tools",
+    "/tools/use-cases",
+    "/tools/compare",
+    "/tools/changelog",
+    ...freeTools.map(({ slug }) => `/tools/${slug}`),
+    ...freeToolUseCases.map(({ slug }) => `/tools/use-cases/${slug}`),
+    ...freeToolComparisons.map(({ slug }) => `/tools/compare/${slug}`),
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
@@ -30,7 +39,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority:
       route === ""
         ? 1
-        : route.startsWith("/platform") || route.startsWith("/use-cases")
+        : route.startsWith("/platform") ||
+            route.startsWith("/use-cases") ||
+            route.startsWith("/tools")
           ? 0.9
           : 0.7,
   }));

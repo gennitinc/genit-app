@@ -28,3 +28,87 @@ Genit is not only an AI media designer. Image, video, copy, document, presentati
 ## Product boundaries
 
 Actions available through an integration depend on the connected provider, account permissions, API availability, and user approval settings. Genit keeps users in control of consequential external actions.
+
+## Free tools (no sign-up, no AI credits)
+
+Genit offers 50 free tools at https://trygenit.com/tools. Image, video and PDF tools run in the browser, so files never leave the user's device. Every tool is free with no watermark and no account.
+
+### Image tools
+
+- [Social Image Resizer](https://trygenit.com/tools/social-image-resizer): Resize any image to the exact size for Instagram, TikTok, LinkedIn, X, Facebook, YouTube and Pinterest in one click. Free, no sign-up.
+- [Background Remover](https://trygenit.com/tools/background-remover): Remove the background from any photo in seconds and download a transparent PNG. Runs privately in your browser, free and without watermarks.
+- [Image Compressor](https://trygenit.com/tools/image-compressor): Make JPG, PNG and WebP images smaller without visible quality loss. Batch compress in your browser, no upload, no sign-up.
+- [Image Converter](https://trygenit.com/tools/image-converter): Convert HEIC to JPG, PNG to JPG, WebP to PNG and more. Free image format converter that works in your browser with batch support.
+- [Image Cropper](https://trygenit.com/tools/image-cropper): Crop any image to a square, 4:5, 16:9, 9:16 or circle. Perfect profile pictures for every platform, free in your browser.
+- [Image Watermark](https://trygenit.com/tools/watermark-image): Add a text or logo watermark to your images. Choose position, size, opacity or tile it across the photo. Free, private, no sign-up.
+- [Quote Card Maker](https://trygenit.com/tools/quote-card-maker): Turn a quote, tip or testimonial into a clean social graphic. Pick a style and size, add your name, and download a PNG. Free.
+- [Carousel Splitter](https://trygenit.com/tools/carousel-splitter): Cut one wide image into 2–10 seamless carousel slides for Instagram or LinkedIn. Square or 4:5 slides, free and in your browser.
+- [Instagram Grid Maker](https://trygenit.com/tools/instagram-grid-maker): Cut one image into a 3×1, 3×2 or 3×3 Instagram grid. Tiles are numbered in the order to post them. Free, no upload.
+- [Meme Generator](https://trygenit.com/tools/meme-generator): Make a meme from any image with classic top and bottom text or a caption bar. No watermark, no sign-up.
+- [Mockup Generator](https://trygenit.com/tools/mockup-generator): Place a screenshot in a phone, laptop, tablet or browser window mockup. Choose a background and download a PNG. Free.
+
+### Design and brand
+
+- [YouTube Thumbnail Maker](https://trygenit.com/tools/youtube-thumbnail-maker): Design a 1280×720 YouTube thumbnail with bold text, outlines and a background image. Templates included, free download.
+- [Color Palette Extractor](https://trygenit.com/tools/color-palette-from-image): Upload an image and get its main colors as HEX, RGB and HSL. Copy codes or export CSS variables. Free palette generator.
+- [QR Code Generator](https://trygenit.com/tools/qr-code-generator): Create a QR code for a link, WiFi, email, phone or text. Add colors and your logo, download PNG or SVG. Free and never expires.
+- [YouTube Thumbnail Downloader](https://trygenit.com/tools/youtube-thumbnail-downloader): Paste a YouTube or Shorts link to view and download its thumbnail in every available resolution, up to 1280×720. Free.
+
+### Video and audio
+
+- [Video Compressor](https://trygenit.com/tools/video-compressor): Make videos smaller for WhatsApp, email and social media. Free video compressor that runs in your browser, no upload, no watermark.
+- [Video Resizer](https://trygenit.com/tools/video-resizer): Convert landscape video to 9:16, 1:1 or 4:5 with a blurred background or crop. Free video resizer for social media, in your browser.
+- [Video Trimmer](https://trygenit.com/tools/video-trimmer): Cut the start and end of a video or keep just one part. Fast, free video trimmer that works in your browser without uploading.
+- [Video to GIF](https://trygenit.com/tools/video-to-gif): Turn any video clip into a high-quality GIF. Choose the start, length, width and frame rate. Free, private, no watermark.
+- [Video to MP3](https://trygenit.com/tools/video-to-mp3): Pull the audio out of any video file and save it as MP3. Choose the quality. Free and private: your video never leaves your device.
+- [Add Text to Video](https://trygenit.com/tools/add-text-to-video): Put a title, caption, handle or logo on your video. Choose position, size and colors. Free, in your browser, no watermark.
+- [Text to Speech](https://trygenit.com/tools/text-to-speech): Listen to any text read aloud with the voices on your device. Pick a voice, speed and pitch. Free, unlimited, no sign-up.
+
+### PDF tools
+
+- [Merge PDF](https://trygenit.com/tools/merge-pdf): Combine several PDFs into one file in the order you choose. Free, no upload, no watermark, no sign-up.
+- [Split PDF](https://trygenit.com/tools/split-pdf): Extract pages or page ranges from a PDF, or split every page into its own file. Free and private, in your browser.
+- [Rotate and Organize PDF](https://trygenit.com/tools/organize-pdf): See every page of your PDF, then rotate, delete or reorder pages and save a new file. Free, private, no sign-up.
+- [JPG to PDF](https://trygenit.com/tools/jpg-to-pdf): Turn photos and screenshots into a single PDF. Choose page size, orientation and margins. Free and private.
+- [PDF to JPG](https://trygenit.com/tools/pdf-to-jpg): Save every page of a PDF as a high-quality JPG or PNG image. Choose resolution, download as ZIP. Free, no upload.
+- [Sign PDF](https://trygenit.com/tools/sign-pdf): Draw or type your signature and place it on any page of a PDF. Free, private, no account and no upload.
+- [PDF Watermark and Page Numbers](https://trygenit.com/tools/watermark-pdf): Stamp text like CONFIDENTIAL or DRAFT across your PDF and add page numbers. Free, private, in your browser.
+- [Compress PDF](https://trygenit.com/tools/compress-pdf): Shrink large, image-heavy PDFs for email and uploads. Choose the compression level. Free, no upload, no watermark.
+- [PDF to Word](https://trygenit.com/tools/pdf-to-word): Turn a text-based PDF into an editable Word document. Paragraphs and headings are kept. Free, no upload, no sign-up.
+
+### Text and captions
+
+- [Fancy Font Generator](https://trygenit.com/tools/fancy-font-generator): Type once and copy your text in 𝐛𝐨𝐥𝐝, 𝘪𝘵𝘢𝘭𝘪𝘤, 𝓈𝒸𝓇𝒾𝓅𝓉, 𝔤𝔬𝔱𝔥𝔦𝔠 and 25+ styles. Works in Instagram, TikTok, X and LinkedIn.
+- [LinkedIn Text Formatter](https://trygenit.com/tools/linkedin-text-formatter): Format LinkedIn posts with bold, italic, underline and bullet points. Preview the 'see more' cut and copy. Free.
+- [Instagram Line Break Generator](https://trygenit.com/tools/instagram-line-break): Keep the spaces and empty lines in your Instagram captions and bios. Paste, convert and copy. Free.
+- [Social Media Character Counter](https://trygenit.com/tools/character-counter): Count characters, words and hashtags against the limits for X, Instagram, LinkedIn, TikTok, YouTube, Facebook, Threads and more.
+- [Headline Analyzer](https://trygenit.com/tools/headline-analyzer): Score your blog title, email headline or YouTube title for length, power words, emotion and clarity, with tips to improve it.
+- [Email Subject Line Tester](https://trygenit.com/tools/email-subject-line-tester): Test your email subject line for length, spam trigger words, personalization and mobile cut-off. Free score with tips.
+
+### Links and profiles
+
+- [UTM Builder](https://trygenit.com/tools/utm-builder): Build UTM-tagged links for Google Analytics to track which posts, ads and emails bring visitors. Presets for every channel.
+- [Link in Bio](https://trygenit.com/tools/link-in-bio): Create a link-in-bio page with your photo, links and colors. Share it instantly or download the HTML. Free, no account.
+- [WhatsApp Link Generator](https://trygenit.com/tools/whatsapp-link-generator): Create a wa.me link and QR code that opens a WhatsApp chat with your number and a pre-filled message. Free.
+- [Email Signature Generator](https://trygenit.com/tools/email-signature-generator): Create a professional email signature for Gmail, Outlook and Apple Mail with photo, links and social icons. Copy and paste.
+- [Open Graph Checker](https://trygenit.com/tools/open-graph-checker): See how your link will look when shared on Facebook, LinkedIn, X, WhatsApp and Slack. Check Open Graph and Twitter Card tags.
+- [Website SEO Checker](https://trygenit.com/tools/seo-checker): Check any page's title, meta description, headings, images, links, canonical and mobile setup. Instant on-page SEO score.
+
+### Calculators
+
+- [Engagement Rate Calculator](https://trygenit.com/tools/engagement-rate-calculator): Calculate engagement rate by followers, reach or impressions for Instagram, TikTok, LinkedIn, X, Facebook and YouTube.
+- [Influencer Rate Calculator](https://trygenit.com/tools/influencer-rate-calculator): Estimate what to charge, or pay, for a sponsored post, Reel, TikTok or YouTube video from followers, engagement and deliverables.
+- [ROAS and ROI Calculator](https://trygenit.com/tools/roas-calculator): Calculate return on ad spend, ROI, profit and break-even ROAS for any campaign. Free marketing calculator with formulas.
+- [CPM, CPC and CPA Calculator](https://trygenit.com/tools/ad-cost-calculator): Enter any two of cost, impressions, clicks and conversions to calculate CPM, CPC, CTR, CPA and conversion rate.
+- [YouTube and TikTok Earnings Calculator](https://trygenit.com/tools/youtube-money-calculator): Estimate how much a YouTube channel, Shorts or TikTok account earns from views, by niche and region. Editable RPM.
+
+### Planners
+
+- [Content Calendar](https://trygenit.com/tools/content-calendar): Plan posts on a monthly calendar by platform and status. Saved in your browser, export to CSV or print. Free template.
+- [Best Time to Post and Social Media Holidays](https://trygenit.com/tools/best-time-to-post): Starting windows for when to post on each platform, converted to your time zone, plus a calendar of social media holidays.
+
+### Guides
+
+- [Free tools by use case](https://trygenit.com/tools/use-cases)
+- [Comparisons with alternatives](https://trygenit.com/tools/compare)
+- [Free tools changelog](https://trygenit.com/tools/changelog)

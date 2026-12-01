@@ -184,6 +184,7 @@ export function LandingNavbar() {
     // { name: t("Apps"), href: "/apps" },
     // { name: "Video & Image Gen", href: "/inspire/create?mode=ai-video-gen" },
     // { name: t("Community"), href: "/community" },
+    { name: t("Free tools"), href: "/tools" },
     { name: t("Blog"), href: "/blog" },
     { name: t("History"), href: currentUser ? "/chat/history" : "/signin" },
     {

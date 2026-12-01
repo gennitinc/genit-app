@@ -137,6 +137,7 @@ const SITE_PATHS = [
   "/creators-program",
   "/creator",
   "/plugin/removal-instructions",
+  "/tools",
 ];
 
 /** Shown on the site when signed out, in the app when signed in. */

@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useLanguage } from "@/context/LanguageContext";
 import { hostHref } from "@/lib/domains";
+import { freeToolNav } from "@/lib/free-tools/nav";
 import { cn } from "@/lib/utils";
 import { ComputerIcon, MoonIcon, Sun01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -683,6 +684,14 @@ export function LandingFooter() {
                   <li>
                     <Link
                       className='text-muted-foreground hover:text-foreground text-sm transition-colors'
+                      href={hostHref("/tools")}
+                    >
+                      {t("Free tools")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      className='text-muted-foreground hover:text-foreground text-sm transition-colors'
                       href={hostHref("/docs")}
                     >
                       {t("Documentation")}
@@ -740,6 +749,42 @@ export function LandingFooter() {
               </div>
             </div>
           </div>
+          <nav
+            aria-label={t("Free tools")}
+            className='border-border mt-12 border-t pt-10'
+          >
+            <h4 className='text-foreground mb-6 font-semibold'>
+              <Link href={hostHref("/tools")} className='hover:underline'>
+                {t("Free tools")}
+              </Link>
+            </h4>
+            <div className='grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-4'>
+              {freeToolNav.map((category) => (
+                <div key={category.slug}>
+                  <h5 className='text-foreground mb-3 text-sm font-medium'>
+                    <Link
+                      href={hostHref(`/tools#${category.slug}`)}
+                      className='hover:underline'
+                    >
+                      {t(category.name)}
+                    </Link>
+                  </h5>
+                  <ul className='space-y-2'>
+                    {category.tools.map((tool) => (
+                      <li key={tool.slug}>
+                        <Link
+                          href={hostHref(`/tools/${tool.slug}`)}
+                          className='text-muted-foreground hover:text-foreground text-sm transition-colors'
+                        >
+                          {t(tool.name)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </nav>
           <div className='border-border mt-10 flex flex-col items-start justify-between border-t pt-4 lg:flex-row lg:items-center'>
             <div className='flex items-center gap-2 py-2'>
               <span className='text-muted-foreground text-sm font-medium'>

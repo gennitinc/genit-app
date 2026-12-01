@@ -277,12 +277,17 @@ for (const filename of files) {
 }
 
 // Content modules whose every prose string is page copy.
-const contentModules = ["lib/use-cases.ts", "lib/marketing-capabilities.ts"];
+const contentModules = [
+  "lib/use-cases.ts",
+  "lib/marketing-capabilities.ts",
+  "lib/free-tools/tools.ts",
+  "lib/free-tools/content.ts",
+];
 for (const filename of contentModules) {
   const source = await fs.readFile(path.join(root, filename), "utf8");
   const file = ts.createSourceFile(filename, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   const visit = (node) => {
-    if (ts.isPropertyAssignment(node) && ["slug", "appHref", "related"].includes(node.name.getText(file))) return;
+    if (ts.isPropertyAssignment(node) && ["slug", "appHref", "related", "href", "tools", "keywords", "category", "runsOn", "type", "date", "version"].includes(node.name.getText(file))) return;
     const text = literalText(node);
     if (looksLikeCopy(text) && /^[A-Z0-9"“]/.test(text)) keys.add(text);
     ts.forEachChild(node, visit);
