@@ -1,5 +1,10 @@
 import { marketingCapabilities } from "@/lib/marketing-capabilities";
-import { freeToolComparisons, freeToolUseCases } from "@/lib/free-tools/content";
+import {
+  comparisonsReviewedOn,
+  freeToolChangelog,
+  freeToolComparisons,
+  freeToolUseCases,
+} from "@/lib/free-tools/content";
 import { freeTools } from "@/lib/free-tools/tools";
 import { useCases } from "@/lib/use-cases";
 import { apiResponse } from "@/utils/apiResponse";
@@ -33,8 +38,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...freeToolComparisons.map(({ slug }) => `/tools/compare/${slug}`),
   ];
 
+  // Free tools pages change with each changelog release; comparisons when
+  // they were last reviewed.
+  const toolsUpdated = new Date(freeToolChangelog[0].date);
+  const lastModifiedFor = (route: string) =>
+    route.startsWith("/tools/compare")
+      ? new Date(comparisonsReviewedOn)
+      : route.startsWith("/tools")
+        ? toolsUpdated
+        : undefined;
+
   const sitemapEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
+    lastModified: lastModifiedFor(route),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority:
       route === ""

@@ -21,7 +21,7 @@ import { notFound } from "next/navigation";
 export function freeToolMetadata(slug: string): Metadata {
   const tool = getFreeTool(slug);
   if (!tool) return {};
-  const title = `${tool.title} | Free, No Sign-up | Genit`;
+  const title = `${tool.title} | Genit`;
   return {
     title,
     description: tool.description,

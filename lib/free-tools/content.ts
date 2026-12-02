@@ -86,7 +86,7 @@ export const freeToolUseCases: FreeToolUseCase[] = [
   {
     slug: "ecommerce-sellers",
     name: "E-commerce sellers",
-    title: "Free product photo and marketing tools for online stores",
+    title: "Free product photo tools for online stores",
     description: "Remove backgrounds, compress product photos, convert HEIC, make mockups and calculate ROAS, free for Shopify, Etsy and Amazon sellers.",
     intro: "Clean product images and profitable ads decide whether a store grows. Remove backgrounds, compress photos for fast pages, convert iPhone pictures and check your ads are profitable.",
     tools: ["background-remover", "image-compressor", "image-converter", "mockup-generator", "watermark-image", "roas-calculator", "qr-code-generator", "utm-builder"],
@@ -103,7 +103,7 @@ export const freeToolUseCases: FreeToolUseCase[] = [
   {
     slug: "students-and-office",
     name: "Students and office work",
-    title: "Free PDF and document tools for students and office work",
+    title: "Free PDF tools for students and office work",
     description: "Merge, split, compress, sign and convert PDFs to Word or images, free and without uploading your documents.",
     intro: "Assignments, contracts and forms always seem to need one more PDF step. Merge, split, compress, sign and convert files privately in your browser, without uploading anything.",
     tools: ["merge-pdf", "split-pdf", "compress-pdf", "pdf-to-word", "jpg-to-pdf", "pdf-to-jpg", "sign-pdf", "organize-pdf"],
@@ -171,6 +171,8 @@ export type FreeToolComparison = {
 };
 
 export const comparisonsReviewed = "December 2026";
+/** Same date for machines (sitemap, structured data). Update both together. */
+export const comparisonsReviewedOn = "2026-12-01";
 
 export const freeToolComparisons: FreeToolComparison[] = [
   {

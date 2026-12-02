@@ -1,14 +1,7 @@
 import { LocalizedText } from "@/components/localized-text";
-import {
-  Faq,
-  FreeToolsNav,
-  JsonLd,
-  PageShell,
-  SITE,
-  Section,
-  breadcrumbSchema,
-  faqSchema,
-} from "@/components/free-tools/page-parts";
+import { Faq, JsonLd, SITE, breadcrumbSchema, faqSchema } from "@/components/free-tools/page-parts";
+import { LandingFooter } from "@/components/landing/landing-footer";
+import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { ToolDirectory } from "@/components/free-tools/tool-directory";
 import { freeToolComparisons, freeToolUseCases } from "@/lib/free-tools/content";
 import { freeTools } from "@/lib/free-tools/tools";
@@ -78,70 +71,104 @@ export default function FreeToolsPage() {
   };
 
   return (
-    <PageShell>
+    <div className='min-h-screen w-full bg-white dark:bg-black'>
       <JsonLd data={structuredData} />
-      <section className='max-w-3xl'>
-        <p className='text-sm font-medium text-neutral-500'>
-          <LocalizedText text={"Genit Free Tools"} />
-        </p>
-        <h1 className='mt-3 text-3xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-white'>
-          <LocalizedText text={"50 free tools for marketers and creators"} />
-        </h1>
-        <p className='mt-5 text-base leading-8 text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400'>
-          <LocalizedText text={"Resize, compress, convert, sign, format, track and plan. Every tool is free, needs no sign-up, adds no watermark and runs in your browser, so your files stay on your device."} />
-        </p>
-        <ul className='mt-6 flex flex-wrap gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300'>
-          {["No sign-up", "No watermark", "No daily limit", "Files stay on your device", "English, Spanish and French"].map((badge) => (
-            <li key={badge} className='rounded-full border border-neutral-300 px-3 py-1 dark:border-neutral-700'>
-              <LocalizedText text={badge} />
-            </li>
-          ))}
-        </ul>
-        <div className='mt-8'>
-          <FreeToolsNav current='tools' />
-        </div>
-      </section>
-
-      <div className='mt-14'>
-        <ToolDirectory />
-      </div>
-
-      <Section title='Free tools by use case'>
-        <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
-          {freeToolUseCases.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/tools/use-cases/${item.slug}`}
-              className='rounded-2xl border border-neutral-200 p-5 transition-colors hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900'
-            >
-              <p className='font-semibold text-neutral-950 dark:text-white'>
-                <LocalizedText text={item.name} />
+      <LandingNavbar />
+      <main className='w-full overflow-x-clip px-2 md:px-4'>
+        <section className='relative z-10'>
+          <div className='mx-auto max-w-4xl px-4 pt-12 pb-20 sm:px-6 lg:px-8'>
+            <div className='mb-10 text-left'>
+              <div className='flex flex-wrap items-center gap-3'>
+                <h1 className='text-foreground text-3xl font-bold tracking-tight sm:text-4xl'>
+                  <LocalizedText text={"Free marketing tools"} />
+                </h1>
+                <span className='border-border bg-muted/60 text-muted-foreground rounded-full border px-2.5 py-1 text-xs font-medium tabular-nums'>
+                  {freeTools.length} <LocalizedText text={"tools"} />
+                </span>
+              </div>
+              <p className='mt-2 text-sm text-zinc-500 sm:text-base dark:text-zinc-400'>
+                <LocalizedText text={"Resize, compress, convert, sign, format, track and plan. Free, no sign-up, no watermark, and your files stay on your device."} />
               </p>
-              <p className='mt-1 text-xs text-neutral-500'>
-                {item.tools.length} <LocalizedText text={"tools"} />
+            </div>
+
+            <ToolDirectory />
+
+            <section className='mt-16'>
+              <div className='mb-4'>
+                <h2 className='text-foreground text-lg font-semibold tracking-tight'>
+                  <LocalizedText text={"Use cases"} />
+                </h2>
+                <p className='text-muted-foreground mt-0.5 text-xs'>
+                  <LocalizedText text={"Free tool kits for your kind of work"} />
+                </p>
+              </div>
+              <div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4'>
+                {freeToolUseCases.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/tools/use-cases/${item.slug}`}
+                    className='group border-border bg-background rounded-lg border p-4 transition-all hover:-translate-y-0.5 hover:shadow-sm'
+                  >
+                    <h3 className='text-foreground text-sm font-semibold'>
+                      <LocalizedText text={item.name} />
+                    </h3>
+                    <p className='text-muted-foreground mt-1 text-xs'>
+                      {item.tools.length} <LocalizedText text={"tools"} />
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section className='mt-12'>
+              <div className='mb-4'>
+                <h2 className='text-foreground text-lg font-semibold tracking-tight'>
+                  <LocalizedText text={"Comparisons"} />
+                </h2>
+                <p className='text-muted-foreground mt-0.5 text-xs'>
+                  <LocalizedText text={"How Genit compares with popular alternatives"} />
+                </p>
+              </div>
+              <div className='flex flex-wrap gap-2'>
+                {freeToolComparisons.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/tools/compare/${item.slug}`}
+                    className='rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 sm:text-sm dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900/60 dark:hover:text-zinc-200'
+                  >
+                    Genit vs {item.competitor}
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section className='mt-12'>
+              <h2 className='text-foreground mb-2 text-lg font-semibold tracking-tight'>
+                <LocalizedText text={"Questions"} />
+              </h2>
+              <Faq items={hubFaq} />
+            </section>
+
+            <div className='mt-12 text-center'>
+              <p className='text-muted-foreground mb-4 text-sm'>
+                <LocalizedText text={"Need another tool?"} />
               </p>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <Section title='How Genit compares'>
-        <div className='flex flex-wrap gap-2'>
-          {freeToolComparisons.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/tools/compare/${item.slug}`}
-              className='rounded-full border border-neutral-300 px-4 py-1.5 text-sm text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-900'
-            >
-              Genit vs {item.competitor}
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <Section title='Questions'>
-        <Faq items={hubFaq} />
-      </Section>
-    </PageShell>
+              <Link
+                href='/feedback'
+                className='border-border bg-card/60 text-foreground hover:bg-accent inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10'
+              >
+                <LocalizedText text={"Suggest a tool"} />
+              </Link>
+              <p className='text-muted-foreground mt-6 text-xs'>
+                <Link href='/tools/changelog' className='text-foreground underline-offset-4 hover:underline'>
+                  <LocalizedText text={"What's new in free tools"} />
+                </Link>
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <LandingFooter />
+    </div>
   );
 }

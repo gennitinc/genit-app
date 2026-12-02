@@ -1,6 +1,6 @@
 import { LocalizedText } from "@/components/localized-text";
 import { Crumbs, JsonLd, PageShell, PrimaryLink, Section, ToolGrid, breadcrumbSchema, faqSchema, Faq } from "@/components/free-tools/page-parts";
-import { comparisonsReviewed, freeToolComparisons, getFreeToolComparison } from "@/lib/free-tools/content";
+import { comparisonsReviewed, comparisonsReviewedOn, freeToolComparisons, getFreeToolComparison } from "@/lib/free-tools/content";
 import { getFreeTool } from "@/lib/free-tools/tools";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,7 +10,7 @@ export function comparisonMetadata(slug: string): Metadata {
   const item = getFreeToolComparison(slug);
   if (!item) return {};
   return {
-    title: `${item.title} (${comparisonsReviewed})`,
+    title: item.title,
     description: item.description,
     alternates: { canonical: `/tools/compare/${slug}` },
     openGraph: { title: item.title, description: item.description, url: `/tools/compare/${slug}`, type: "article" },
@@ -38,7 +38,7 @@ export function ComparisonPage({ slug }: { slug: string }) {
               { name: "Comparisons", path: "/tools/compare" },
               { name: item.title, path: `/tools/compare/${slug}` },
             ]),
-            { "@type": "Article", headline: item.title, description: item.description, dateModified: "2026-12-01", author: { "@id": "https://trygenit.com/#organization" }, publisher: { "@id": "https://trygenit.com/#organization" } },
+            { "@type": "Article", headline: item.title, description: item.description, dateModified: comparisonsReviewedOn, author: { "@id": "https://trygenit.com/#organization" }, publisher: { "@id": "https://trygenit.com/#organization" } },
             faqSchema(faq),
           ],
         }}
