@@ -3,6 +3,8 @@ import { Faq, JsonLd, SITE, breadcrumbSchema, faqSchema } from "@/components/fre
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingNavbar } from "@/components/landing/landing-navbar";
 import { ToolDirectory } from "@/components/free-tools/tool-directory";
+import { ListGrid, ListRow } from "@/components/free-tools/list-parts";
+import { fallbackToolIcon, toolIconColor, useCaseIcons } from "@/components/free-tools/tool-icons";
 import { freeToolComparisons, freeToolUseCases } from "@/lib/free-tools/content";
 import { freeTools } from "@/lib/free-tools/tools";
 import type { Metadata } from "next";
@@ -102,22 +104,19 @@ export default function FreeToolsPage() {
                   <LocalizedText text={"Free tool kits for your kind of work"} />
                 </p>
               </div>
-              <div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4'>
-                {freeToolUseCases.map((item) => (
-                  <Link
+              <ListGrid>
+                {freeToolUseCases.map((item, i) => (
+                  <ListRow
                     key={item.slug}
                     href={`/tools/use-cases/${item.slug}`}
-                    className='group border-border bg-background rounded-lg border p-4 transition-all hover:-translate-y-0.5 hover:shadow-sm'
-                  >
-                    <h3 className='text-foreground text-sm font-semibold'>
-                      <LocalizedText text={item.name} />
-                    </h3>
-                    <p className='text-muted-foreground mt-1 text-xs'>
-                      {item.tools.length} <LocalizedText text={"tools"} />
-                    </p>
-                  </Link>
+                    icon={useCaseIcons[item.slug] ?? fallbackToolIcon}
+                    color={toolIconColor(i)}
+                    title={item.name}
+                    description={item.description}
+                    action='View'
+                  />
                 ))}
-              </div>
+              </ListGrid>
             </section>
 
             <section className='mt-12'>

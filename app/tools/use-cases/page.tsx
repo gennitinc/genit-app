@@ -1,5 +1,7 @@
 import { LocalizedText } from "@/components/localized-text";
-import { Crumbs, FreeToolsNav, JsonLd, PageShell, SITE, breadcrumbSchema } from "@/components/free-tools/page-parts";
+import { ListGrid, ListPageHeader, ListPageShell, ListRow, ListSection } from "@/components/free-tools/list-parts";
+import { Crumbs, JsonLd, SITE, breadcrumbSchema } from "@/components/free-tools/page-parts";
+import { fallbackToolIcon, toolIconColor, useCaseIcons } from "@/components/free-tools/tool-icons";
 import { freeToolUseCases } from "@/lib/free-tools/content";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function FreeToolUseCasesPage() {
   return (
-    <PageShell>
+    <ListPageShell>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -33,31 +35,36 @@ export default function FreeToolUseCasesPage() {
           ],
         }}
       />
-      <Crumbs items={[{ name: "Free tools", href: "/tools" }, { name: "Use cases" }]} />
-      <section className='mt-8 max-w-3xl'>
-        <h1 className='text-3xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-white'>
-          <LocalizedText text={"Free tool kits for every kind of work"} />
-        </h1>
-        <p className='mt-5 text-base leading-8 text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400'>
+      <div className='mb-6'>
+        <Crumbs items={[{ name: "Free tools", href: "/tools" }, { name: "Use cases" }]} />
+      </div>
+      <ListPageHeader title='Free tool kits for every kind of work' count={freeToolUseCases.length} countLabel='use cases'>
+        <p className='mt-2 text-sm text-zinc-500 sm:text-base dark:text-zinc-400'>
           <LocalizedText text={"Pick your role to see the free tools that save you the most time, and a simple workflow to use them together."} />
         </p>
-        <div className='mt-8'>
-          <FreeToolsNav current='use-cases' />
-        </div>
-      </section>
-      <div className='mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2 dark:border-neutral-800 dark:bg-neutral-800'>
-        {freeToolUseCases.map((u) => (
-          <Link key={u.slug} href={`/tools/use-cases/${u.slug}`} className='group bg-white p-7 transition-colors hover:bg-neutral-50 dark:bg-neutral-950 dark:hover:bg-neutral-900'>
-            <h2 className='flex items-center justify-between text-lg font-semibold text-neutral-950 dark:text-white'>
-              <LocalizedText text={u.name} />
-              <span className='text-neutral-400 transition-transform group-hover:translate-x-1'>→</span>
-            </h2>
-            <p className='mt-2 text-sm leading-6 text-pretty text-neutral-600 dark:text-neutral-400'>
-              <LocalizedText text={u.description} />
-            </p>
-          </Link>
-        ))}
-      </div>
-    </PageShell>
+      </ListPageHeader>
+
+      <ListSection title='Use cases'>
+        <ListGrid>
+          {freeToolUseCases.map((u, i) => (
+            <ListRow
+              key={u.slug}
+              href={`/tools/use-cases/${u.slug}`}
+              icon={useCaseIcons[u.slug] ?? fallbackToolIcon}
+              color={toolIconColor(i)}
+              title={u.name}
+              description={u.description}
+              action='View'
+            />
+          ))}
+        </ListGrid>
+      </ListSection>
+
+      <p className='text-muted-foreground mt-12 text-center text-xs'>
+        <Link href='/tools' className='text-foreground underline-offset-4 hover:underline'>
+          <LocalizedText text={"Browse all 50 free tools"} />
+        </Link>
+      </p>
+    </ListPageShell>
   );
 }

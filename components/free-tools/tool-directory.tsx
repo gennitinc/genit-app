@@ -2,12 +2,11 @@
 
 import { LocalizedText } from "@/components/localized-text";
 import { useLanguage } from "@/context/LanguageContext";
-import { freeToolCategories, freeTools, type FreeTool } from "@/lib/free-tools/tools";
+import { freeToolCategories, freeTools } from "@/lib/free-tools/tools";
 import { Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { fallbackToolIcon, toolIconColor, toolIcons } from "./tool-icons";
+import { ToolRow } from "./list-parts";
 
 /** Short tab labels, like the plugins page ("Ads", "Email"). */
 const tabLabels: Record<string, string> = {
@@ -20,35 +19,6 @@ const tabLabels: Record<string, string> = {
   calculators: "Calculators",
   planners: "Planners",
 };
-
-function ToolRow({ tool }: { tool: FreeTool }) {
-  const icon = toolIcons[tool.slug] ?? fallbackToolIcon;
-  // By position in the full list, so a tool keeps its color when filtering.
-  const color = toolIconColor(freeTools.indexOf(tool));
-  return (
-    <Link
-      href={`/tools/${tool.slug}`}
-      className='group flex items-center justify-between border-b border-zinc-100/40 py-4 last:border-b-0 dark:border-zinc-900/50'
-    >
-      <div className='flex min-w-0 flex-1 items-center'>
-        <div className='flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-zinc-200/60 bg-zinc-50 shadow-xs transition-colors group-hover:bg-zinc-100 sm:h-14 sm:w-14 dark:border-zinc-800/80 dark:bg-zinc-950 dark:group-hover:bg-zinc-900'>
-          <HugeiconsIcon icon={icon} className={`h-6 w-6 sm:h-7 sm:w-7 ${color}`} />
-        </div>
-        <div className='flex min-w-0 flex-1 flex-col justify-center pr-3 pl-4'>
-          <h3 className='truncate text-sm font-semibold tracking-tight text-zinc-900 sm:text-base dark:text-zinc-100'>
-            <LocalizedText text={tool.name} />
-          </h3>
-          <p className='mt-0.5 line-clamp-2 text-xs leading-snug text-zinc-500 sm:text-sm dark:text-zinc-400'>
-            <LocalizedText text={tool.description} />
-          </p>
-        </div>
-      </div>
-      <span className='ml-3 flex-shrink-0 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-[background-color,transform] group-hover:bg-indigo-700 group-active:scale-95'>
-        <LocalizedText text={"Open"} />
-      </span>
-    </Link>
-  );
-}
 
 /**
  * Searchable list of every free tool, laid out like the plugins page. All

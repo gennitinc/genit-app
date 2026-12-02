@@ -1,5 +1,7 @@
 import { LocalizedText } from "@/components/localized-text";
-import { Crumbs, Faq, JsonLd, PageShell, PrimaryLink, SITE, Section, ToolGrid, breadcrumbSchema, faqSchema } from "@/components/free-tools/page-parts";
+import { ListGrid, ListPageHeader, ListPageShell, ListRow, ListSection, ToolRow } from "@/components/free-tools/list-parts";
+import { Crumbs, Faq, JsonLd, SITE, breadcrumbSchema, faqSchema } from "@/components/free-tools/page-parts";
+import { fallbackToolIcon, toolIconColor, useCaseIcons } from "@/components/free-tools/tool-icons";
 import { hostHref } from "@/lib/domains";
 import { freeToolUseCases, getFreeToolUseCase } from "@/lib/free-tools/content";
 import { getFreeTool } from "@/lib/free-tools/tools";
@@ -22,10 +24,9 @@ export function FreeToolUseCasePage({ slug }: { slug: string }) {
   const item = getFreeToolUseCase(slug);
   if (!item) notFound();
   const tools = item.tools.map(getFreeTool).filter((t) => t !== undefined);
-  const others = freeToolUseCases.filter((u) => u.slug !== slug);
 
   return (
-    <PageShell>
+    <ListPageShell>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -45,59 +46,77 @@ export function FreeToolUseCasePage({ slug }: { slug: string }) {
           ],
         }}
       />
-      <Crumbs items={[{ name: "Free tools", href: "/tools" }, { name: "Use cases", href: "/tools/use-cases" }, { name: item.name }]} />
-      <section className='mt-8 max-w-3xl'>
-        <h1 className='text-3xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-white'>
-          <LocalizedText text={item.title} />
-        </h1>
-        <p className='mt-5 text-base leading-8 text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400'>
+      <div className='mb-6'>
+        <Crumbs items={[{ name: "Free tools", href: "/tools" }, { name: "Use cases", href: "/tools/use-cases" }, { name: item.name }]} />
+      </div>
+      <ListPageHeader title={item.title} count={tools.length}>
+        <p className='mt-2 text-sm text-zinc-500 sm:text-base dark:text-zinc-400'>
           <LocalizedText text={item.intro} />
         </p>
-        <div className='mt-8 flex flex-wrap items-center gap-4'>
-          <PrimaryLink href={`/tools/${tools[0]?.slug}`}>
-            <LocalizedText text={"Start with"} /> <LocalizedText text={tools[0]?.name} />
-          </PrimaryLink>
-          <Link href={hostHref("/signup")} className='text-sm font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white'>
+        <div className='mt-5 flex flex-wrap items-center gap-4'>
+          {tools[0] && (
+            <Link
+              href={`/tools/${tools[0].slug}`}
+              className='rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] hover:bg-indigo-700 active:scale-95'
+            >
+              <LocalizedText text={"Start with"} /> <LocalizedText text={tools[0].name} />
+            </Link>
+          )}
+          <Link href={hostHref("/signup")} className='text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'>
             <LocalizedText text={"Automate it with Genit →"} />
           </Link>
         </div>
-      </section>
+      </ListPageHeader>
 
-      <Section title='Your free tool kit'>
-        <ToolGrid tools={tools} />
-      </Section>
+      <ListSection title='Your free tool kit'>
+        <ListGrid>
+          {tools.map((tool) => (
+            <ToolRow key={tool.slug} tool={tool} />
+          ))}
+        </ListGrid>
+      </ListSection>
 
-      <Section title='A simple workflow'>
-        <ol className='grid grid-cols-1 gap-8 md:grid-cols-3'>
+      <ListSection title='A simple workflow'>
+        <ol>
           {item.workflow.map((step, index) => (
-            <li key={step.title}>
-              <span className='flex size-7 items-center justify-center rounded-full border border-neutral-300 text-xs font-semibold text-neutral-700 dark:border-neutral-700 dark:text-neutral-300'>
+            <li key={step.title} className='flex items-start gap-4 border-b border-zinc-100/40 py-4 last:border-b-0 dark:border-zinc-900/50'>
+              <span className='flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-zinc-200/60 bg-zinc-50 text-sm font-semibold text-zinc-700 tabular-nums dark:border-zinc-800/80 dark:bg-zinc-950 dark:text-zinc-300'>
                 {index + 1}
               </span>
-              <h3 className='mt-4 font-semibold text-neutral-950 dark:text-white'>
-                <LocalizedText text={step.title} />
-              </h3>
-              <p className='mt-2 text-sm leading-7 text-pretty text-neutral-600 dark:text-neutral-400'>
-                <LocalizedText text={step.description} />
-              </p>
+              <div className='min-w-0'>
+                <h3 className='text-sm font-semibold tracking-tight text-zinc-900 sm:text-base dark:text-zinc-100'>
+                  <LocalizedText text={step.title} />
+                </h3>
+                <p className='mt-0.5 text-xs leading-snug text-zinc-500 sm:text-sm dark:text-zinc-400'>
+                  <LocalizedText text={step.description} />
+                </p>
+              </div>
             </li>
           ))}
         </ol>
-      </Section>
+      </ListSection>
 
-      <Section title='Questions'>
+      <ListSection title='Questions'>
         <Faq items={item.faq} />
-      </Section>
+      </ListSection>
 
-      <Section title='Other use cases'>
-        <div className='flex flex-wrap gap-2'>
-          {others.map((u) => (
-            <Link key={u.slug} href={`/tools/use-cases/${u.slug}`} className='rounded-full border border-neutral-300 px-4 py-1.5 text-sm text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-900'>
-              <LocalizedText text={u.name} />
-            </Link>
-          ))}
-        </div>
-      </Section>
-    </PageShell>
+      <ListSection title='Other use cases'>
+        <ListGrid>
+          {freeToolUseCases.map((u, i) =>
+            u.slug === slug ? null : (
+              <ListRow
+                key={u.slug}
+                href={`/tools/use-cases/${u.slug}`}
+                icon={useCaseIcons[u.slug] ?? fallbackToolIcon}
+                color={toolIconColor(i)}
+                title={u.name}
+                description={u.description}
+                action='View'
+              />
+            )
+          )}
+        </ListGrid>
+      </ListSection>
+    </ListPageShell>
   );
 }

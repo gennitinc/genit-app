@@ -46,6 +46,13 @@ import {
   Video01Icon,
   VoiceIcon,
   WhatsappIcon,
+  Briefcase01Icon as UcBriefcase,
+  Megaphone01Icon as UcMegaphone,
+  Mortarboard01Icon as UcMortarboard,
+  ShoppingBag01Icon as UcShoppingBag,
+  Store01Icon as UcStore,
+  Video01Icon as UcVideo,
+  YoutubeIcon as UcYoutube,
 } from "@hugeicons/core-free-icons";
 
 type Icon = typeof Image02Icon;
@@ -127,3 +134,15 @@ const iconPalette = [
 ];
 
 export const toolIconColor = (index: number) => iconPalette[index % iconPalette.length];
+
+/** One icon per use case, colored from the same palette as the tools. */
+export const useCaseIcons: Record<string, Icon> = {
+  "small-business": UcStore,
+  "content-creators": UcVideo,
+  "social-media-managers": UcMegaphone,
+  "marketing-agencies": UcBriefcase,
+  "ecommerce-sellers": UcShoppingBag,
+  "students-and-office": UcMortarboard,
+  youtubers: UcYoutube,
+  freelancers: LaptopIcon,
+};
