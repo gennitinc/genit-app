@@ -1,3 +1,5 @@
+import { getDocs } from "@/lib/docs";
+import { publishedPages } from "@/lib/published-content";
 import { marketingCapabilities } from "@/lib/marketing-capabilities";
 import {
   comparisonsReviewedOn,
@@ -9,6 +11,8 @@ import { freeTools } from "@/lib/free-tools/tools";
 import { useCases } from "@/lib/use-cases";
 import { apiResponse } from "@/utils/apiResponse";
 import type { MetadataRoute } from "next";
+
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://trygenit.com";
@@ -62,22 +66,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           : 0.7,
   }));
 
-  // Fetch dynamic blog posts
-  try {
-    const response = await apiResponse.get("/blog", { timeout: 5000 });
-    if (response.data && response.data.posts) {
-      const blogPosts = response.data.posts;
-      blogPosts.forEach((post: any) => {
-        sitemapEntries.push({
-          url: `${baseUrl}/blog/${post.slug}`,
-          lastModified: new Date(post.publishedAt || new Date()),
-          changeFrequency: "weekly",
-          priority: 0.7,
-        });
+  const [blogPosts, docs] = await Promise.all([
+    publishedPages<{ slug: string; publishedAt?: string; updatedAt?: string }>(async (page) => {
+      const { data } = await apiResponse.get("/blog", {
+        params: { page, limit: 100 }, timeout: 10000,
       });
-    }
-  } catch (error) {
-    // Keep the sitemap accurate when the content API is unavailable.
+      return { items: data.posts, hasMore: data.hasMore };
+    }),
+    getDocs(),
+  ]);
+
+  for (const post of blogPosts) {
+    const modified = post.updatedAt || post.publishedAt;
+    sitemapEntries.push({
+      url: `${baseUrl}/blog/${post.slug}`,
+      ...(modified && !Number.isNaN(Date.parse(modified))
+        ? { lastModified: new Date(modified) } : {}),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    });
+  }
+  for (const doc of docs) {
+    sitemapEntries.push({ url: `${baseUrl}/docs/${doc.slug}`, priority: 0.7 });
   }
 
   return sitemapEntries;

@@ -3,26 +3,13 @@
 import { hostHref } from "@/lib/domains";
 import { LocalizedText } from "@/components/localized-text";
 import { Logo } from "@/components/logo";
-import { LoadingFileLoader } from "@/utils/Loading";
-import { apiResponse } from "@/utils/apiResponse";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Cancel01Icon, Search01Icon, SparklesIcon, ArrowRight01Icon, Menu01Icon, BookOpen01Icon, CommandLineIcon, LibraryIcon, File02Icon, Copy01Icon, SentIcon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
-type DocPage = {
-  _id: string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  content: string;
-  section: string;
-  order: number;
-  readTime: string;
-  tags: string[];
-};
+import type { DocPage } from "@/lib/docs";
 
 type Heading = {
   id: string;
@@ -72,45 +59,16 @@ function groupDocs(docs: DocPage[]) {
   }, {});
 }
 
-export function DocsClient({ initialSlug }: { initialSlug?: string }) {
+export function DocsClient({ initialSlug, initialDocs }: { initialSlug?: string; initialDocs: DocPage[] }) {
   const { t } = useLanguage();
-  const router = useRouter();
-  const [docs, setDocs] = useState<DocPage[]>([]);
-  const [activeSlug, setActiveSlug] = useState(initialSlug || "");
+  const docs = initialDocs;
+  const activeSlug = initialSlug || initialDocs[0]?.slug || "";
   const [query, setQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const fetchDocs = async () => {
-      setIsLoading(true);
-      try {
-        const response = await apiResponse.get("/docs", {
-          params: { limit: 200 },
-        });
-        const nextDocs = response.data.docs || [];
-        setDocs(nextDocs);
-
-        if (!initialSlug && nextDocs[0]) {
-          setActiveSlug(nextDocs[0].slug);
-        }
-      } catch (error) {
-        console.warn("Failed to fetch documentation:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchDocs();
-  }, [initialSlug]);
-
-  useEffect(() => {
-    if (initialSlug) setActiveSlug(initialSlug);
-  }, [initialSlug]);
-
   const activeDoc = useMemo(() => {
-    return docs.find((doc) => doc.slug === activeSlug) || docs[0] || null;
+    return docs.find((doc) => doc.slug === activeSlug) || null;
   }, [activeSlug, docs]);
 
   const filteredDocs = useMemo(() => {
@@ -130,12 +88,6 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
     () => processContent(activeDoc?.content || ""),
     [activeDoc?.content]
   );
-
-  const openDoc = (slug: string) => {
-    setActiveSlug(slug);
-    setMobileNavOpen(false);
-    router.push(`/docs/${slug}`);
-  };
 
   const copyLink = async () => {
     if (!activeDoc || typeof window === "undefined") return;
@@ -197,10 +149,10 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
                 {items.map((doc) => {
                   const active = activeDoc?.slug === doc.slug;
                   return (
-                    <button
+                    <Link
                       key={doc._id}
-                      type='button'
-                      onClick={() => openDoc(doc.slug)}
+                      href={`/docs/${doc.slug}`}
+                      onClick={() => setMobileNavOpen(false)}
                       className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${
                         active
                           ? "bg-zinc-800 text-white"
@@ -211,7 +163,7 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
                       {!active && (
                         <HugeiconsIcon icon={ArrowRight01Icon} className='h-3.5 w-3.5 shrink-0 text-zinc-700' />
                       )}
-                    </button>
+                    </Link>
                   );
                 })}
               </div>
@@ -292,11 +244,7 @@ export function DocsClient({ initialSlug }: { initialSlug?: string }) {
         </div>
 
         <main className='min-w-0 flex-1'>
-          {isLoading ? (
-            <div className='flex min-h-[calc(100vh-4rem)] items-center justify-center'>
-              <LoadingFileLoader size={20} />
-            </div>
-          ) : !activeDoc ? (
+          {!activeDoc ? (
             <div className='mx-auto max-w-2xl px-6 py-32 text-center'>
               <HugeiconsIcon icon={File02Icon} className='mx-auto mb-4 h-10 w-10 text-zinc-600' />
               <h1 className='text-2xl font-semibold text-white'>

@@ -1,3 +1,4 @@
+import { uiLocale } from "@/lib/i18n";
 import { BlogComments } from "@/components/blog/blog-comments";
 import { BlogSocial } from "@/components/blog/blog-social";
 import { ShareButtons } from "@/components/blog/share-buttons";
@@ -8,9 +9,23 @@ import { apiResponse, clientUrl } from "@/utils/apiResponse";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { cache } from "react";
+import { isAxiosError } from "axios";
+import { notFound } from "next/navigation";
 
-import { uiLocale } from "@/lib/i18n";
+export const dynamic = "force-dynamic";
+
+const getPost = cache(async (slug: string) => {
+  try {
+    const { data } = await apiResponse.get(`/blog/${encodeURIComponent(slug)}`, { timeout: 10000 });
+    if (!data.post) throw new Error("Invalid blog response");
+    return data as { post: BlogPost; hasLiked?: boolean };
+  } catch (error) {
+    if (isAxiosError(error) && error.response?.status === 404) notFound();
+    throw error;
+  }
+});
+
 interface Author {
   name: string;
   avatar: string;
@@ -171,23 +186,7 @@ export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await props.params;
-  let post: BlogPost | null = null;
-
-  try {
-    const response = await apiResponse.get(`/blog/${slug}`, { timeout: 2500 });
-    if (response.data && response.data.post) {
-      post = response.data.post;
-    }
-  } catch {
-    post = staticFallbackPosts[slug] || null;
-  }
-
-  if (!post) {
-    return {
-      title: "Blog Post Not Found | Genit AI",
-      alternates: { canonical: `/blog/${slug}` },
-    };
-  }
+  const { post } = await getPost(slug);
 
   const ogUrl = `${clientUrl || "https://trygenit.com"}/blog/${slug}`;
   const coverUrl = post.coverImage.startsWith("http")
@@ -255,46 +254,7 @@ export default async function BlogPostPage(props: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await props.params;
-  let post: BlogPost | null = null;
-  let hasLiked = false;
-
-  try {
-    const response = await apiResponse.get(`/blog/${slug}`, { timeout: 2500 });
-    if (response.data && response.data.post) {
-      post = response.data.post;
-      hasLiked = !!response.data.hasLiked;
-    } else {
-      post = staticFallbackPosts[slug] || null;
-    }
-  } catch (error) {
-    console.warn(
-      "Failed to fetch post details from server, using fallback:",
-      error
-    );
-    post = staticFallbackPosts[slug] || null;
-  }
-
-  if (!post) {
-    return (
-      <div className='flex min-h-screen flex-col justify-between bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100'>
-        <LandingNavbar />
-        <div className='py-40 text-center'>
-          <h1 className='mb-4 text-3xl font-bold text-black dark:text-white'>
-            <LocalizedText text={"Post Not Found"} />
-          </h1>
-          <p className='mb-8 text-zinc-600 dark:text-zinc-400'>
-            <LocalizedText
-              text={"The blog article you are looking for does not exist."}
-            />
-          </p>
-          <Link href='/blog' className='text-cyan-500 hover:underline'>
-            <LocalizedText text={"Back to all posts"} />
-          </Link>
-        </div>
-        <LandingFooter />
-      </div>
-    );
-  }
+  const { post, hasLiked = false } = await getPost(slug);
 
   // Fetch related posts in the same category
   let relatedPosts: BlogPost[] = [];

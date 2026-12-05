@@ -1,4 +1,5 @@
 import { DocsClient } from "@/components/docs/DocsClient";
+import { getDocs } from "@/lib/docs";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs" },
 };
 
-export default function DocsPage() {
-  return <DocsClient />;
+export const dynamic = "force-dynamic";
+
+export default async function DocsPage() {
+  return <DocsClient initialDocs={await getDocs()} />;
 }
