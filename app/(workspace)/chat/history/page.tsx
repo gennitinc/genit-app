@@ -584,7 +584,7 @@ function ChatHistoryPage() {
                     className='gap-2'
                   >
                     <HugeiconsIcon icon={Delete02Icon} className='h-3.5 w-3.5' />
-                    <LocalizedText text={"Delete selected"} />
+                    {/* <LocalizedText text={"Delete selected"} /> */}
                   </Button>
                 </div>
               )}
