@@ -17,6 +17,7 @@ export type IntegrationPlatform =
   | "x_ads"
   | "gmail"
   | "outlook"
+  | "monid"
   | "mailchimp"
   | "brevo"
   | "whatsapp"
@@ -90,6 +91,7 @@ const SUPPORTED_PLATFORMS: ReadonlySet<IntegrationPlatform> = new Set([
   "linkedin",
   "tiktok",
   "youtube",
+  "monid",
   "brevo",
   "pinterest",
   "snapchat",
@@ -125,6 +127,7 @@ const FIRST_CLASS_COMPOSIO_TOOLKITS = new Set([
   "gmail",
   "outlook",
   "mailchimp",
+  "monid",
   "brevo",
   "googlecalendar",
   "googledrive",
@@ -274,6 +277,10 @@ export type ConnectUrlResponse =
       identityId: string;
       candidates: InstagramCandidate[];
     };
+
+export async function connectMonid(apiKey: string) {
+  await apiResponse.post("/integrations/monid/connect-with-api-key", { apiKey });
+}
 
 export async function requestConnectUrl(
   platform: IntegrationPlatform

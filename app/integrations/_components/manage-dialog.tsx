@@ -183,6 +183,7 @@ const PLATFORM_SETTINGS_URL: Partial<Record<IntegrationPlatform, string>> = {
   x_ads: "https://x.com/settings/connected_apps",
   gmail: "https://myaccount.google.com/permissions",
   outlook: "https://account.microsoft.com/privacy/app-access",
+  monid: "https://app.monid.ai/access/api-keys",
   mailchimp: "https://us1.admin.mailchimp.com/account/api/",
   brevo: "https://app.brevo.com/security/login_session",
   whatsapp: "https://business.facebook.com/wa/manage/",

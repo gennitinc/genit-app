@@ -50,13 +50,9 @@ import {
 } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
-// `loading` gives each its own Suspense boundary, so loading the chunk doesn't
-// swap the whole screen for the app-wide spinner.
-const ConnectDialog = dynamic(
-  () =>
-    import("./_components/connect-dialog").then((module) => module.ConnectDialog),
-  { loading: () => null }
-);
+// Keep Connect ready on the first click, including on a cold catalog load.
+import { ConnectDialog } from "./_components/connect-dialog";
+
 const ManageDialog = dynamic(
   () =>
     import("./_components/manage-dialog").then((module) => module.ManageDialog),
@@ -84,6 +80,10 @@ export type Integration = {
   appSlug?: string;
   remoteIcon?: string;
 };
+
+function MonidBrand(props: React.ComponentProps<"img">) {
+  return <img {...props} src="/monid.svg" alt="Monid" />;
+}
 
 export const INTEGRATIONS: Integration[] = [
   {
@@ -294,6 +294,15 @@ export const INTEGRATIONS: Integration[] = [
     glow: "rgba(14, 165, 233, 0.8)",
   },
   {
+    platform: "monid",
+    name: "Monid",
+    description: "Find public data and enrich leads with your Monid account. Review the price before each lookup.",
+    category: "Productivity",
+    icon: MonidBrand,
+    baseStatus: "available",
+    glow: "rgba(1, 21, 215, 0.8)",
+  },
+  {
     platform: "google_calendar",
     name: "Google Calendar",
     description:
@@ -375,6 +384,8 @@ export const INTEGRATIONS: Integration[] = [
     glow: "rgba(99, 102, 241, 0.8)",
   },
 ];
+
+const PLUGIN_BATCH_SIZE = 48;
 
 const CATEGORY_ORDER = [
   "Socials",
@@ -536,6 +547,7 @@ export function IntegrationsExplorer({
   const { user } = useUserContext();
   const freePlan = isFreePlan(user?.userPlan);
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PLUGIN_BATCH_SIZE);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [connectFor, setConnectFor] = useState<Integration | null>(null);
   const [manageFor, setManageFor] = useState<Integration | null>(null);
@@ -693,7 +705,10 @@ export function IntegrationsExplorer({
           <input
             type='search'
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setVisibleCount(PLUGIN_BATCH_SIZE);
+            }}
             placeholder={t("Search plugins and skills")}
             className='w-full rounded-md border border-zinc-200 bg-zinc-50/50 py-2.5 pr-4 pl-10 text-sm text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:border-zinc-300 focus:outline-none dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-700/80'
           />
@@ -702,6 +717,7 @@ export function IntegrationsExplorer({
           type='button'
           onClick={() => {
             setQuery("");
+            setVisibleCount(PLUGIN_BATCH_SIZE);
             setSelectedCategory("All");
           }}
           className='flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50/50 text-zinc-500 shadow-xs transition-all hover:bg-zinc-100 hover:text-zinc-800 active:scale-95 dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200'
@@ -744,7 +760,10 @@ export function IntegrationsExplorer({
             <button
               key={cat}
               type='button'
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => {
+                setSelectedCategory(cat);
+                setVisibleCount(PLUGIN_BATCH_SIZE);
+              }}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 select-none sm:text-sm ${
                 isActive
                   ? "bg-zinc-900 text-white dark:bg-zinc-800 dark:text-zinc-100"
@@ -775,7 +794,7 @@ export function IntegrationsExplorer({
                 </h3>
               </div>
               <div className='grid grid-cols-1 gap-x-12 gap-y-1 md:grid-cols-2'>
-                {items.map((integration) => {
+                {items.slice(0, visibleCount).map((integration) => {
                   const connections = connectionsForIntegration(
                     integration,
                     byPlatform
@@ -814,6 +833,15 @@ export function IntegrationsExplorer({
                   );
                 })}
               </div>
+              {items.length > visibleCount && (
+                <button
+                  type="button"
+                  className="mt-4 w-full rounded-lg border py-2 text-sm font-medium hover:bg-muted"
+                  onClick={() => setVisibleCount((count) => count + PLUGIN_BATCH_SIZE)}
+                >
+                  {t("Show more plugins")}
+                </button>
+              )}
             </section>
           ))}
         </div>

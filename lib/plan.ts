@@ -1,5 +1,5 @@
 /** Plugins anyone can connect (the server allows only these on the free plan). */
-export const FREE_PLUGINS = new Set(["gmail", "outlook"]);
+export const FREE_PLUGINS = new Set(["gmail", "outlook", "monid"]);
 
 /** Whether connecting this plugin needs a paid plan. */
 export function isProPlugin(item: { platform: string; appSlug?: string }) {

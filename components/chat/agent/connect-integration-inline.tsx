@@ -26,8 +26,9 @@ export function ConnectIntegrationInline({
   const [connected, setConnected] = useState(false);
   const [resuming, setResuming] = useState(false);
   const { data: toolkits = [] } = useComposioToolkits();
-  const toolkit =
-    toolkits.find((item) => item.slug === required.toolkitSlug) ||
+  const toolkit = required.platform === "monid"
+    ? { name: "Monid", logo: "/monid.svg" }
+    : toolkits.find((item) => item.slug === required.toolkitSlug) ||
     resolveComposioToolkit(required.platformName, toolkits);
   // First-class platforms (Google Calendar, Gmail, etc.) must use their native
   // OAuth route because their agent tools read native Integration records.

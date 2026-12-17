@@ -19,6 +19,7 @@ import {
   ConnectUrlResponse,
   InstagramCandidate,
   IntegrationPlatform,
+  connectMonid,
   completeComposioAuth,
   fetchIntegrations,
   isMetaSurface,
@@ -313,6 +314,8 @@ export function ConnectDialog({
 }: ConnectDialogProps) {
   const { t: tUI } = useLanguage();
   const [phase, setPhase] = useState<Phase>("idle");
+  const monidInput = useRef<HTMLInputElement>(null);
+  const [monidKey, setMonidKey] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [connectedAccount, setConnectedAccount] = useState<string | null>(null);
   // Instagram selection flow: candidates discovered by the server, the IDs
@@ -357,6 +360,7 @@ export function ConnectDialog({
 
   useEffect(() => {
     if (!open) {
+      setMonidKey("");
       connectionAttemptRef.current += 1;
       closePopup();
       setPhase("idle");
@@ -535,12 +539,31 @@ export function ConnectDialog({
       toast.info(`${platformName} integration is coming soon`);
       return;
     }
+    if (platform === "monid" && !monidKey.trim()) {
+      setErrorMessage("Enter your Monid API key to connect.");
+      monidInput.current?.focus();
+      return;
+    }
     closePopup();
     const isCurrentAttempt = beginConnectionAttempt(connectionAttemptRef);
     setPhase("connecting");
     setErrorMessage(null);
     connectionResolvedRef.current = false;
     connectionStartedAtRef.current = Date.now();
+
+    if (platform === "monid") {
+      try {
+        await connectMonid(monidKey.trim());
+        if (!isCurrentAttempt()) return;
+        setMonidKey("");
+        markConnected();
+      } catch {
+        if (!isCurrentAttempt()) return;
+        setPhase("idle");
+        setErrorMessage("Could not verify Monid access. Check the key and try again.");
+      }
+      return;
+    }
 
     // Open synchronously while this function still has the user's click.
     // Mobile browsers otherwise treat the post-request window.open as a
@@ -676,7 +699,7 @@ export function ConnectDialog({
       setPhase("error");
       toast.error(translateUI("Could not start connection"), { description: msg });
     }
-  }, [platform, platformName, appSlug, qc, orgId, markConnected, closePopup]);
+  }, [platform, platformName, appSlug, qc, orgId, markConnected, closePopup, monidKey]);
 
   function handleDone() {
     onOpenChange(false);
@@ -760,6 +783,12 @@ export function ConnectDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className='max-h-[96dvh] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto border-0 bg-transparent p-0 shadow-none'
+        onOpenAutoFocus={(event) => {
+          if (platform === "monid" && monidInput.current) {
+            event.preventDefault();
+            monidInput.current.focus();
+          }
+        }}
         hideDialogClose
       >
         <div className='group relative mx-auto w-full overflow-hidden rounded-3xl bg-black/[0.02] p-2 ring-1 ring-black/5 dark:bg-white/[0.04] dark:ring-white/10'>
@@ -801,7 +830,35 @@ export function ConnectDialog({
 
               {phase === "idle" && (
                 <div className='relative z-10 mt-5'>
-                  {!isSupported ? (
+                  {platform === "monid" ? (
+                    <div className="space-y-3 text-sm">
+                      <label htmlFor="monid-key" className="block font-medium">Monid API key</label>
+                      <input
+                        ref={monidInput}
+                        id="monid-key"
+                        aria-invalid={Boolean(errorMessage)}
+                        aria-describedby={errorMessage ? "monid-error" : undefined}
+                        type="password"
+                        autoComplete="off"
+                        spellCheck={false}
+                        value={monidKey}
+                        onChange={(event) => {
+                          setMonidKey(event.target.value);
+                          setErrorMessage(null);
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" && !event.nativeEvent.isComposing) void handleConnect();
+                        }}
+                        placeholder="Paste your API key"
+                        className="border-border bg-background w-full rounded-lg border px-3 py-2"
+                      />
+                      <p className="text-muted-foreground text-xs leading-relaxed">
+                        Workspace members can use this connection. Approved lookups are billed to your Monid account.{" "}
+                        <a href="https://app.monid.ai/access/api-keys" target="_blank" rel="noopener noreferrer" className="text-primary underline">Get an API key</a>
+                      </p>
+                      {errorMessage && <p id="monid-error" role="alert" className="text-destructive text-xs">{errorMessage}</p>}
+                    </div>
+                  ) : !isSupported ? (
                     <div className='border-border bg-card/60 text-muted-foreground rounded-md border px-3 py-3 text-xs dark:border-white/10 dark:bg-white/5'>
                       <LocalizedText text={"We're still building the"} />
                       {platformName}{" "}
@@ -954,7 +1011,7 @@ export function ConnectDialog({
                     {`Waiting for ${platformName}…`}
                   </p>
                   <p className='text-muted-foreground mt-1 text-center text-xs'>
-                    <LocalizedText text={"Complete sign-in in the Composio popup. This dialog will update automatically."} />
+                    <LocalizedText text={platform === "monid" ? "Verifying your API key…" : "Complete sign-in in the Composio popup. This dialog will update automatically."} />
                   </p>
                 </div>
               )}
@@ -1008,7 +1065,7 @@ export function ConnectDialog({
                 >
                   {isSupported ? (
                     <>
-                      <LocalizedText text={"Continue"} />
+                      <LocalizedText text={platform === "monid" ? "Connect Monid" : "Continue"} />
                       <HugeiconsIcon icon={ArrowRight02Icon} className='ml-1 h-3.5 w-3.5' />
                     </>
                   ) : (
