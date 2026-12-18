@@ -1,5 +1,6 @@
 "use client";
 
+import { isAxiosError } from "axios";
 import { LocalizedText } from "@/components/localized-text";
 import { Button } from "@/components/ui/button";
 import {
@@ -557,10 +558,15 @@ export function ConnectDialog({
         if (!isCurrentAttempt()) return;
         setMonidKey("");
         markConnected();
-      } catch {
+      } catch (error) {
         if (!isCurrentAttempt()) return;
         setPhase("idle");
-        setErrorMessage("Could not verify Monid access. Check the key and try again.");
+        const response = isAxiosError(error) ? error.response : undefined;
+        setErrorMessage(
+          response?.status === 401
+            ? "Sign in to Genit again to connect Monid."
+            : response?.data?.message || "Could not reach Genit. Check your connection and try again."
+        );
       }
       return;
     }
