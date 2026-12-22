@@ -1,6 +1,7 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { mailboxOptions, changeMailbox } from "@/lib/inbox-api";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import {
   platformChatUrl,
   platformInboxUrl,
@@ -428,6 +429,7 @@ const INBOX_PLATFORMS = new Set<string>([
   "whatsapp",
   "messenger",
   "telegram",
+  "slack",
 ]);
 
 const PLATFORM_LABELS: Record<string, string> = {
@@ -446,13 +448,14 @@ const PLATFORM_LABELS: Record<string, string> = {
 };
 
 function inboxPlatform(account: IntegrationConnection): string {
-  return String(
+  const platform = String(
     account.platform === "composio"
       ? account.metadata?.nativePlatform ||
           account.metadata?.toolkitSlug ||
           "composio"
       : account.platform
   ).toLowerCase();
+  return platform === "twitter" ? "x" : platform;
 }
 
 function accountDisplayName(account: IntegrationConnection): string {
@@ -796,6 +799,7 @@ export default function InboxPage() {
     window.history.replaceState(window.history.state, "", url);
   }, []);
   const setSelectedAccountId = useCallback((accountId: string) => {
+    setFolder("inbox");
     setSelectedAccountIdState(accountId);
     setActiveIdState(null);
     const url = new URL(window.location.href);
@@ -1072,7 +1076,19 @@ export default function InboxPage() {
   const { data: messages = [], isLoading: messagesLoading } = useInboxMessages(
     activeId || undefined
   );
-  useInboxRealtime(activeId || undefined);
+  const live = useInboxRealtime(activeId || undefined);
+  const inboxClient = useQueryClient();
+  const mailbox = useMutation({
+    mutationFn: ({id, action}: {id:string;action:string}) => changeMailbox(id, action),
+    onSuccess: (_, {id,action}) => {
+      if (activeId === id && ["unread","trash","spam","archive","inbox"].includes(action)) setActiveId(null);
+    },
+    onError: () => toast.error(translateUI("Could not confirm the change with your mailbox")),
+    onSettled: (_, __, {id}) => {
+      void inboxClient.invalidateQueries({queryKey:["inbox_conversations"]});
+      void inboxClient.invalidateQueries({queryKey:["inbox_messages", id]});
+    },
+  });
   const sendMutation = useSendMessage();
   const sendLockRef = useRef(false);
   const sendTemplateMutation = useSendWhatsAppTemplate();
@@ -1084,6 +1100,15 @@ export default function InboxPage() {
   const clearMutation = useClearConversation();
   const createConversationMutation = useCreateConversation();
   const syncMutation = useSyncInbox();
+  const { mutate: refreshFolder } = useSyncInbox();
+  useEffect(() => {
+    if (!filters.integrationId || !filters.folder || !["sent","drafts","archive","spam","trash"].includes(filters.folder)) return;
+    const warn = () => toast.error(translateUI("Could not refresh this folder"));
+    refreshFolder({integrationId:filters.integrationId, folder:filters.folder}, {
+      onError: warn,
+      onSuccess: results => { if (results.some(result => result.error)) warn(); },
+    });
+  }, [filters.integrationId, filters.folder, refreshFolder]);
   const updateConversationMutation = useUpdateConversation();
   const updateMessageMutation = useUpdateInboxMessage();
   const deleteMessageMutation = useDeleteInboxMessage();
@@ -1339,7 +1364,7 @@ export default function InboxPage() {
 
   useEffect(() => {
     if (activeConversation?.unreadCount)
-      markReadMutation.mutate(activeConversation._id);
+      markReadMutation.mutate(activeConversation._id, {onError: () => toast.error(translateUI("Could not mark this conversation as read"))});
   }, [activeConversation?._id]);
 
   useEffect(() => {
@@ -1815,7 +1840,7 @@ export default function InboxPage() {
               </DropdownMenuRadioGroup>
               {selectedAccount &&
                 ["gmail", "email", "outlook"].includes(
-                  selectedAccount.platform
+                  inboxPlatform(selectedAccount)
                 ) && (
                   <>
                     <DropdownMenuSeparator />
@@ -1838,7 +1863,7 @@ export default function InboxPage() {
                         ["spam", "Spam"],
                         ["trash", "Trash"],
                         ["drafts", "Drafts"],
-                      ].map(([value, label]) => (
+                      ].filter(([value]) => inboxPlatform(selectedAccount) !== "outlook" || !["primary","promotions","social","updates","forums"].includes(value)).map(([value, label]) => (
                         <DropdownMenuRadioItem key={value} value={value}>
                           <LocalizedText text={label} />
                         </DropdownMenuRadioItem>
@@ -1913,7 +1938,7 @@ export default function InboxPage() {
                 ) : (
                   <HugeiconsIcon icon={RefreshIcon} className='mr-2 h-4 w-4' />
                 )}
-                <LocalizedText text={"Sync connected channels"} />
+                <LocalizedText text={live ? "Sync connected channels" : "Sync connected channels (reconnecting)"} />
               </DropdownMenuItem>
               <DropdownMenuItem
                 disabled={!historyAccounts.length || syncMutation.isPending}
@@ -2110,6 +2135,12 @@ export default function InboxPage() {
           </div>
 
           <div className='flex-1 overflow-y-auto p-2'>
+            {conversationPages?.pages[0]?.syncIssues?.map(issue => (
+              <div key={issue.integrationId} role="status" className="mb-2 rounded-md bg-amber-500/10 p-3 text-xs leading-5">
+                {issue.message}{" "}
+                {issue.kind === "reconnect" && <Link className="underline" href="/plugins"><LocalizedText text={"Reconnect"} /></Link>}
+              </div>
+            ))}
             {conversationsLoading ? (
               <ConversationListSkeleton />
             ) : conversations.length === 0 ? (
@@ -2206,6 +2237,11 @@ export default function InboxPage() {
                               className={`h-1.5 w-1.5 fill-current ${conversation.status === "open" ? "text-indigo-500" : conversation.status === "snoozed" ? "text-amber-500" : "text-zinc-400"}`}
                             />
                             {conversation.status}
+                            {conversation.metadata?.flagged === true && (
+                              <span className="text-amber-500 text-sm" aria-label={tUI("Flagged")}>
+                                {conversation.platform === "outlook" ? "⚑" : "★"}
+                              </span>
+                            )}
                             {conversation.isPinned && (
                               <HugeiconsIcon icon={PinIcon}
                                 className='ml-1 h-3 w-3'
@@ -2248,6 +2284,12 @@ export default function InboxPage() {
                         <HugeiconsIcon icon={TickDouble02Icon} className='mr-2 h-4 w-4' />
                         <LocalizedText text={"Mark as read"} />
                       </ContextMenuItem>
+                      {mailboxOptions(conversation).map(({value,label}) => (
+                        <ContextMenuItem key={value} disabled={mailbox.isPending}
+                          onSelect={() => mailbox.mutate({id:conversation._id,action:value})}>
+                          <LocalizedText text={label} />
+                        </ContextMenuItem>
+                      ))}
                       <ContextMenuSeparator />
                       <ContextMenuItem
                         onSelect={() =>
@@ -2262,7 +2304,7 @@ export default function InboxPage() {
                             {
                               onError: () =>
                                 toast.error(
-                                  translateUI("Conversation could not be archived")
+                                  translateUI("Conversation status could not be changed")
                                 ),
                             }
                           )
@@ -2270,8 +2312,8 @@ export default function InboxPage() {
                       >
                         <HugeiconsIcon icon={ArchiveIcon} className='mr-2 h-4 w-4' />
                         {conversation.status === "resolved"
-                          ? <LocalizedText text={"Unarchive"} />
-                          : <LocalizedText text={"Archive"} />}
+                          ? <LocalizedText text={"Reopen"} />
+                          : <LocalizedText text={"Resolve"} />}
                       </ContextMenuItem>
                       <ContextMenuItem
                         onSelect={() =>
@@ -2554,6 +2596,12 @@ export default function InboxPage() {
                         {activeConversation.isMuted ? <LocalizedText text={"Unmute"} /> : <LocalizedText text={"Mute"} />}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
+                      {mailboxOptions(activeConversation).map(({value,label}) => (
+                        <DropdownMenuItem key={value} disabled={mailbox.isPending}
+                          onSelect={() => mailbox.mutate({id:activeConversation._id,action:value})}>
+                          <LocalizedText text={label} />
+                        </DropdownMenuItem>
+                      ))}
                       <DropdownMenuItem onSelect={() => setShowDetails(true)}>
                         <HugeiconsIcon icon={PanelRightIcon} className='mr-2 h-4 w-4' />
                         <LocalizedText text={"Contact details"} />
@@ -3204,7 +3252,7 @@ export default function InboxPage() {
               />{" "}
               {deleteTarget?.customerName}{" "}
               <LocalizedText
-                text={"and its message history. This cannot be undone."}
+                text={"and its message history from Genit. This cannot be undone."}
               />
             </AlertDialogDescription>
           </AlertDialogHeader>

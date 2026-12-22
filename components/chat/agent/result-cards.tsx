@@ -1380,6 +1380,7 @@ export function DocumentArtifactCard({ data }: { data: any }) {
 export function DocumentListCard({ data }: { data: any }) {
   const { t } = useLanguage();
   const artifacts: any[] = data?.artifacts || [];
+  const { setArtifactPreview } = useProjectDesign();
   return (
     <AgentCard
       icon={<HugeiconsIcon icon={File02Icon} className='h-3.5 w-3.5' />}
@@ -1392,9 +1393,23 @@ export function DocumentListCard({ data }: { data: any }) {
             key={artifact._id}
             className='flex items-center justify-between gap-3 px-3.5 py-2.5'
           >
-            <span className='min-w-0 truncate text-[12.5px] font-medium'>
+            <button
+              className='min-w-0 truncate text-left text-[12.5px] font-medium hover:underline'
+              disabled={!artifact.fileUrl && !artifact.previewUrl}
+              onClick={() => setArtifactPreview({
+                type: "document",
+                title: artifact.title,
+                fileName: artifact.fileName,
+                downloadUrl: getFullUrl(artifact.fileUrl || ""),
+                url: getDocumentPreviewUrl({
+                  format: artifact.format,
+                  fileUrl: getFullUrl(artifact.fileUrl || ""),
+                  fallbackUrl: getFullUrl(artifact.previewUrl || ""),
+                }),
+              })}
+            >
               {artifact.title}
-            </span>
+            </button>
             <span className='text-muted-foreground shrink-0 text-[11px] uppercase'>
               {artifact.format} <LocalizedText text={"· v"} />
               {artifact.version}

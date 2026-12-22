@@ -5,7 +5,7 @@ import { AgentButton, AgentCard, AgentInput } from "./agent-card";
 import { Response } from "@/components/ai-elements/response";
 import { LocalizedText } from "@/components/localized-text";
 import { BorderBeam } from "@/components/ui/border-beam";
-import type { AgentAttachedFile, AgentElicitation } from "@/lib/agents-api";
+import { AGENT_FILE_ACCEPT, isSupportedAgentFile, type AgentAttachedFile, type AgentElicitation } from "@/lib/agents-api";
 import { formatElicitationQuestion } from "@/lib/format-elicitation-question.mjs";
 import { LoadingFileLoader } from "@/utils/Loading";
 import { apiResponseFileUpload } from "@/utils/apiResponseFileUpload";
@@ -64,9 +64,9 @@ export function ElicitationCard({
   };
 
   const addFiles = (selected: File[]) => {
-    const accepted = selected.filter((file) => file.size <= 10 * 1024 * 1024);
+    const accepted = selected.filter((file) => isSupportedAgentFile(file) && file.size <= 10 * 1024 * 1024);
     if (accepted.length !== selected.length) {
-      toast.error(translateUI("Each attachment must be 10MB or smaller"));
+      toast.error(translateUI("Attach images, videos, PDFs or Office files up to 10 MB each."));
     }
     setFiles((current) => {
       if (current.length + accepted.length > 4) {
@@ -341,7 +341,7 @@ export function ElicitationCard({
               ref={fileInputRef}
               type='file'
               multiple
-              accept='image/*,video/*'
+              accept={AGENT_FILE_ACCEPT}
               className='hidden'
               onChange={(event) => {
                 addFiles(Array.from(event.target.files || []));
@@ -353,8 +353,8 @@ export function ElicitationCard({
               variant='secondary'
               disabled={disabled || submitting || files.length >= 4}
               className='h-8 px-2'
-              aria-label={t("Attach images or videos")}
-              title={t("Attach images or videos (10MB max each)")}
+              aria-label={t("Attach files")}
+              title={t("Attach files (10MB max each)")}
               onClick={() => fileInputRef.current?.click()}
             >
               <HugeiconsIcon icon={Attachment01Icon} className='size-3.5' />

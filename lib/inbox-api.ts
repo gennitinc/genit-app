@@ -194,13 +194,14 @@ export async function fetchConversations(
 
 export async function fetchConversationPage(
   filters: InboxFilters = {}
-): Promise<{ conversations: InboxConversation[]; nextOffset: number | null }> {
+): Promise<{ conversations: InboxConversation[]; nextOffset: number | null; syncIssues?: {integrationId:string;message:string;kind:string}[] }> {
   const res = await apiResponse.get(`/inbox/conversations`, {
     params: filters,
   });
   return {
     conversations: res.data.conversations,
     nextOffset: res.data.nextOffset ?? null,
+    syncIssues: res.data.syncIssues ?? [],
   };
 }
 
@@ -224,6 +225,7 @@ export async function syncInbox(
   input: {
     integrationId?: string;
     platform?: string;
+    folder?: string;
     continueHistory?: boolean;
   } = {}
 ): Promise<InboxSyncResult[]> {
@@ -461,4 +463,21 @@ export async function fetchLinkPreview(url: string): Promise<LinkPreview | null>
 export function firstLink(text: string) {
   const match = /https?:\/\/[^\s<>"']+/i.exec(text);
   return match ? match[0].replace(/[),.!?;:'"\]]+$/, "") : "";
+}
+
+export function mailboxOptions(thread: InboxConversation) {
+  if (!["gmail", "email", "outlook"].includes(thread.platform) || thread.platformConversationId.startsWith("draft:")) return [];
+  const folder = thread.metadata?.folder;
+  const flagged = thread.metadata?.flagged;
+  return [
+    ...(thread.unreadCount ? [] : [{value:"unread",label:"Mark as unread"}]),
+    {value:flagged ? "unflag" : "flag",label:thread.platform==="outlook" ? (flagged ? "Remove flag" : "Flag") : (flagged ? "Remove star" : "Star")},
+    ...(folder==="inbox" ? [{value:"archive",label:"Archive"}] : [{value:"inbox",label:"Move to inbox"}]),
+    ...(folder==="spam" || folder==="trash" ? [] : [{value:"spam",label:"Move to spam"}]),
+    ...(folder==="trash" ? [] : [{value:"trash",label:"Move to trash"}]),
+  ];
+}
+
+export async function changeMailbox(id:string, action:string) {
+  await apiResponse.patch(`/inbox/conversations/${id}/mailbox`, {action});
 }

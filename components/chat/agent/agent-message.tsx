@@ -190,6 +190,58 @@ function ToolCallView({
     return null;
   }
 
+  const view = call.pluginView;
+  const monid = call.name === "monid_lookup";
+  if (monid || (view?.csv && (!call.render || call.name.startsWith("COMPOSIO_")))) {
+    const title = monid
+      ? "Monid"
+      : call.name.startsWith("COMPOSIO_")
+        ? "Plugin results"
+        : humanizeToolName(call.name);
+    const label =
+      view?.title ||
+      (call.result?.ok === false
+        ? "Lookup interrupted"
+        : call.result
+          ? "Lookup finished"
+          : "Checking data sources…");
+    const source =
+      view?.provider || (call.args?.provider === "hunterio" ? "Hunter.io" : undefined);
+    return (
+      <AgentCard
+        title={title}
+        meta={label}
+        tone={view?.csv ? "success" : "neutral"}
+        icon={monid ? <PluginLogo label='Monid' icon='/monid.svg' compact /> : undefined}
+      >
+        {source && <p className='text-muted-foreground text-xs'>Powered by {source}</p>}
+        {view?.preview?.map((line, index) => (
+          <p key={index} className='truncate text-sm'>
+            {line}
+          </p>
+        ))}
+        {view?.csv && (
+          <button
+            type='button'
+            className='mt-2 text-xs font-medium underline underline-offset-4'
+            onClick={() => {
+              const url = URL.createObjectURL(
+                new Blob(["\uFEFF", view.csv!], { type: "text/csv;charset=utf-8" })
+              );
+              const link = document.createElement("a");
+              link.href = url;
+              link.download = "genit-results.csv";
+              link.click();
+              setTimeout(() => URL.revokeObjectURL(url), 30000);
+            }}
+          >
+            Download CSV
+          </button>
+        )}
+      </AgentCard>
+    );
+  }
+
   // Keep provider plumbing private; useful result links render separately.
   if (call.name.toUpperCase().startsWith("COMPOSIO_")) {
     return null;
@@ -338,7 +390,7 @@ function ToolCallView({
 }
 
 /** Run status shown opposite the agent identity while attention is still useful. */
-function StatusBadge({ status }: { status: AgentRunStatus }) {
+function StatusBadge({ status, failureLabel }: { failureLabel?: string; status: AgentRunStatus }) {
   if (status === "running") {
     return (
       <span className='bg-foreground/[0.06] text-muted-foreground inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-medium dark:bg-white/[0.06]'>
@@ -367,7 +419,7 @@ function StatusBadge({ status }: { status: AgentRunStatus }) {
     return (
       <span className='bg-muted text-muted-foreground inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-medium'>
         <HugeiconsIcon icon={AlertCircleIcon} className='h-2.5 w-2.5 text-amber-500' />
-        <LocalizedText text={"Needs attention"} />
+        <LocalizedText text={failureLabel || "Needs attention"} />
       </span>
     );
   }
@@ -403,11 +455,20 @@ export function AgentMessage({
     /\b(gpt-|input_fidelity|api error|[45]\d\d the model)\b/i.test(run.text)
       ? "I couldn't complete this request. Please try again."
       : run.text;
+  // Keep completed lookups and their exports. Hide intermediate schema cards.
+  const showLookup = (call: AgentToolCall) => call.name !== 'monid_lookup' ||
+    !call.result?.ok || !call.result.data?.input || !!call.result.data.ok;
   const failedTool = [...run.toolCalls]
     .reverse()
     .find((call) => call.result?.ok === false);
-  const errorCode = failedTool?.result?.errorCode || run.errorCode;
-  const errorProvider = failedTool?.result?.provider || run.errorProvider;
+  const hasResults =
+    run.errorCode === "partial_result" || run.errorCode === "lookup_cancelled";
+  const errorCode = hasResults
+    ? run.errorCode
+    : failedTool?.result?.errorCode || run.errorCode;
+  const errorProvider = hasResults
+    ? run.errorProvider
+    : failedTool?.result?.provider || run.errorProvider;
   const showCapabilityFeedback =
     run.status === "failed" && isCapabilityUnavailable(errorCode);
   const errorTitle = (() => {
@@ -432,6 +493,8 @@ export function AgentMessage({
         return "Requested item not found";
       case "execution_incomplete":
         return "Workflow did not finish";
+      case 'partial_result': return 'Partial results';
+      case 'lookup_cancelled': return 'Lookup cancelled';
       case "verification_failed":
         return "Final verification failed";
       default:
@@ -507,7 +570,7 @@ export function AgentMessage({
           />
         }
         name={<LocalizedText text={"genit"} />}
-        status={<StatusBadge status={run.status} />}
+        status={<StatusBadge status={run.status} failureLabel={run.errorCode === 'partial_result' ? 'Partial results' : run.errorCode === 'lookup_cancelled' ? 'Lookup cancelled' : undefined} />}
         actions={
           isDone ? (
             <MessageActions
@@ -531,6 +594,7 @@ export function AgentMessage({
 
             {/* Tool calls */}
             {nonAutomationToolCalls
+              .filter(showLookup)
               .filter((tc) => shouldDisplayToolCall(tc, run.status))
               .map((tc) => (
                 <div key={tc.id}>
@@ -543,6 +607,7 @@ export function AgentMessage({
                     }
                   />
                   {tc.result?.ok &&
+                    tc.name !== "monid_lookup" &&
                     tc.name !== "request_user_input" &&
                     tc.render !== "design_inspiration" &&
                     tc.render !== "web_search_results" &&
@@ -587,7 +652,7 @@ export function AgentMessage({
               )}
 
             {/* Final text response */}
-            {safeText && !(run.status === "failed" && run.error) && (
+            {safeText && (!(run.status === 'failed' && run.error) || (hasResults && run.text !== run.error)) && (
               <div className='text-foreground mt-1 text-sm'>
                 <Response components={{ a: PluginConnectionLink }}>
                   {safeText}

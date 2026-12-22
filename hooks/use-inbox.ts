@@ -121,6 +121,7 @@ export function useInboxRealtime(activeConversationId?: string) {
     });
     socketRef.current = socket;
 
+    let trailingRefresh: ReturnType<typeof setTimeout> | undefined;
     const refreshInbox = (event: InboxRealtimeEvent) => {
       if (event.organizationId !== organizationId) return;
 
@@ -128,6 +129,14 @@ export function useInboxRealtime(activeConversationId?: string) {
         { queryKey: ["inbox_conversations"] },
         { cancelRefetch: false }
       );
+      // A refresh in flight can finish with the pre-event snapshot.
+      // Fetch once after the burst, including the active thread.
+      clearTimeout(trailingRefresh);
+      trailingRefresh = setTimeout(() => {
+        void qc.invalidateQueries({ queryKey: ["inbox_conversations"] });
+        if (activeRef.current)
+          void qc.invalidateQueries({ queryKey: inboxMessagesQueryKey(activeRef.current) });
+      }, 350);
       if (event.type === "integration.updated")
         qc.invalidateQueries({ queryKey: ["integrations"] });
       if (event.type.startsWith("call."))
@@ -157,6 +166,7 @@ export function useInboxRealtime(activeConversationId?: string) {
     socket.on("inbox:update", refreshInbox);
 
     return () => {
+      clearTimeout(trailingRefresh);
       socket.off("inbox:update", refreshInbox);
       socket.emit("leave-inbox", organizationId);
       socket.disconnect();

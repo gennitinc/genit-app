@@ -47,19 +47,15 @@ export function syncIssue(
   return { kind: "unknown", message: `${channel} couldn't sync right now.` };
 }
 
-/** Whether any of these accounts synced within the last `withinMs`. */
+/** Whether every account synced within the last `withinMs`. */
 export function syncedRecently(
   accounts: { metadata?: Record<string, any> }[],
   withinMs: number
 ) {
-  const last = Math.max(
-    0,
-    ...accounts.map(
-      (account) =>
-        Date.parse(String(account.metadata?.lastInboxSyncAt ?? "")) || 0
-    )
-  );
-  return Date.now() - last < withinMs;
+  return accounts.length > 0 && accounts.every(account => {
+    const last = Date.parse(String(account.metadata?.lastInboxSyncAt ?? ""));
+    return !account.metadata?.lastInboxSyncError && Date.now() - last < withinMs;
+  });
 }
 
 /** Notes about plugins that simply have no inbox (Drive, Calendar…), which aren't problems. */

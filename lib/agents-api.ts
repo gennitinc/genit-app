@@ -21,6 +21,8 @@ export type AgentErrorCode =
   | "request_invalid"
   | "resource_not_found"
   | "execution_incomplete"
+  | "partial_result"
+  | "lookup_cancelled"
   | "verification_failed"
   | "unknown";
 
@@ -48,6 +50,7 @@ export interface AgentToolCall {
       checkedAt: string;
     };
   };
+  pluginView?: { title: string; provider?: string; preview?: string[]; csv?: string };
   render?: string;
 }
 

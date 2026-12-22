@@ -9,6 +9,7 @@ import {
 import AutomationWorkflow from "../automation";
 import GenittWorkflow from "../workflow";
 import { AgentThinkingOverlay } from "./agent-thinking-overlay";
+import { BrowserFilePreview } from "./browser-file-preview";
 import { GraphicsCanvas } from "./graphics-canvas";
 import { LiveBrowserPreview, isLiveBrowserUrl } from "./live-browser-preview";
 import { LocalizedText } from "@/components/localized-text";
@@ -111,6 +112,7 @@ const PreviewPanelContent = ({
     return (
       <div ref={artifactPreviewRef} className='h-full w-full'>
         <LiveBrowserPreview
+          projectId={String(project._id)}
           key={artifactPreview.url}
           url={artifactPreview.url}
           displayUrl={artifactPreview.displayUrl}
@@ -127,9 +129,9 @@ const PreviewPanelContent = ({
           defaultUrl={artifactPreview.url}
           className='bg-muted/90 min-h-0 overflow-hidden rounded-3xl border border-zinc-200 shadow-2xl dark:border-zinc-800/50'
         >
-          <WebPreviewNavigation className='bg-background/95 grid h-12 shrink-0 grid-cols-[1fr_minmax(12rem,28rem)_1fr] items-center gap-3 px-4 py-1 backdrop-blur-sm'>
+          <WebPreviewNavigation className='bg-background/95 grid h-12 shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] items-center gap-3 px-4 py-1 backdrop-blur-sm'>
             <div className='flex min-w-0 items-center gap-2'>
-              <div className='flex items-center space-x-1.5 px-2'>
+              <div className='hidden items-center space-x-1.5 px-2 xl:flex'>
                 <span className='h-2 w-2 rounded-full bg-red-400' />
                 <span className='h-2 w-2 rounded-full bg-yellow-400' />
                 <span className='h-2 w-2 rounded-full bg-green-400' />
@@ -146,14 +148,14 @@ const PreviewPanelContent = ({
             </div>
 
             <WebPreviewUrl
-              value={artifactPreview.displayUrl || artifactPreview.url}
+              value={artifactPreview.type === "document" ? artifactPreview.fileName || artifactPreview.title : artifactPreview.displayUrl || artifactPreview.url}
               readOnly
               aria-label={
                 artifactPreview.type === "website"
                   ? "Live browser URL"
-                  : "Document URL"
+                  : "Document name"
               }
-              className='bg-muted/900 h-7 w-80 rounded-md border-0 px-3 text-center text-xs shadow-none'
+              className='bg-muted/900 h-7 w-full min-w-0 rounded-md border-0 px-3 text-center text-xs shadow-none'
             />
 
             <div className='bg-background/80 border-border ml-auto flex items-center gap-1 rounded-md border p-1 shadow-sm backdrop-blur-sm'>
@@ -221,16 +223,20 @@ const PreviewPanelContent = ({
               )}
             </div>
           </WebPreviewNavigation>
-          <WebPreviewBody
-            key={artifactReloadKey}
-            sandbox={
-              artifactPreview.type === "document"
-                ? false
-                : "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation allow-downloads allow-modals allow-pointer-lock"
-            }
-            allow='clipboard-read; clipboard-write; fullscreen'
-            className='h-full'
-          />
+          {artifactPreview.type === "document" ? (
+            <BrowserFilePreview
+              key={JSON.stringify([project._id, artifactPreview.url, artifactReloadKey])}
+              projectId={String(project._id)}
+              url={artifactPreview.url}
+            />
+          ) : (
+            <WebPreviewBody
+              key={artifactReloadKey}
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation allow-downloads allow-modals allow-pointer-lock"
+              allow="clipboard-read; clipboard-write; fullscreen"
+              className="h-full"
+            />
+          )}
         </WebPreview>
       </div>
     );

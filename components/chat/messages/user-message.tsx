@@ -18,6 +18,7 @@ import { stripClientTimeContext } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { File01Icon, Image01Icon, File02Icon, ViewIcon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
+import { useProjectDesign } from "@/context/DesignProject";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface UserMessageProps {
@@ -291,6 +292,7 @@ export function UserMessage({
 
 // AttachedFilePreview Component
 function AttachedFilePreview({ file }: { file: any }) {
+  const { setArtifactPreview } = useProjectDesign();
   const { t } = useLanguage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -367,6 +369,23 @@ function AttachedFilePreview({ file }: { file: any }) {
 
         {/* Action buttons */}
         <div className='flex items-center gap-1'>
+          {!isImage && !isVideo && /^https?:\/\//i.test(filePath) && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-8 w-8 p-0"
+              title={t("View file")}
+              onClick={() => setArtifactPreview({
+                type: "document",
+                title: file.name,
+                fileName: file.name,
+                url: filePath,
+                downloadUrl: filePath,
+              })}
+            >
+              <HugeiconsIcon icon={ViewIcon} className="h-4 w-4" />
+            </Button>
+          )}
           {(isImage || isVideo) && (
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>

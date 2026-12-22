@@ -1,5 +1,6 @@
 "use client";
 
+import { applyToolEvent, mergeAgentHistory } from "@/lib/agent-history";
 import type {
   AgentAttachedFile,
   AgentElicitation,
@@ -50,22 +51,27 @@ export function useAgentRuns(projectId: string | undefined) {
   const socketRef = useRef<Socket | null>(null);
   const projectIdRef = useRef<string | undefined>(projectId);
 
+  const pendingHistory = useRef<Set<string> | null>(null);
+
   useEffect(() => {
+    pendingHistory.current = null;
+    setRuns([]);
     projectIdRef.current = projectId;
   }, [projectId]);
 
   const reconcileFromServer = useCallback(async (id?: string) => {
     if (!id) return;
+    const changed = new Set<string>();
+    pendingHistory.current = changed;
     try {
       const historyRuns = await listAgentRuns(id);
-      if (projectIdRef.current !== id) return;
-      setRuns(
-        (historyRuns as AgentRunView[]).sort(
-          (a, b) => a.createdAt - b.createdAt
-        )
-      );
+      if (projectIdRef.current !== id || pendingHistory.current !== changed)
+        return;
+      setRuns((current) => mergeAgentHistory(current, historyRuns, changed));
     } catch (err) {
       console.error("Failed to reconcile agent history:", err);
+    } finally {
+      if (pendingHistory.current === changed) pendingHistory.current = null;
     }
   }, []);
 
@@ -91,6 +97,7 @@ export function useAgentRuns(projectId: string | undefined) {
       prompt: string | undefined,
       mut: (r: AgentRunView) => AgentRunView
     ) => {
+      pendingHistory.current?.add(runId);
       setRuns((prev) => {
         const idx = prev.findIndex((r) => r.runId === runId);
         if (idx === -1) {
@@ -124,8 +131,11 @@ export function useAgentRuns(projectId: string | undefined) {
     socketRef.current = socket;
     const onConnect = () => {
       const activeProjectId = projectIdRef.current;
-      if (activeProjectId) socket.emit("joinProject", activeProjectId);
-      void reconcileFromServer(activeProjectId);
+      if (activeProjectId)
+        socket.emit("joinProject", activeProjectId, (joined: boolean) => {
+          if (joined && projectIdRef.current === activeProjectId)
+            void reconcileFromServer(activeProjectId);
+        });
     };
 
     const matchProject = (payload: AnyEvent) => {
@@ -178,32 +188,32 @@ export function useAgentRuns(projectId: string | undefined) {
       if (!matchProject(p)) return;
       upsert(p.runId, undefined, (r) => ({
         ...r,
-        toolCalls: [
-          ...r.toolCalls.filter((c) => c.id !== p.toolCallId),
-          { id: p.toolCallId, name: p.name, args: p.args },
-        ],
+        toolCalls: applyToolEvent(r.toolCalls, {
+          id: p.toolCallId,
+          name: p.name,
+          args: p.args,
+        }),
       }));
     };
     const onToolResult = (p: AnyEvent) => {
       if (!matchProject(p)) return;
       upsert(p.runId, undefined, (r) => ({
         ...r,
-        toolCalls: r.toolCalls.map((c) =>
-          c.id === p.toolCallId
-            ? {
-                ...c,
-                result: {
-                  ok: !!p.ok,
-                  data: p.data,
-                  error: p.error,
-                  errorCode: p.errorCode,
-                  provider: p.provider,
-                  verification: p.verification,
-                },
-                render: p.render,
-              }
-            : c
-        ),
+        toolCalls: applyToolEvent(r.toolCalls, {
+          id: p.toolCallId,
+          name: p.name,
+          args: {},
+          result: {
+            ok: !!p.ok,
+            data: p.data,
+            error: p.error,
+            errorCode: p.errorCode,
+            provider: p.provider,
+            verification: p.verification,
+          },
+          pluginView: p.pluginView,
+          render: p.render,
+        }),
       }));
     };
     const onElicit = (p: AnyEvent) => {
@@ -318,21 +328,25 @@ export function useAgentRuns(projectId: string | undefined) {
   // Insert a placeholder so the UI can render immediately after the POST.
   const registerNewRun = useCallback(
     (runId: string, prompt: string, attachedFiles?: AgentAttachedFile[]) => {
+      if (projectId !== projectIdRef.current) return;
       upsert(runId, prompt, (r) => ({
         ...r,
         prompt,
-        attachedFiles,
-        status: "running",
+        attachedFiles: attachedFiles ?? r.attachedFiles,
       }));
     },
-    [upsert]
+    [projectId, upsert]
   );
 
-  const clear = useCallback(() => setRuns([]), []);
+  const clear = useCallback(() => {
+    pendingHistory.current = null;
+    setRuns([]);
+  }, []);
 
   const deleteRun = useCallback(async (runId: string) => {
     try {
       await deleteAgentRunApi(runId);
+      pendingHistory.current = null;
       setRuns((prev) => prev.filter((r) => r.runId !== runId));
     } catch (err) {
       console.error("[agent] failed to delete run", err);

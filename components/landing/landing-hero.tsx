@@ -819,7 +819,7 @@ const LandingHero = () => {
               </div>
               <div className='mt-11 w-full lg:px-4'>
                 <img
-                  className='border-border bg-muted mx-auto max-h-64 w-full max-w-[1100px] rounded-t-xl border object-cover object-top md:max-h-96'
+                  className='border-border bg-muted mx-auto max-h-full w-full max-w-[1100px] rounded-t-xl border object-cover object-top md:max-h-full'
                   src='./hero.png'
                   alt='dashboard'
                 />

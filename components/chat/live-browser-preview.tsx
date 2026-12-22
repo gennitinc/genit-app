@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { apiResponse } from "@/utils/apiResponse";
 import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ComputerIcon, Tablet01Icon, SmartPhone01Icon, ArrowLeft02Icon, ArrowRight02Icon, ArrowDown01Icon, Rectangular01Icon, RectangularIcon, RotateRight01Icon, LinkSquare02Icon, BotIcon, HandGripIcon, CommandLineIcon, Cancel01Icon, SecurityWarningIcon, CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
@@ -25,6 +26,7 @@ type LiveState = {
   tabs: LiveTab[];
   controller: "agent" | "user";
   handoffReason?: string;
+  handoffCallId?: string;
   device?: LiveDevice;
   landscape?: boolean;
   pageStatus?: { kind: string; reason: string; provider?: string };
@@ -65,9 +67,11 @@ type LiveStatus =
 // only the page itself (plus devtools); this component is its browser
 // chrome and talks to it over postMessage.
 export function LiveBrowserPreview({
+  projectId,
   url,
   displayUrl,
 }: {
+  projectId: string;
   url: string;
   displayUrl?: string;
 }) {
@@ -152,6 +156,24 @@ export function LiveBrowserPreview({
   const currentDevice =
     DEVICES.find((item) => item.id === device) || DEVICES[0];
   const disabled = status !== "live";
+  const [handingBack, setHandingBack] = React.useState(false);
+  const [handoffError, setHandoffError] = React.useState("");
+  const changeControl = async () => {
+    if (!state?.handoffCallId || !userInControl) {
+      command({ type: "control", controller: userInControl ? "agent" : "user" });
+      return;
+    }
+    if (handingBack) return;
+    setHandingBack(true);
+    setHandoffError("");
+    try {
+      await apiResponse.post("/agents/browser/handoff", { projectId, callId: state.handoffCallId });
+    } catch {
+      setHandoffError("Could not resume this browser step. Check the chat or try again.");
+    } finally {
+      setHandingBack(false);
+    }
+  };
 
   return (
     <div className='bg-muted/90 flex h-full min-h-0 flex-col overflow-hidden rounded-3xl border border-zinc-200 shadow-2xl dark:border-zinc-800/50'>
@@ -336,7 +358,7 @@ export function LiveBrowserPreview({
           <Button
             variant='ghost'
             size='sm'
-            disabled={disabled}
+            disabled={disabled || handingBack}
             title={tUI(userInControl ? "Hand back to agent" : "Take control")}
             aria-label={tUI(userInControl ? "Hand back to agent" : "Take control")}
             aria-pressed={userInControl}
@@ -344,12 +366,7 @@ export function LiveBrowserPreview({
               "h-7 w-7 shrink-0 p-0",
               userInControl && "bg-muted text-foreground"
             )}
-            onClick={() =>
-              command({
-                type: "control",
-                controller: userInControl ? "agent" : "user",
-              })
-            }
+            onClick={changeControl}
           >
             {userInControl ? (
               <HugeiconsIcon icon={BotIcon} className='h-3.5 w-3.5' />
@@ -415,6 +432,14 @@ export function LiveBrowserPreview({
         </div>
       )}
 
+      {userInControl && state?.handoffCallId && (
+        <div className="flex items-center justify-end gap-3 border-b px-3 py-1.5 text-xs">
+          {handoffError && <span role="alert">{handoffError}</span>}
+          <Button size="sm" disabled={disabled || handingBack} onClick={changeControl}>
+            <LocalizedText text="I’m done" />
+          </Button>
+        </div>
+      )}
       {/* Human-in-the-loop status. Verification pages are completed by the
           person in this live view; the agent only waits and re-checks. */}
       {state?.pageStatus?.kind === "verification_required" ? (
@@ -428,7 +453,7 @@ export function LiveBrowserPreview({
               ) : renderStuck ? (
                 <LocalizedText text="This page isn't displaying here. Reload it, or open the site in your browser and paste what you need into chat." />
               ) : (
-                <LocalizedText text="Complete the check below, then reply “I'm done” in the chat." />
+                <LocalizedText text="Complete the check below, then hand back control." />
               )
             ) : (
               <LocalizedText text='If the site clears the check, Genit can continue automatically. You can also take control.' />
@@ -474,7 +499,7 @@ export function LiveBrowserPreview({
         <div className='border-border bg-muted/40 text-foreground flex shrink-0 items-center gap-3 border-b px-4 py-2 text-xs'>
           <HugeiconsIcon icon={CheckmarkCircle02Icon} className='text-muted-foreground h-4 w-4 shrink-0' />
           <p className='flex-1'>
-            <LocalizedText text="Verification passed. Reply “I'm done” in the chat so the agent can continue." />
+            <LocalizedText text="Verification passed. Hand back control to continue." />
           </p>
         </div>
       ) : (
@@ -485,7 +510,7 @@ export function LiveBrowserPreview({
             <p className='flex-1'>
               <LocalizedText text={"The agent needs your help:"} />{" "}
               {state.handoffReason}.{" "}
-              <LocalizedText text="Reply “I'm done” in the chat when finished." />
+              <LocalizedText text="Hand back control when finished." />
             </p>
           </div>
         )

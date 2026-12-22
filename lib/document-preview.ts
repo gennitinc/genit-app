@@ -1,5 +1,5 @@
-const OFFICE_FORMATS = new Set(["docx", "xlsx", "pptx"]);
-
+// Chromium can display PDFs directly. Office artifacts already include a
+// browser-readable copy. Keep the original URL for downloads.
 export const getDocumentPreviewUrl = ({
   format,
   fileUrl,
@@ -8,14 +8,5 @@ export const getDocumentPreviewUrl = ({
   format?: string;
   fileUrl: string;
   fallbackUrl: string;
-}) => {
-  const normalizedFormat = format?.toLowerCase();
-
-  if (normalizedFormat === "pdf" && fileUrl) return fileUrl;
-
-  if (OFFICE_FORMATS.has(normalizedFormat || "") && fileUrl.startsWith("https://")) {
-    return `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}`;
-  }
-
-  return fallbackUrl || fileUrl;
-};
+}) =>
+  format?.toLowerCase() === "pdf" && fileUrl ? fileUrl : fallbackUrl || fileUrl;
