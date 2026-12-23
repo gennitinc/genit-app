@@ -52,8 +52,6 @@ export default function WorkflowBuilder() {
     [setEdges]
   );
 
-  //new
-
   const onDragOver = useCallback((event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.dataTransfer.dropEffect = "move";
