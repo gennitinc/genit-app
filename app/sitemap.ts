@@ -14,6 +14,16 @@ import type { MetadataRoute } from "next";
 
 export const revalidate = 3600;
 
+async function optionalEntries<T>(source: string, request: Promise<T[]>): Promise<T[]> {
+  try {
+    return await request;
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "Unknown error";
+    console.warn(`[sitemap] Skipping ${source} entries: ${reason}`);
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://trygenit.com";
 
@@ -67,13 +77,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const [blogPosts, docs] = await Promise.all([
-    publishedPages<{ slug: string; publishedAt?: string; updatedAt?: string }>(async (page) => {
+    optionalEntries("blog", publishedPages<{ slug: string; publishedAt?: string; updatedAt?: string }>(async (page) => {
       const { data } = await apiResponse.get("/blog", {
         params: { page, limit: 100 }, timeout: 10000,
       });
       return { items: data.posts, hasMore: data.hasMore };
-    }),
-    getDocs(),
+    })),
+    optionalEntries("docs", getDocs()),
   ]);
 
   for (const post of blogPosts) {
